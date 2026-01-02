@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leave Portal</title>
+  <style>
+    /* (No change in CSS) */
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #3b82f6, #93c5fd);
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 400px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1e3a8a;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      outline: none;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button[type="submit"] {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #1d4ed8;
+    }
+
+    button[type="button"] {
+      background-color: #f3f4f6;
+      color: #333;
+    }
+
+    button[type="button"]:hover {
+      background-color: #e5e7eb;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #2563eb;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .messages {
+      margin-bottom: 15px;
+    }
+
+    .messages li {
+      color: red;
+      font-size: 14px;
+      list-style: none;
+      padding: 4px;
+    }
+
+    /* Modal styles (unchanged) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+      color: #1e3a8a;
+      text-align: center;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .modal-content button {
+      width: 100%;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .modal-content button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Online Leave Portal</h2>
+
+    {% if messages %}
+    <div>
+        {% for message in messages %}
+            <div style="background-color: #d4edda;
+                        color: #155724;
+                        padding: 10px 20px;
+                        border-radius: 5px;
+                        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                        font-weight: bold;
+                        min-width: 200px;
+                        text-align: center;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <label>User ID:</label>
+      <input type="text" name="userid" required>
+
+      <label>Password:</label>
+      <input type="password" name="password" required>
+
+      <div class="button-group">
+        <button type="submit">Login</button>
+        <button type="button" onclick="this.form.reset()">Clear</button>
+      </div>
+
+      <a href="#" onclick="openModal()">Forgot Password?</a>
+      
+      <!-- REMOVED Signup link here -->
+      <!-- <a href="{% url 'signup' %}">Don't have an account? Signup</a> -->
+    </form>
+  </div>
+
+  <!-- Forgot Password Modal (unchanged) -->
+  <div id="forgotPasswordModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Forgot Password</h3>
+
+      <form id="forgotPasswordForm" method="POST">
+        {% csrf_token %}
+        <label>User ID:</label>
+        <input type="text" id="forgotUserID" name="userid" required>
+
+        <label>Email:</label>
+        <input type="email" id="forgotEmail" name="email" required>
+
+        <button type="submit">Send Reset Link</button>
+        <p id="resetResponse" style="margin-top: 10px;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript (unchanged) -->
+  <script>
+    function openModal() {
+      document.getElementById("forgotPasswordModal").style.display = "block";
+      document.getElementById("resetResponse").innerText = "";
+    }
+
+    function closeModal() {
+      document.getElementById("forgotPasswordModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("forgotPasswordModal");
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("forgotPasswordForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const userid = document.getElementById("forgotUserID").value;
+        const email = document.getElementById("forgotEmail").value;
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        fetch("{% url 'forgot_password' %}", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": csrfToken
+          },
+          body: `userid=${encodeURIComponent(userid)}&email=${encodeURIComponent(email)}`
+        })
+        .then(response => {
+          if (response.ok) {
+            document.getElementById("resetResponse").style.color = "green";
+            document.getElementById("resetResponse").innerText = "Reset link sent to your email.";
+          } else {
+            return response.text().then(text => {
+              document.getElementById("resetResponse").style.color = "red";
+              document.getElementById("resetResponse").innerText = text;
+            });
+          }
+        })
+        .catch(error => {
+          document.getElementById("resetResponse").style.color = "red";
+          document.getElementById("resetResponse").innerText = "Something went wrong. Try again.";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

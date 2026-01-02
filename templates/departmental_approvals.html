@@ -1,0 +1,3216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departmental Approvals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Copy ALL CSS from your dashboard.html here */
+        /* Make sure to include ALL styles from your dashboard.html */
+        
+        /* Add these new styles for table layout */
+        .approvals-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .page-title i {
+            color: #4f46e5;
+            font-size: 1.5rem;
+        }
+        
+        .btn-back {
+            background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-back:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
+        }
+        
+        .pending-count-badge {
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .table-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .table-header h3 i {
+            font-size: 20px;
+        }
+        
+        .table-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        /* Table Styling */
+        .approvals-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .approvals-table thead {
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .approvals-table th {
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        
+        .approvals-table tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.2s ease;
+        }
+        
+        .approvals-table tbody tr:hover {
+            background: #f8fafc;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .approvals-table td {
+            padding: 20px;
+            color: #475569;
+            font-size: 14px;
+            vertical-align: top;
+        }
+        
+        /* Column specific styles */
+        .faculty-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .faculty-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .faculty-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .faculty-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        
+        .faculty-meta {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .faculty-id {
+            display: block;
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        
+        /* Leave Type Badge */
+        .leave-type-cell {
+            text-align: center;
+        }
+        
+        .leave-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .leave-type-badge.cl { background: #dcfce7; color: #166534; }
+        .leave-type-badge.ccl { background: #dbeafe; color: #1e40af; }
+        .leave-type-badge.od { background: #fef3c7; color: #92400e; }
+        .leave-type-badge.al { background: #fce7f3; color: #9d174d; }
+        .leave-type-badge.ml { background: #fee2e2; color: #b91c1c; }
+        .leave-type-badge.el { background: #fef3c7; color: #92400e; }
+        
+        .leave-type-badge i {
+            font-size: 12px;
+        }
+        
+        /* Dates Column */
+        .dates-cell {
+            min-width: 180px;
+        }
+        
+        .date-range {
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        
+        .days-count {
+            font-size: 12px;
+            color: #64748b;
+            background: #f8fafc;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+        
+        /* Reason Column */
+        .reason-cell {
+            max-width: 300px;
+            min-width: 200px;
+        }
+        
+        .reason-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+            color: #475569;
+        }
+        
+        /* Status Column */
+        .status-cell {
+            text-align: center;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        
+        .status-badge.forwarded {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .status-badge.with-remarks {
+            background: #fce7f3;
+            color: #9d174d;
+            border: 1px solid #fbcfe8;
+        }
+        
+        .status-badge.auto-approved {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .status-badge i {
+            font-size: 11px;
+        }
+        
+        /* Actions Column */
+        .actions-cell {
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .btn-view, .btn-approve, .btn-reject, .btn-remarks {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            border: none;
+        }
+        
+        .btn-view {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-approve {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-approve:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-reject {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-reject:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-remarks {
+            background: #8b5cf6;
+            color: white;
+        }
+        
+        .btn-remarks:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+        
+        .action-disabled {
+            padding: 8px 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            color: #94a3b8;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Empty State */
+        .empty-table-state {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .empty-table-state i {
+            font-size: 48px;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+        
+        .empty-table-state h4 {
+            margin: 0 0 8px;
+            color: #475569;
+            font-weight: 600;
+        }
+        
+        .empty-table-state p {
+            margin: 0 0 20px;
+            color: #94a3b8;
+            max-width: 300px;
+            margin: 0 auto 20px;
+        }
+        
+        /* Responsive Table */
+        @media (max-width: 1200px) {
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            .approvals-table {
+                min-width: 1000px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .approvals-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .btn-back {
+                align-self: flex-start;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-btn.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+        
+        .filter-btn:hover:not(.active) {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        
+        /* Approval Deadline Notice */
+        .approval-deadline {
+            background: #dcfce7;
+            border: 1px solid #16a34a;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .approval-deadline i {
+            color: #16a34a;
+            font-size: 18px;
+            margin-top: 2px;
+        }
+        
+        .approval-deadline-content {
+            flex: 1;
+        }
+        
+        .approval-deadline strong {
+            color: #166534;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        /* IMPORTANT: Copy ALL CSS from your dashboard.html starting from :root to the end */
+        /* Paste it here - I'll show you where to add the new styles */
+        
+        /* ... Your existing dashboard CSS goes here ... */
+        /* ALL YOUR EXISTING CSS REMAINS THE SAME */
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --secondary: #3730a3;
+      --accent: #f59e0b;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f1f5f9;
+      color: var(--dark);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 10;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-pic {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-info {
+      text-align: center;
+    }
+
+    .profile-info p {
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .profile-info .user-id {
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .profile-info .username {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .nav-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(to right, #4b6cb7, #1e428b);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-decoration: none; /* For anchor tags */
+  font-family: inherit; /* Ensures same font */
+  text-align: left;
+  position:relative;
+}
+
+/* Ensure anchor tags have the same box behavior */
+a.nav-item {
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* Ensure button has the same behavior */
+button.nav-item {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+}
+
+.nav-item i {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  width: 24px;
+  min-width: 24px;
+  text-align: center;
+  flex-shrink: 0; /* Prevents icon from shrinking */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: linear-gradient(to right, #5b7cc7, #2e529b);
+  transform: translateX(5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.nav-item:hover i {
+  color: var(--accent, #ffd700); /* Fallback color if --accent not defined */
+}
+
+/* For disabled state (optional) */
+.nav-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      position: relative;
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* Logout Button */
+/* Logout Button */
+.logout-btn {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.logout-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transition: width 0.4s ease;
+    z-index: -1;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+.logout-btn:hover::before {
+    width: 100%;
+}
+
+.logout-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.logout-btn i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.logout-btn:hover i {
+    transform: translateX(3px);
+}
+
+/* Logout Modal Overlay */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Logout Modal Box */
+.modal-box {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 400px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.modal-box h2 {
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #4526f3 0%, #5726dc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.modal-box p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.modal-actions form {
+    margin: 0;
+}
+
+.btn-yes, .btn-no {
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    min-width: 120px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg,#4526f3 0%,#4526f3 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(65, 144, 241, 0.3);
+}
+
+.btn-yes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.btn-no {
+    background: #f1f5f9;
+    color: #475569;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-no:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .logout-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .logout-btn i {
+        font-size: 16px;
+    }
+    
+    .modal-box {
+        padding: 30px;
+        width: 85%;
+    }
+    
+    .btn-yes, .btn-no {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logout-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+    
+    .btn-yes, .btn-no {
+        width: 100%;
+    }
+}
+
+    /* Leave Balance Cards */
+    .leave-balance-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+    }
+
+    .section-title i {
+      margin-right: 0.75rem;
+      color: var(--primary);
+    }
+
+    .leave-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .leave-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .leave-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .leave-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--card-color);
+    }
+
+    .leave-type {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .leave-count {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--card-color);
+    }
+
+    /* Notifications */
+    .notifications-section {
+      margin-top: 2rem;
+    }
+
+    .notification-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .notification-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      border-left: 4px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .notification-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .notification-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+    }
+
+    .notification-title i {
+      margin-right: 0.75rem;
+      color: var(--primary);
+    }
+
+    .notification-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .action-btn {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-forward {
+      background-color: var(--primary-light);
+      color: white;
+    }
+
+    .btn-accept {
+      background-color: var(--success);
+      color: white;
+    }
+
+    .btn-reject {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-disabled {
+      background-color: var(--gray);
+      color: white;
+      cursor: not-allowed;
+    }
+
+    .action-btn:hover:not(.btn-disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .notification-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    .status-pending {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+
+    .status-approved {
+      background-color: #dcfce7;
+      color: #16a34a;
+    }
+
+    .status-rejected {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+
+    .leave-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .detail-item {
+      background-color: #f8fafc;
+      padding: 0.75rem;
+      border-radius: var(--radius);
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-bottom: 0.25rem;
+    }
+
+    .detail-value {
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background-color: white;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      position: relative;
+      animation: modalFadeIn 0.3s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      color: var(--danger);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    /* Device Info */
+    .device-info {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      color: var(--gray);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+        padding: 1rem 0.5rem;
+        align-items: center;
+      }
+
+      .profile-info, .nav-item span {
+        display: none;
+      }
+
+      .nav-item {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .nav-item i {
+        margin-right: 0;
+        font-size: 1.2rem;
+      }
+
+      .leave-cards {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .leave-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .notification-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .action-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .leave-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Dashboard Grid Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Panel Styles */
+    .dashboard-panel {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid #f1f5f9;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .panel-icon {
+      font-size: 24px;
+      margin-right: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel-title h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .panel-title p {
+      margin: 4px 0 0;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .panel-badge {
+      margin-left: auto;
+    }
+
+    .badge-count {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .panel-content {
+      padding: 20px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    /* Approval Card Styles */
+    .approval-card {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+
+    .approval-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .approval-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .requester-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .requester-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-right: 12px;
+    }
+
+    .requester-details h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .requester-details p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .leave-type-tag {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .leave-type-tag.cl { background: #dcfce7; color: #166534; }
+    .leave-type-tag.ccl { background: #dbeafe; color: #1e40af; }
+    .leave-type-tag.od { background: #fef3c7; color: #92400e; }
+    .leave-type-tag.al { background: #fce7f3; color: #9d174d; }
+    .leave-type-tag.ml { background: #fee2e2; color: #b91c1c; }
+
+    .approval-card-body {
+      margin-bottom: 16px;
+    }
+
+    .date-range {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .date-range i {
+      margin-right: 8px;
+      color: #94a3b8;
+    }
+
+    .days-count {
+      margin-left: 8px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .reason-preview {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      border-left: 3px solid #e2e8f0;
+    }
+
+    .reason-preview p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #475569;
+    }
+
+    .submission-details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .approval-card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-approve, .btn-reject {
+      flex: 1;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-approve {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-approve:hover {
+      background: #059669;
+    }
+
+    .btn-reject {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-reject:hover {
+      background: #dc2626;
+    }
+
+    .action-status {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .rejection-notice {
+      margin-top: 12px;
+      padding: 12px;
+      background: #fef2f2;
+      border-radius: 8px;
+      border-left: 3px solid #ef4444;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .rejection-notice i {
+      color: #ef4444;
+      margin-right: 8px;
+      margin-top: 2px;
+    }
+
+    .rejection-details strong {
+      display: block;
+      color: #dc2626;
+      font-size: 14px;
+    }
+
+    .rejection-details p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    /* Leave History Card Styles */
+    .leave-history-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #f1f5f9;
+      transition: all 0.2s ease;
+    }
+
+    .leave-history-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .leave-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .leave-type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .leave-type-badge i {
+      margin-right: 6px;
+    }
+
+    .leave-type-badge.cl { background: #dcfce7; color: #166534; }
+    .leave-type-badge.ccl { background: #dbeafe; color: #1e40af; }
+    .leave-type-badge.od { background: #fef3c7; color: #92400e; }
+    .leave-type-badge.al { background: #fce7f3; color: #9d174d; }
+    .leave-type-badge.ml { background: #fee2e2; color: #b91c1c; }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .status-indicator.pending .status-dot { background: #f59e0b; }
+    .status-indicator.approved .status-dot { background: #10b981; }
+    .status-indicator.rejected .status-dot { background: #ef4444; }
+
+    .status-indicator.pending { color: #f59e0b; }
+    .status-indicator.approved { color: #10b981; }
+    .status-indicator.rejected { color: #ef4444; }
+
+    .leave-dates {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .date-display {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .date-separator {
+      margin: 0 8px;
+      color: #94a3b8;
+    }
+
+    .duration {
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .leave-reason {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .leave-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .btn-view-details {
+      background: none;
+      border: 1px solid #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-view-details:hover {
+      background: #f8fafc;
+      color: #475569;
+    }
+
+    /* Empty State Styles */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .empty-state.center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .empty-state h4 {
+      margin: 0 0 8px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .empty-state p {
+      margin: 0 0 20px;
+      color: #94a3b8;
+      max-width: 300px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      background: #4f46e5;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary i {
+      margin-right: 8px;
+    }
+
+    /* Faculty View Styles */
+    .faculty-leaves-container {
+      margin-top: 20px;
+    }
+
+    .faculty-leave-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f1f5f9;
+    }
+
+    .faculty-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .faculty-card-header .leave-type {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .faculty-card-header .leave-type i {
+      margin-right: 8px;
+      color: #4f46e5;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-badge.pending { background: #fef3c7; color: #92400e; }
+    .status-badge.approved { background: #dcfce7; color: #166534; }
+    .status-badge.rejected { background: #fee2e2; color: #b91c1c; }
+
+    .faculty-card-dates {
+      margin-bottom: 16px;
+    }
+
+    .date-range {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .date-range i {
+      margin-right: 8px;
+      color: #94a3b8;
+    }
+
+    .days {
+      margin-left: 8px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .applied-date {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .faculty-card-reason {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border-left: 3px solid #e2e8f0;
+    }
+
+    .faculty-card-reason p {
+      margin: 0;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .faculty-card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      background: white;
+      border: 1px solid #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #475569;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline i {
+      margin-right: 6px;
+    }
+
+    .btn-outline.btn-warning {
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-outline.btn-warning:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .action-disabled {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .action-disabled i {
+      margin-right: 6px;
+    }
+
+    .rejection-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #dc2626;
+    }
+
+    .rejection-header i {
+      margin-right: 8px;
+    }
+
+    .rejection-reason {
+      margin: 0;
+      color: #721c24;
+      line-height: 1.5;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-radius: 6px;
+    }
+
+    /* Additional styles for new cards */
+    .leave-card.lop {
+      --card-color: #6b7280;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .remaining-leaves-badge {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: white;
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+      min-width: 80px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .remaining-leaves-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .remaining-leaves-badge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .remaining-count {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .remaining-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+      margin-bottom: 2px;
+    }
+
+    .remaining-subtext {
+      font-size: 0.65rem;
+      opacity: 0.7;
+    }
+
+    /* Progress indicator (optional) */
+    .remaining-leaves-badge::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: calc((10 / 13) * 100%);
+      background: rgba(255, 255, 255, 0.8);
+      transition: width 0.5s ease;
+    }
+
+    /* Different colors based on remaining leaves */
+    .remaining-leaves-badge.low {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .remaining-leaves-badge.medium {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .remaining-leaves-badge.high {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .remaining-leaves-badge {
+        align-self: flex-end;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .remaining-leaves-badge {
+        padding: 10px 14px;
+        min-width: 70px;
+      }
+
+      .remaining-count {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Add these new styles for auto-approved status and time warnings */
+    .status-indicator.auto-approved .status-dot {
+      background: #10b981;
+    }
+
+    .status-indicator.auto-approved {
+      color: #10b981;
+    }
+
+    .time-warning {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .time-warning i {
+      color: #f59e0b;
+      margin-right: 10px;
+      font-size: 16px;
+    }
+
+    .approval-deadline {
+      background: #dcfce7;
+      border: 1px solid #16a34a;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .approval-deadline i {
+      color: #16a34a;
+      margin-right: 10px;
+      font-size: 16px;
+    }
+
+    .auto-approval-tag {
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    /* New styles for status indicators */
+    .status-forwarded-hod {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-forwarded-principal {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-forwarded-remarks {
+      background-color: #fce7f3;
+      color: #9d174d;
+    }
+
+    /* Styles for HOD remarks display */
+    .hod-remarks {
+      background: #e8f4fd;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      border-left: 3px solid #2196F3;
+    }
+
+    .hod-remarks strong {
+      color: #1e40af;
+    }
+
+    /* Popup modal styles */
+    .popup-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background-color: white;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+
+    .popup-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .popup-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .popup-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: flex-end;
+    }
+
+    .popup-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .popup-btn-primary {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .popup-btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    /* Additional styles for leave flow indicators */
+    .flow-indicator {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      margin-right: 15px;
+    }
+
+    .flow-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 8px;
+      font-size: 12px;
+    }
+
+    .flow-icon.pending {
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    .flow-icon.completed {
+      background: #10b981;
+      color: white;
+    }
+
+    .flow-icon.current {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* NEW STYLES FOR HOD VIEWING STATUS */
+    .hod-viewing-status-small {
+      margin-top: 4px;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .status-indicator.viewed {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-indicator.not-viewed {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .hod-viewing-details {
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    /* Disabled state for HOD buttons */
+    .action-status.locked {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-disabled {
+      background-color: #94a3b8 !important;
+      color: white !important;
+      cursor: not-allowed !important;
+      opacity: 0.6;
+    }
+
+    .btn-disabled:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    </style>
+</head>
+<body>
+    
+  {% if messages %}
+  <div style="position: absolute; top: 20px; left:50%; transform: translateX(-50%); z-index: 1000;">
+      {% for message in messages %}
+          <div style="background-color: #d4edda;
+                      color: #155724;
+                      padding: 10px 20px;
+                      border-radius: 5px;
+                      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                      font-weight: bold;
+                      min-width: 200px;
+                      text-align: center;
+                      animation: fadeIn 0.5s, fadeOut 0.5s 2.5s forwards;">
+              {{ message }}
+          </div>
+      {% endfor %}
+  </div>
+  {% endif %}
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="approvals-header">
+            <h1 class="page-title">
+                <i class="fas fa-tasks"></i>
+                {% if user.role == "hod" %}Department Approvals
+                {% else %}Principal Approvals{% endif %}
+                {% if total_pending > 0 %}
+                <span class="pending-count-badge">{{ total_pending }}</span>
+                {% endif %}
+            </h1>
+            <a href="{% url 'dashboard' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Approval Deadline Notice -->
+        <div class="approval-deadline">
+            <i class="fas fa-clock"></i>
+            <div class="approval-deadline-content">
+                <strong>Approval Deadline:</strong> All pending leaves must be approved or rejected before 9:30 AM on the start date.
+                Leaves not processed by this time will be automatically approved.
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+<!-- <div class="filter-section">
+    <h4 style="margin-bottom: 15px; color: #475569;">Filter Approvals:</h4>
+    <div class="filter-options">
+        <button class="filter-btn active" onclick="filterTable('all')">
+            <i class="fas fa-list"></i> All
+        </button>
+        <button class="filter-btn" onclick="filterTable('applied')">
+            <i class="fas fa-paper-plane"></i> Applied
+        </button>
+        <button class="filter-btn" onclick="filterTable('viewed')">
+            <i class="fas fa-eye"></i> Viewed
+        </button>
+        <button class="filter-btn" onclick="filterTable('forwarded')">
+            <i class="fas fa-forward"></i> Forwarded
+        </button>
+        <button class="filter-btn" onclick="filterTable('remarks')">
+            <i class="fas fa-comment"></i> With Remarks
+        </button>
+    </div>
+</div> -->
+
+        <!-- Table Container -->
+        <div class="table-container">
+            <div class="table-header">
+                <h3><i class="fas fa-table"></i> Pending Leave Applications</h3>
+                <div class="table-badge">{{ total_pending }} Pending</div>
+            </div>
+            
+            {% if pending_requests %}
+            <div style="overflow-x: auto;">
+                <table class="approvals-table">
+                    <thead>
+                        <tr>
+                            <th>Faculty Details</th>
+                            <th>Leave Type</th>
+                            <th>Dates</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leave in pending_requests %}
+                        <tr data-status="{{ leave.current_status }}">
+                            <!-- Faculty Details -->
+                            <td>
+                                <div class="faculty-info">
+                                    <div class="faculty-avatar">
+                                        {{ leave.user.name|make_list|first|upper }}
+                                    </div>
+                                    <div class="faculty-details">
+                                        <div class="faculty-name">{{ leave.user.name }}</div>
+                                        <div class="faculty-meta">
+                                            {{ leave.user.department }} • {{ leave.user.role }}
+                                            <span class="faculty-id">ID: {{ leave.user.userid }}</span>
+                                        </div>
+                                        <!-- Show if forwarded from HOD -->
+                                        {% if leave.hod and user.role == "principal" %}
+                                        <div style="font-size: 11px; color: #1e40af; margin-top: 4px; display: flex; align-items: center; gap: 4px;">
+                                            <i class="fas fa-user-tie"></i>
+                                            Forwarded by: {{ leave.hod.name }}
+                                        </div>
+                                        {% endif %}
+                                        
+                                        <!-- HOD's own leave indicator -->
+                                        {% if leave.user.role == "principal" %}
+                                            <span style="font-size: 11px; color: #059669; background: #dcfce7; padding: 2px 6px; border-radius: 4px; margin-top: 4px; display: inline-block;">
+                                                <i class="fas fa-crown"></i> Principal Leave
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </td>
+                            
+                            <!-- Leave Type -->
+                            <td class="leave-type-cell">
+                                <span class="leave-type-badge {{ leave.leave_type|lower }}">
+                                    <i class="fas fa-{% if leave.leave_type == 'CL' %}sun{% elif leave.leave_type == 'ML' %}heart{% elif leave.leave_type == 'OD' %}briefcase{% elif leave.leave_type == 'EL' %}exclamation-triangle{% else %}calendar-alt{% endif %}"></i>
+                                    {{ leave.leave_type }}
+                                </span>
+                            </td>
+                            
+                            <!-- Dates -->
+                            <td class="dates-cell">
+                                <div class="date-range">
+                                    <i class="far fa-calendar-alt" style="color: #94a3b8; margin-right: 6px;"></i>
+                                    {{ leave.from_date|date:"M d, Y" }} 
+                                    <span style="color: #94a3b8; margin: 0 4px;">→</span>
+                                    {{ leave.to_date|date:"M d, Y" }}
+                                </div>
+                                <div class="days-count">
+                                    {{ leave.no_of_days }} day{{ leave.no_of_days|pluralize }}
+                                </div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+                                    <i class="far fa-clock"></i> Applied: {{ leave.created_at|date:"M d, Y" }}
+                                </div>
+                            </td>
+                            
+                            <!-- Reason -->
+                            <td class="reason-cell">
+                                <div class="reason-text">{{ leave.reason|default:"No reason provided"|truncatechars:100 }}</div>
+                                {% if leave.contact_details %}
+                                <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+                                    <i class="fas fa-phone"></i> {{ leave.contact_details|truncatechars:30 }}
+                                </div>
+                                {% endif %}
+                            </td>
+                            
+                            <!-- Status -->
+                            <!-- Status -->
+<!-- Status Column -->
+<td class="status-cell">
+    <!-- Display current status -->
+    <span class="status-badge 
+        {% if leave.current_status == 'applied' %}pending
+        {% elif leave.current_status == 'viewed_by_hod' %}forwarded  <!-- Changed from pending to forwarded -->
+        {% elif leave.current_status == 'viewed_by_principal' %}forwarded
+        {% elif leave.current_status == 'forwarded' %}forwarded
+        {% elif leave.current_status == 'remarks' %}with-remarks
+        {% elif leave.current_status == 'approved' %}auto-approved
+        {% elif leave.current_status == 'rejected' %}pending{% endif %}">
+        <i class="fas fa-{% if leave.current_status == 'applied' %}clock
+                       {% elif leave.current_status == 'viewed_by_hod' %}eye
+                       {% elif leave.current_status == 'viewed_by_principal' %}eye
+                       {% elif leave.current_status == 'forwarded' %}forward
+                       {% elif leave.current_status == 'remarks' %}comment-dots
+                       {% elif leave.current_status == 'approved' %}check-circle
+                       {% elif leave.current_status == 'rejected' %}times-circle{% endif %}"></i>
+        
+        {% if leave.current_status == 'applied' %}Applied
+        {% elif leave.current_status == 'viewed_by_hod' %}Viewed by HOD
+        {% elif leave.current_status == 'viewed_by_principal' %}Viewed by Principal
+        {% elif leave.current_status == 'forwarded' %}Forwarded to Principal
+        {% elif leave.current_status == 'remarks' %}Forwarded with Remarks
+        {% elif leave.current_status == 'approved' %}Approved by Principal
+        {% elif leave.current_status == 'rejected' %}Rejected by Principal{% endif %}
+    </span>
+    
+    <!-- Show HOD remarks if available -->
+    {% if leave.hod_remarks and leave.current_status == 'remarks' %}
+    <div style="font-size: 11px; color: #1e40af; margin-top: 4px; background: #e8f4fd; padding: 4px 8px; border-radius: 4px;">
+        "{{ leave.hod_remarks|truncatechars:40 }}"
+    </div>
+    {% endif %}
+    
+    <!-- Show rejection reason if rejected -->
+    {% if leave.current_status == 'rejected' and leave.rejection_reason %}
+    <div style="font-size: 11px; color: #dc2626; margin-top: 4px; background: #fee2e2; padding: 4px 8px; border-radius: 4px;">
+        "{{ leave.rejection_reason|truncatechars:40 }}"
+    </div>
+    {% endif %}
+</td>
+                            
+                            
+                            <!-- Actions -->
+                            <!-- Actions -->
+<!-- Actions Column -->
+<!-- Actions Column -->
+<td class="actions-cell">
+    <div class="action-buttons">
+        <!-- View Button - Always enabled -->
+        <!-- View Button - Always enabled -->
+<a href="{% url 'view_leave_details' leave.id %}" class="btn-view">
+    <i class="fas fa-eye"></i> View
+</a>
+        
+        <!-- HOD Actions -->
+        {% if user.role == "hod" %}
+            {% if leave.can_hod_take_action %}  <!-- Check if HOD can take action -->
+                <button class="btn-remarks" onclick="openForwardRemarksModal('{{ leave.id }}')">
+                    <i class="fas fa-comment"></i> Forward with Remarks
+                </button>
+                <form action="{% url 'approve_leave' leave.id %}" method="POST" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action_type" value="forward">
+                    <button type="submit" class="btn-approve">
+                        <i class="fas fa-forward"></i> Forward
+                    </button>
+                </form>
+            {% else %}
+                <!-- Disable buttons if HOD already took action -->
+                <span class="action-disabled">
+                    <i class="fas fa-check-circle"></i>
+                    {% if leave.current_status == 'forwarded' %}Forwarded
+                    {% elif leave.current_status == 'remarks' %}Forwarded with Remarks
+                    {% elif leave.current_status == 'approved' %}Approved
+                    {% elif leave.current_status == 'rejected' %}Rejected
+                    {% else %}Action Taken{% endif %}
+                </span>
+            {% endif %}
+        
+        <!-- Principal Actions -->
+        {% elif user.role == "principal" %}
+            {% if leave.can_principal_take_action %}  <!-- Check if Principal can take action -->
+                <form action="{% url 'approve_leave' leave.id %}" method="POST" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action_type" value="approve">
+                    <button type="submit" class="btn-approve">
+                        <i class="fas fa-check"></i> Approve
+                    </button>
+                </form>
+                <button class="btn-reject" onclick="openRejectModal('{{ leave.id }}', 'principal')">
+                    <i class="fas fa-times"></i> Reject
+                </button>
+            {% else %}
+                <!-- Disable buttons if final decision made -->
+                <span class="action-disabled">
+                    <i class="fas fa-check-circle"></i>
+                    {% if leave.current_status == 'approved' %}Approved
+                    {% elif leave.current_status == 'rejected' %}Rejected
+                    {% else %}Action Taken{% endif %}
+                </span>
+            {% endif %}
+        {% endif %}
+    </div>
+</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-table-state">
+                <i class="fas fa-inbox"></i>
+                <h4>No pending requests</h4>
+                <p>All caught up! There are no leaves requiring your approval.</p>
+                <a href="{% url 'dashboard' %}" class="btn-primary" style="margin-top: 20px;">
+                    <i class="fas fa-home"></i> Go to Dashboard
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Rejection Modal -->
+    <div id="rejectModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rejectModalTitle">Enter Rejection Reason</h3>
+                <button class="close-btn" onclick="closeRejectModal()">&times;</button>
+            </div>
+            <form id="rejectForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label id="rejectModalLabel" for="rejection_reason">Reason for Rejection</label>
+                    <textarea id="rejection_reason" name="rejection_reason" rows="4" required 
+                                class="form-control" placeholder="Please specify the reason..."></textarea>
+                </div>
+                <input type="hidden" id="reject_leave_id" name="leave_id" value="">
+                <input type="hidden" id="action_type" name="action_type" value="reject">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span id="submitButtonText">Submit Rejection</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forward with Remarks Modal -->
+    <div id="forwardRemarksModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Forward with Remarks</h3>
+                <button class="close-btn" onclick="closeForwardRemarksModal()">&times;</button>
+            </div>
+            <form id="forwardRemarksForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="hod_remarks">Remarks for Principal</label>
+                    <textarea id="hod_remarks" name="hod_remarks" rows="4" required 
+                                class="form-control" placeholder="Add your remarks for the principal..."></textarea>
+                </div>
+                <input type="hidden" id="forward_leave_id" name="leave_id" value="">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Forward with Remarks
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // Add to your JavaScript section
+// Modified to prevent status change for Principal
+function markAsViewed(leaveId, userRole) {
+    console.log(`Viewing leave ${leaveId} as ${userRole}`);
+    
+    // Only make AJAX call for HOD, not for Principal
+    if (userRole === 'hod') {
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        fetch(`/mark-as-viewed/${leaveId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': csrfToken
+            },
+            body: `user_role=${userRole}`
+        });
+    }
+    // For Principal, do nothing - status should remain unchanged
+}
+        // Copy JavaScript functions from your dashboard.html
+        // ALL YOUR EXISTING JAVASCRIPT CODE REMAINS THE SAME
+// Modal functions
+function openModal() {
+    document.getElementById('passwordModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('passwordModal').style.display = 'none';
+}
+
+// Rejection Modal Functions
+function closeRejectModal() {
+    document.getElementById('rejectModal').style.display = 'none';
+}
+
+function closeRejectionActionModal() {
+    document.getElementById('rejectionActionModal').style.display = 'none';
+}
+
+// Function to open Forward with Remarks modal
+function openForwardRemarksModal(leaveId) {
+    document.getElementById('forward_leave_id').value = leaveId;
+    document.getElementById('hod_remarks').value = '';
+    document.getElementById('forwardRemarksModal').style.display = 'flex';
+}
+
+// Function to close Forward with Remarks modal
+function closeForwardRemarksModal() {
+    document.getElementById('forwardRemarksModal').style.display = 'none';
+}
+
+// Handle Forward with Remarks form submission
+document.getElementById('forwardRemarksForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const leaveId = document.getElementById('forward_leave_id').value;
+    const hodRemarks = document.getElementById('hod_remarks').value;
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    
+    if (!hodRemarks.trim()) {
+        alert('Please enter remarks before forwarding.');
+        return;
+    }
+    
+    fetch(`/approve-leave/${leaveId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': csrfToken
+        },
+        body: `action_type=forward_with_remarks&hod_remarks=${encodeURIComponent(hodRemarks)}`
+    })
+    .then(response => {
+        if (response.ok) {
+            window.location.reload();
+        } else {
+            throw new Error('Network response was not ok.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while forwarding with remarks.');
+    });
+});
+
+// Function to open rejection modal (for Principal only)
+function openRejectModal(leaveId, rejector) {
+    // Only allow Principal to reject
+    if (rejector !== 'principal') {
+        alert('Only Principal can reject leaves.');
+        return;
+    }
+    
+    document.getElementById('reject_leave_id').value = leaveId;
+    document.getElementById('action_type').value = 'reject';
+    document.getElementById('rejection_reason').value = '';
+    
+    document.getElementById('rejectModalTitle').textContent = 'Reject Leave';
+    document.getElementById('rejectModalLabel').textContent = 'Reason for Rejection';
+    document.getElementById('submitButtonText').textContent = 'Submit Rejection';
+    
+    document.getElementById('rejectModal').style.display = 'flex';
+}
+
+// Handle rejection form submission (Principal only)
+document.getElementById('rejectForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const leaveId = document.getElementById('reject_leave_id').value;
+    const rejectionReason = document.getElementById('rejection_reason').value;
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    
+    if (!rejectionReason.trim()) {
+        alert('Please enter a rejection reason.');
+        return;
+    }
+    
+    fetch(`/reject-leave/${leaveId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': csrfToken
+        },
+        body: `rejection_reason=${encodeURIComponent(rejectionReason)}&action_type=reject`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                window.location.reload();
+            }
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while submitting the rejection.');
+    });
+});
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+    const passwordModal = document.getElementById('passwordModal');
+    const rejectModal = document.getElementById('rejectModal');
+    const rejectionActionModal = document.getElementById('rejectionActionModal');
+    const forwardRemarksModal = document.getElementById('forwardRemarksModal');
+    
+    if (event.target === passwordModal) closeModal();
+    if (event.target === rejectModal) closeRejectModal();
+    if (event.target === rejectionActionModal) closeRejectionActionModal();
+    if (event.target === forwardRemarksModal) closeForwardRemarksModal();
+}
+
+// Auto-dismiss messages after 3 seconds
+setTimeout(function() {
+    const messages = document.querySelectorAll('[style*="position: absolute; top: 20px;"] div');
+    messages.forEach(message => {
+        message.style.display = 'none';
+    });
+}, 3000);
+
+// Add animation to notification cards
+document.addEventListener('DOMContentLoaded', function() {
+    const notificationCards = document.querySelectorAll('.notification-card');
+    notificationCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+    });
+});
+
+// Function to open the cancel confirmation modal
+function openCancelModal(leaveId) {
+    document.getElementById('cancelLeaveId').value = leaveId;
+    document.getElementById('cancelModal').style.display = 'flex';
+}
+
+// Function to close the cancel confirmation modal
+function closeCancelModal() {
+    document.getElementById('cancelModal').style.display = 'none';
+}
+
+// Function to cancel the leave application
+function confirmCancelLeave() {
+    const leaveId = document.getElementById('cancelLeaveId').value;
+    const csrfToken = getCSRFToken();
+    
+    console.log('Attempting to cancel leave ID:', leaveId);
+    console.log('CSRF Token present:', !!csrfToken);
+    
+    // Show loading state
+    const confirmBtn = document.querySelector('#cancelModal .btn-warning');
+    const originalText = confirmBtn.innerHTML;
+    confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    confirmBtn.disabled = true;
+    
+    fetch(`/cancel-leave/${leaveId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': csrfToken
+        },
+        credentials: 'include'
+    })
+    .then(response => {
+        console.log('Response status:', response.status);
+        
+        if (response.status === 401) {
+            return response.json().then(data => {
+                throw new Error('SESSION_EXPIRED: ' + (data.message || 'Session expired'));
+            });
+        }
+        
+        if (!response.ok) {
+            throw new Error('HTTP error: ' + response.status);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Response data:', data);
+        
+        // Restore button state
+        confirmBtn.innerHTML = originalText;
+        confirmBtn.disabled = false;
+        
+        if (data.status === 'success') {
+            const leaveCard = document.querySelector(`.faculty-leave-card[data-leave-id="${leaveId}"]`);
+            if (leaveCard) {
+                leaveCard.style.opacity = '0';
+                leaveCard.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    leaveCard.remove();
+                    
+                    const leaveContainer = document.querySelector('.faculty-leaves-container');
+                    const leaveCards = leaveContainer.querySelectorAll('.faculty-leave-card');
+                    
+                    if (leaveCards.length === 0) {
+                        showEmptyState();
+                    }
+                }, 500);
+            }
+            
+            closeCancelModal();
+            showNotification('Leave application has been cancelled successfully.', 'success');
+        } else {
+            alert('Error: ' + (data.message || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        
+        confirmBtn.innerHTML = originalText;
+        confirmBtn.disabled = false;
+        
+        if (error.message.includes('SESSION_EXPIRED')) {
+            showNotification('Your session has expired. Please log in again.', 'error', true);
+        } else {
+            alert('An error occurred while cancelling the leave application: ' + error.message);
+        }
+    });
+}
+
+// Helper function to get CSRF token
+function getCSRFToken() {
+    let csrfToken = document.querySelector('[name=csrfmiddlewaretoken]');
+    if (csrfToken) {
+        return csrfToken.value;
+    }
+    
+    const name = 'csrftoken';
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Helper function to show notifications
+function showNotification(message, type = 'info', reload = false) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 5px;
+        color: white;
+        z-index: 10000;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        animation: slideIn 0.3s ease;
+    `;
+    
+    if (type === 'error') {
+        notification.style.backgroundColor = '#dc3545';
+    } else if (type === 'success') {
+        notification.style.backgroundColor = '#28a745';
+    } else {
+        notification.style.backgroundColor = '#17a2b8';
+    }
+    
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => {
+            if (document.body.contains(notification)) {
+                document.body.removeChild(notification);
+            }
+            if (reload) {
+                window.location.reload();
+            }
+        }, 300);
+    }, 5000);
+}
+
+// Helper function to show empty state
+function showEmptyState() {
+    const leaveContainer = document.querySelector('.faculty-leaves-container');
+    const emptyState = document.createElement('div');
+    emptyState.className = 'empty-state center';
+    emptyState.innerHTML = `
+        <div class="empty-icon">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+        <h4>No active applications</h4>
+        <p>You haven't applied for any leaves or all your applications have been processed.</p>
+        <a href="{% url 'leave_form' %}" class="btn-primary">
+            <i class="fas fa-plus"></i> Apply for Leave
+        </a>
+    `;
+    leaveContainer.appendChild(emptyState);
+}
+
+// Add CSS animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+
+// Keep session alive
+function keepSessionAlive() {
+    setInterval(() => {
+        fetch('/keep-alive/', {
+            method: 'GET',
+            credentials: 'include'
+        })
+        .then(response => {
+            if (!response.ok) {
+                console.warn('Session keep-alive failed');
+            }
+        })
+        .catch(error => {
+            console.error('Session keep-alive error:', error);
+        });
+    }, 15 * 60 * 1000);
+}
+
+// New functions for handling rejection actions
+function handleRejectionAction(action) {
+    const leaveId = document.getElementById('rejectedLeaveId').value;
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    
+    fetch(`/handle-rejection/${leaveId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': csrfToken
+        },
+        body: `action=${action}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            closeRejectionActionModal();
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                window.location.reload();
+            }
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while processing your choice.');
+    });
+}
+
+function showRejectionActionModal(leaveId, fromDate, toDate, rejectionReason, rejectedBy) {
+    console.log('Showing rejection modal for leave:', leaveId);
+    
+    document.getElementById('rejectedLeaveId').value = leaveId;
+    document.getElementById('rejectedFromDate').textContent = fromDate;
+    document.getElementById('rejectedToDate').textContent = toDate;
+    
+    if (rejectionReason && rejectionReason !== 'None') {
+        document.getElementById('rejectionReason').textContent = rejectionReason;
+    } else {
+        document.getElementById('rejectionReason').textContent = 'No reason provided';
+    }
+    
+    if (rejectedBy && rejectedBy !== 'None') {
+        document.getElementById('rejectedBy').textContent = rejectedBy;
+    } else {
+        document.getElementById('rejectedBy').textContent = 'Unknown';
+    }
+    
+    var modal = document.getElementById('rejectionActionModal');
+    modal.style.display = 'flex';
+}
+
+// Function to show rejection details in a modal
+function showRejectionDetails(rejectionReason, rejectedBy) {
+    const modal = document.createElement('div');
+    modal.id = 'rejectionDetailsModal';
+    modal.className = 'modal';
+    modal.style.display = 'flex';
+    modal.innerHTML = `
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Rejection Details</h3>
+                <button class="close-btn" onclick="closeRejectionDetailsModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <p><strong>Rejected by:</strong> ${rejectedBy || 'Not specified'}</p>
+                <p><strong>Reason:</strong></p>
+                <div style="background: #f8fafc; padding: 12px; border-radius: 8px; margin-top: 10px;">
+                    <p>${rejectionReason || 'No reason provided'}</p>
+                </div>
+            </div>
+            <button class="submit-btn" onclick="closeRejectionDetailsModal()">
+                <i class="fas fa-times"></i> Close
+            </button>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+}
+
+// Function to close the rejection details modal
+function closeRejectionDetailsModal() {
+    const modal = document.getElementById('rejectionDetailsModal');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+// Check if there are rejected leaves that need action when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, checking for rejected leave info');
+    
+    {% if rejected_leave_info %}
+        console.log('Rejected leave info found in template:', {
+            leave_id: '{{ rejected_leave_info.leave_id }}',
+            from_date: '{{ rejected_leave_info.from_date }}',
+            to_date: '{{ rejected_leave_info.to_date }}',
+            rejection_reason: '{{ rejected_leave_info.rejection_reason }}',
+            rejected_by: '{{ rejected_leave_info.rejected_by }}'
+        });
+        
+        {% if rejected_leave_info.leave_id and rejected_leave_info.from_date and rejected_leave_info.to_date %}
+            console.log('All required fields present, calling showRejectionActionModal');
+            showRejectionActionModal(
+                '{{ rejected_leave_info.leave_id }}',
+                '{{ rejected_leave_info.from_date }}',
+                '{{ rejected_leave_info.to_date }}',
+                '{{ rejected_leave_info.rejection_reason }}',
+                '{{ rejected_leave_info.rejected_by }}'
+            );
+        {% endif %}
+    {% else %}
+        console.log('No rejected_leave_info found in template context');
+    {% endif %}
+    
+    // Start session keep-alive
+    keepSessionAlive();
+});
+
+// New function to check approval deadlines
+function checkApprovalDeadlines() {
+    console.log("Checking approval deadlines...");
+}
+
+// Check deadlines every minute
+setInterval(checkApprovalDeadlines, 60000);
+
+// Initial check
+document.addEventListener('DOMContentLoaded', checkApprovalDeadlines);
+
+// Close modal if clicked outside
+window.addEventListener('click', function(event) {
+    const modal = document.getElementById('cancelModal');
+    if (event.target === modal) {
+        closeCancelModal();
+    }
+});
+
+// Initialize today's date for the date inputs
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
+    
+    if (startDateInput) startDateInput.value = today;
+    if (endDateInput) endDateInput.value = today;
+});
+function openLogoutModal() {
+  document.getElementById("logoutModal").style.display = "block";
+}
+
+function closeLogoutModal() {
+  document.getElementById("logoutModal").style.display = "none";
+}
+        // Filter Table Function
+        function filterTable(filterType) {
+    const rows = document.querySelectorAll('.approvals-table tbody tr');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    
+    // Update active filter button
+    filterButtons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    rows.forEach(row => {
+        const status = row.getAttribute('data-status');
+        
+        switch(filterType) {
+            case 'all':
+                row.style.display = '';
+                break;
+            case 'applied':
+                row.style.display = (status === 'applied') ? '' : 'none';
+                break;
+            case 'viewed':
+                row.style.display = (status.includes('viewed')) ? '' : 'none';
+                break;
+            case 'forwarded':
+                row.style.display = (status === 'forwarded') ? '' : 'none';
+                break;
+            case 'remarks':
+                row.style.display = (status === 'remarks') ? '' : 'none';
+                break;
+        }
+    });
+}
+        
+        // Add row hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('.approvals-table tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s ease';
+                });
+            });
+            
+            // Auto-refresh every 30 seconds
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    location.reload();
+                }
+            }, 30000);
+        });
+        
+        // Add your existing JavaScript functions here
+        // (openModal, closeModal, openRejectModal, etc.)
+        
+        function openRejectModal(leaveId, rejector) {
+            if (rejector !== 'principal') {
+                alert('Only Principal can reject leaves.');
+                return;
+            }
+            
+            document.getElementById('reject_leave_id').value = leaveId;
+            document.getElementById('rejection_reason').value = '';
+            document.getElementById('rejectModalTitle').textContent = 'Reject Leave';
+            document.getElementById('rejectModalLabel').textContent = 'Reason for Rejection';
+            document.getElementById('submitButtonText').textContent = 'Submit Rejection';
+            
+            document.getElementById('rejectModal').style.display = 'flex';
+        }
+
+        function closeRejectModal() {
+            document.getElementById('rejectModal').style.display = 'none';
+        }
+
+        function openForwardRemarksModal(leaveId) {
+            document.getElementById('forward_leave_id').value = leaveId;
+            document.getElementById('hod_remarks').value = '';
+            document.getElementById('forwardRemarksModal').style.display = 'flex';
+        }
+
+        function closeForwardRemarksModal() {
+            document.getElementById('forwardRemarksModal').style.display = 'none';
+        }
+
+        // Form submission for forward with remarks
+        document.getElementById('forwardRemarksForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const leaveId = document.getElementById('forward_leave_id').value;
+            const hodRemarks = document.getElementById('hod_remarks').value;
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            
+            if (!hodRemarks.trim()) {
+                alert('Please enter remarks before forwarding.');
+                return;
+            }
+            
+            fetch(`/approve-leave/${leaveId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': csrfToken
+                },
+                body: `action_type=forward_with_remarks&hod_remarks=${encodeURIComponent(hodRemarks)}`
+            })
+            .then(response => {
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    throw new Error('Network response was not ok.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while forwarding with remarks.');
+            });
+        });
+
+        // Form submission for rejection (principal)
+        document.getElementById('rejectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const leaveId = document.getElementById('reject_leave_id').value;
+            const rejectionReason = document.getElementById('rejection_reason').value;
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            
+            if (!rejectionReason.trim()) {
+                alert('Please enter a rejection reason.');
+                return;
+            }
+            
+            fetch(`/reject-leave/${leaveId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': csrfToken
+                },
+                body: `rejection_reason=${encodeURIComponent(rejectionReason)}&action_type=reject`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    if (data.redirect) {
+                        window.location.href = data.redirect;
+                    } else {
+                        window.location.reload();
+                    }
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while submitting the rejection.');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Reports | Principal Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --primary-dark: #1a68d1;
+            --primary-light: #e8f2ff;
+            --accent: #ff6b8b;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --divider: #e2e8f0;
+            --background: #f7fafc;
+            --card-bg: #ffffff;
+            --success: #0abb92;
+            --warning: #ffa800;
+            --error: #fd397a;
+            --info: #5578eb;
+            --gradient-start: #4b9fff;
+            --gradient-end: #2c7be5;
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(120deg, var(--gradient-start), var(--gradient-end));
+            border-radius: var(--border-radius);
+            color: white;
+            box-shadow: 0 10px 20px rgba(44, 123, 229, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .page-title {
+            font-weight: 700;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-info {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+        }
+        
+        .user-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--primary-light);
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .filter-input, .filter-select {
+            padding: 10px 14px;
+            border: 1px solid var(--divider);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        
+        .filter-input:focus, .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.2);
+        }
+        
+        .filter-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(44, 123, 229, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: #d9e7ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(44, 123, 229, 0.2);
+        }
+        
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--divider);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .summary-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-total .summary-value { color: var(--primary); }
+        .card-approved .summary-value { color: var(--success); }
+        .card-pending .summary-value { color: var(--warning); }
+        .card-rejected .summary-value { color: var(--error); }
+        
+        /* Table Section */
+        .table-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--primary-light);
+        }
+        
+        .table-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+            background: var(--primary-light);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--primary);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--divider);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--card-bg);
+            font-size: 13px;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 14px;
+            font-size: 13px;
+            position: sticky;
+            top: 0;
+        }
+        
+        th:first-child {
+            border-top-left-radius: 10px;
+        }
+        
+        th:last-child {
+            border-top-right-radius: 10px;
+        }
+        
+        td {
+            padding: 14px;
+            border-bottom: 1px solid var(--divider);
+            font-size: 13px;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover td {
+            background-color: var(--primary-light);
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .status-approved {
+            background: rgba(10, 187, 146, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(10, 187, 146, 0.3);
+        }
+        
+        .status-pending {
+            background: rgba(255, 168, 0, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 168, 0, 0.3);
+        }
+        
+        .status-rejected {
+            background: rgba(253, 57, 122, 0.15);
+            color: var(--error);
+            border: 1px solid rgba(253, 57, 122, 0.3);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: var(--primary-light);
+        }
+        
+        .empty-state p {
+            font-size: 14px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+        
+        .pagination-btn {
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--divider);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .pagination-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            th, td {
+                padding: 12px;
+            }
+            
+            .user-info {
+                flex-wrap: wrap;
+            }
+            
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .filter-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .filter-section, .table-section, .summary-cards {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .filter-section { animation-delay: 0.1s; }
+        .summary-cards { animation-delay: 0.2s; }
+        .table-section { animation-delay: 0.3s; }
+        
+        /* Decorative Elements */
+        .decorative-corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 0 var(--border-radius) 0 10px;
+            background: var(--primary-light);
+            top: 0;
+            right: 0;
+            z-index: 0;
+        }
+        
+        .pattern-dots {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .pattern-dots::before {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 60px;
+            background-image: radial-gradient(var(--primary) 2px, transparent 2px);
+            background-size: 10px 10px;
+        }
+        
+        /* Calendar icon for date inputs */
+        .date-input-wrapper {
+            position: relative;
+        }
+        
+        .date-input-wrapper::after {
+            content: '\f073';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+        
+        /* Loading spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Chart container */
+        .chart-container {
+            height: 300px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 class="page-title"><i class="fas fa-university"></i> College Reports</h1>
+                <div class="user-info">
+                    <span><i class="fas fa-user"></i> {{ user.name }}</span>
+                    <span><i class="fas fa-id-badge"></i> {{ user.userid }}</span>
+                    <span><i class="fas fa-user-tie"></i> Principal</span>
+                </div>
+            </div>
+            <a href="{% url 'dashboard' %}" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+        
+        <!-- Summary Statistics -->
+        <div class="summary-cards">
+            <div class="summary-card card-total">
+                <div class="summary-value">{{ total_leaves }}</div>
+                <div class="summary-label">Total Leaves</div>
+            </div>
+            <div class="summary-card card-approved">
+                <div class="summary-value">{{ approved_leaves }}</div>
+                <div class="summary-label">Approved Leaves</div>
+            </div>
+            <div class="summary-card card-pending">
+                <div class="summary-value">{{ pending_leaves }}</div>
+                <div class="summary-label">Pending Leaves</div>
+            </div>
+            <div class="summary-card card-rejected">
+                <div class="summary-value">{{ rejected_leaves }}</div>
+                <div class="summary-label">Rejected Leaves</div>
+            </div>
+        </div>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="decorative-corner"></div>
+            <h2 class="section-title"><i class="fas fa-filter"></i> Filter Reports</h2>
+            <form method="GET" action="{% url 'college_reports' %}">
+                <div class="filter-grid">
+                    <div class="filter-item">
+                        <label class="filter-label">Department</label>
+                        <select name="department" class="filter-select">
+                            <option value="">All Departments</option>
+                            {% for dept in departments %}
+                            <option value="{{ dept }}" {% if request.GET.department == dept %}selected{% endif %}>{{ dept }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">User ID</label>
+                        <input type="text" name="userid" class="filter-input" placeholder="Enter User ID" value="{{ request.GET.userid }}">
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">Date Range</label>
+                        <input type="text" name="date_range" id="date-range" class="filter-input" placeholder="Select date range" value="{{ request.GET.date_range }}">
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">Academic Year</label>
+                        <select name="year" class="filter-select">
+                            <option value="">All Years</option>
+                            {% for year in academic_years %}
+                            <option value="{{ year }}" {% if request.GET.year == year|stringformat:"s" %}selected{% endif %}>{{ year }}-{{ year|add:1 }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">Leave Type</label>
+                        <select name="leave_type" class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="CL" {% if request.GET.leave_type == 'CL' %}selected{% endif %}>Casual Leave</option>
+                            <option value="CCL" {% if request.GET.leave_type == 'CCL' %}selected{% endif %}>Compensatory Casual Leave</option>
+                            <option value="EL" {% if request.GET.leave_type == 'EL' %}selected{% endif %}>Emergency Leave</option>
+                            <option value="OD" {% if request.GET.leave_type == 'OD' %}selected{% endif %}>On Duty</option>
+                            <option value="AL" {% if request.GET.leave_type == 'AL' %}selected{% endif %}>Academic Leave</option>
+                            <option value="ML" {% if request.GET.leave_type == 'ML' %}selected{% endif %}>Maternity Leave</option>
+                            <option value="LOP" {% if request.GET.leave_type == 'LOP' %}selected{% endif %}>Loss of Pay</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">Status</label>
+                        <select name="status" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="approved" {% if request.GET.status == 'approved' %}selected{% endif %}>Approved</option>
+                            <option value="pending" {% if request.GET.status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="rejected" {% if request.GET.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel"></i> Export Excel
+                    </button>
+                </div>
+            </form>
+            <div class="pattern-dots"></div>
+        </div>
+
+        <!-- College Leave Reports Table -->
+        <div class="table-section">
+            <div class="decorative-corner"></div>
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-table"></i> College Leave Details</h2>
+                <div>
+                    <span style="font-size: 13px; color: var(--text-secondary);">
+                        Showing {{ leaves|length }} records
+                    </span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="college-table">
+                    <thead>
+                        <tr>
+                            <th>Faculty Name</th>
+                            <th>User ID</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Leave Type</th>
+                            <th>From Date</th>
+                            <th>To Date</th>
+                            <th>Days</th>
+                            <th>Status</th>
+                            <th>Applied On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leave in leaves %}
+                        <tr>
+                            <td><strong>{{ leave.user.name }}</strong></td>
+                            <td>{{ leave.user.userid }}</td>
+                            <td>{{ leave.user.department.name }}</td>
+                            <td>
+                                <span style="text-transform: capitalize;">{{ leave.user.role }}</span>
+                            </td>
+                            <td>{{ leave.leave_type }}</td>
+                            <td>{{ leave.from_date }}</td>
+                            <td>{{ leave.to_date }}</td>
+                            <td>{{ leave.no_of_days }}</td>
+                            <td>
+                                {% if leave.principal_approved == 'approved' and leave.hod_approved == 'approved' %}
+                                <span class="status-badge status-approved">Approved</span>
+                                {% elif leave.principal_approved == 'rejected' or leave.hod_approved == 'rejected' %}
+                                <span class="status-badge status-rejected">Rejected</span>
+                                {% else %}
+                                <span class="status-badge status-pending">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ leave.created_at|date:"Y-m-d" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="10" class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>No leave records found for the selected filters</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            {% if leaves.has_other_pages %}
+            <div class="pagination">
+                {% if leaves.has_previous %}
+                <button class="pagination-btn" onclick="changePage({{ leaves.previous_page_number }})">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                {% endif %}
+                
+                {% for i in leaves.paginator.page_range %}
+                {% if leaves.number == i %}
+                <button class="pagination-btn active">{{ i }}</button>
+                {% else %}
+                <button class="pagination-btn" onclick="changePage({{ i }})">{{ i }}</button>
+                {% endif %}
+                {% endfor %}
+                
+                {% if leaves.has_next %}
+                <button class="pagination-btn" onclick="changePage({{ leaves.next_page_number }})">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <div class="pattern-dots"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Initialize date range picker
+        document.addEventListener('DOMContentLoaded', function() {
+            flatpickr("#date-range", {
+                mode: "range",
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "M j, Y",
+                placeholder: "Select date range"
+            });
+            
+            // Add subtle animations to elements when they come into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observe all sections
+            document.querySelectorAll('.filter-section, .table-section, .summary-cards').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+            
+            // Reset form functionality
+            document.querySelector('button[type="reset"]').addEventListener('click', function() {
+                document.querySelectorAll('.filter-input, .filter-select').forEach(input => {
+                    if (input.type === 'text' || input.type === 'date') {
+                        input.value = '';
+                    } else if (input.tagName === 'SELECT') {
+                        input.selectedIndex = 0;
+                    }
+                });
+                // Clear the date range picker
+                const dateRange = document.getElementById('date-range');
+                if (dateRange._flatpickr) {
+                    dateRange._flatpickr.clear();
+                }
+            });
+        });
+        
+        // Change page function
+        function changePage(page) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('page', page);
+            window.location.href = url.toString();
+        }
+        
+        // Export to Excel function
+        function exportToExcel() {
+            // Show loading state
+            const exportBtn = document.querySelector('[onclick="exportToExcel()"]');
+            const originalHtml = exportBtn.innerHTML;
+            exportBtn.innerHTML = '<div class="loading"></div> Exporting...';
+            exportBtn.disabled = true;
+            
+            // Collect filter parameters
+            const params = new URLSearchParams();
+            
+            // Add all filter values
+            const department = document.querySelector('select[name="department"]').value;
+            const userid = document.querySelector('input[name="userid"]').value;
+            const date_range = document.querySelector('input[name="date_range"]').value;
+            const year = document.querySelector('select[name="year"]').value;
+            const leave_type = document.querySelector('select[name="leave_type"]').value;
+            const status = document.querySelector('select[name="status"]').value;
+            
+            if (department) params.append('department', department);
+            if (userid) params.append('userid', userid);
+            if (date_range) params.append('date_range', date_range);
+            if (year) params.append('year', year);
+            if (leave_type) params.append('leave_type', leave_type);
+            if (status) params.append('status', status);
+            
+            // Make API request to export data
+            fetch(`/api/college-reports/export/?${params.toString()}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Export failed');
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                // Create download link
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `college_reports_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                // Restore button state
+                exportBtn.innerHTML = originalHtml;
+                exportBtn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error exporting data:', error);
+                alert('Failed to export data. Please try again.');
+                
+                // Restore button state
+                exportBtn.innerHTML = originalHtml;
+                exportBtn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

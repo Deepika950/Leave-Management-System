@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Leave Application</title>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <!-- Add these after your existing scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Your existing CSS styles remain the same */
+    :root {
+      --primary: #4361ee;
+      --primary-light: #e0e7ff;
+      --secondary: #3f37c9;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f1f5f9;
+      color: var(--dark);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-450px);
+      background-color: white;
+      color: var(--primary);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .back-btn:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateX(-450px) translateY(-2px);
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .back-btn svg {
+      margin-right: 0.5rem;
+      width: 1rem;
+      height: 1rem;
+      fill: currentColor;
+    }
+
+    .form-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .form-header h1 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 1.8rem;
+    }
+
+    .form-header p {
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .form-header::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f1f5f9' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-size: cover;
+    }
+
+    .form-body {
+      padding: 2rem;
+    }
+
+    .form-section {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .form-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .section-title svg {
+      margin-right: 0.75rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -0.75rem 1rem;
+    }
+
+    .form-group {
+      flex: 1 0 0;
+      min-width: 250px;
+      padding: 0 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .form-group label.required::after {
+      content: " *";
+      color: var(--danger);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+      background-color: var(--light);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231e293b' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 12px;
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .class-arrangement {
+      margin-top: 1.5rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      background-color: #f8fafc;
+    }
+
+    .class-arrangement h4 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .arrangement-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      background-color: white;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .arrangement-table th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.75rem 1rem;
+      padding-left: 30px;
+      text-align: left;
+    }
+    .arrangement-table th,
+    .arrangement-table td {
+      width: 16.666%; /* 6 columns = ~16.66% each */
+      min-width: 120px; /* Minimum width for each cell */
+      max-width: 200px; /* Maximum width for each cell */
+      overflow: hidden;
+      white-space: wrap;
+      text-overflow: ellipsis;
+  
+    } 
+    .arrangement-table td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+    }
+
+    .arrangement-table select,
+    .arrangement-table input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+      background-color: var(--light);
+      transition: all 0.2s ease;
+    }
+
+    .arrangement-table select:focus,
+    .arrangement-table input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .arrangement-table select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231e293b' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 10px;
+      padding-right: 2rem;
+    }
+
+    .select2-container--default .select2-selection--single {
+      height: 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.375rem;
+      background-color: var(--light);
+      padding: 0.5rem 0.75rem;
+    }
+
+    .select2-container--default .select2-selection--single:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+      color: var(--dark);
+      line-height: 1.5;
+      padding-left: 0;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+      height: 36px;
+      right: 6px;
+    }
+
+    .select2-container--default .select2-dropdown {
+      border: 1px solid #cbd5e1;
+      border-radius: 0.375rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+      background-color: var(--primary);
+    }
+    
+
+    .add-row-btn, .add-day-btn {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 0.5rem;
+    }
+  
+    .add-day-btn {
+      float: right;
+    }
+
+    .add-row-btn:hover, .add-day-btn:hover {
+      background-color: #dbe4ff;
+    }
+
+    .add-row-btn:disabled, .add-day-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background-color: var(--primary-light);
+    }
+
+    .add-row-btn svg, .add-day-btn svg {
+      margin-right: 0.5rem;
+      width: 1rem;
+      height: 1rem;
+      fill: currentColor;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 1.5rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .error-message {
+      color: var(--danger);
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .day-badge {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-left: 0.5rem;
+    }
+
+    @media (max-width: 1000px) {
+      .back-btn {
+        left: 1.5rem;
+        transform: none;
+      }
+      
+      .back-btn:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-group {
+        flex: 1 0 100%;
+      }
+      
+      .form-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .back-btn {
+        top: 1rem;
+        left: 1rem;
+        padding: 0.4rem 0.8rem;
+      }
+      
+      .arrangement-table {
+        display: block;
+        overflow-x: auto;
+      }
+      
+      .select2-container {
+        width: 100% !important;
+      }
+      
+      .add-day-btn {
+        float: none;
+        margin-top: 1rem;
+      }
+    }
+
+    .error-message {
+    color: var(--danger);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background-color: #FEF2F2;
+    border: 1px solid var(--danger);
+    border-radius: 0.375rem;
+    display: none;
+}
+.alert {
+  padding: 12px 20px;
+  margin: 16px 0;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  background-color: #4361ee;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.alert-success {
+  background-color: #10b981;
+}
+
+.alert-error {
+  background-color: #346fc9;
+}
+
+.alert-warning {
+  background-color: #f59e0b;
+}
+
+.alert-info {
+  background-color: #3b82f6;
+}
+
+.alert-icon {
+  margin-right: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* For positioning on the right side like the welcome message */
+.alert-right {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  max-width: 300px;
+  z-index: 1000;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* File upload styling */
+/* File Input Styling */
+.form-control-file {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 2px dashed #ced4da;
+  border-radius: 0.5rem;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-control-file:hover {
+  border-color: #4b6cb7;
+  background-color: #e9ecef;
+}
+
+.form-control-file:focus {
+  outline: none;
+  border-color: #4b6cb7;
+  box-shadow: 0 0 0 0.2rem rgba(75, 108, 183, 0.25);
+}
+
+.file-upload-wrapper {
+  margin-bottom: 1rem;
+}
+
+/* Style for the file input */
+.form-control-file::file-selector-button {
+  padding: 0.5rem 1rem;
+  margin-right: 1rem;
+  background: linear-gradient(to right, #4b6cb7, #1e428b);
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-control-file::file-selector-button:hover {
+  background: linear-gradient(to right, #5b7cc7, #2e529b);
+}
+
+/* For better cross-browser compatibility */
+.form-control-file::-webkit-file-upload-button {
+  padding: 0.5rem 1rem;
+  margin-right: 1rem;
+  background: linear-gradient(to right, #4b6cb7, #1e428b);
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-control-file::-webkit-file-upload-button:hover {
+  background: linear-gradient(to right, #5b7cc7, #2e529b);
+}
+  </style>
+</head>
+<body>
+  {% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-right">
+      <span class="alert-icon">
+        {% if message.tags == 'success' %}&#10004;
+        {% elif message.tags == 'error' %}&#9888;
+        {% elif message.tags == 'warning' %}&#9888;
+        {% else %}&#8505;{% endif %}
+      </span>
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+  <button class="back-btn" onclick="window.location.href='/dashboard'">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+    </svg>
+    Back to Dashboard
+  </button>
+  
+  <div class="container">
+    <div class="form-header">
+      <h1>Faculty Leave Application</h1>
+      <p>Please fill out this form to request leave approval</p>
+    </div>
+
+    <div class="form-body">
+      <form method="POST" id="leaveForm" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-section">
+          <h3 class="section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            Personal Information
+          </h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" class="form-control" value="{{ user.name }}" readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="employee-id">Employee ID</label>
+              <input type="text" id="employee-id" name="employee_id" class="form-control" value="{{ user.userid }}" readonly>
+            </div>  
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="designation">Designation</label>
+              <input type="text" id="designation" class="form-control" value="{{ user.designation }}" readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="department">Department</label>
+              <input type="text" id="department" class="form-control" value="{{ user.department }}" readonly>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h3 class="section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+            </svg>
+            Leave Details
+          </h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="leave-type" class="required">Leave Type</label>
+              <select id="leave-type" name="leave_type" class="form-control" required>
+                <option value="">Select Leave Type</option>
+                <option value="CL" {% if leave and leave.leave_type == "CL" %}selected{% endif %}>Casual Leave (CL)</option>
+                <option value="CCL" {% if leave and leave.leave_type == "CCL" %}selected{% endif %}>Compensatory Casual Leave(CCL)</option>
+                <option value="AL" {% if leave and leave.leave_type == "AL" %}selected{% endif %}>Academic Leave (AL)</option>
+                <option value="EL" {% if leave and leave.leave_type == "EL" %}selected{% endif %}>Emergency Leave (EL)</option>
+                {% if show_maternity %}
+                <option value="ML" {% if leave and leave.leave_type == "ML" %}selected{% endif %}>Maternity Leave (ML)</option>
+                {% endif %}
+                <option value="OD" {% if leave and leave.leave_type == "OD" %}selected{% endif %}>On Duty (OD)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="days-applied" class="required">Number of Days</label>
+              <select id="days-applied" name="days_applied" class="form-control" required>
+                <option value="">Select Days</option>
+                <option value="1" {% if leave and leave.no_of_days == 1 %}selected{% endif %}>1 Day</option>
+                <option value="2" {% if leave and leave.no_of_days == 2 %}selected{% endif %}>2 Days</option>
+                <option value="3" {% if leave and leave.no_of_days == 3 %}selected{% endif %}>3 Days</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="from-date" class="required">From Date</label>
+              <input type="date" id="from-date" name="from_date" class="form-control" value="{% if leave %}{{ leave.from_date|date:'Y-m-d' }}{% endif %}" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="to-date" class="required">To Date</label>
+              <input type="date" id="to-date" name="to_date" class="form-control" value="{% if leave %}{{ leave.to_date|date:'Y-m-d' }}{% endif %}" required readonly>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="reason" class="required" id="reason-label">Reason for Leave</label>
+            <textarea id="reason" name="reason" class="form-control" required>{% if leave %}{{ leave.reason }}{% endif %}</textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-details" class="required">Contact Details During Leave</label>
+              <input type="text" id="contact-details" name="contact_details" class="form-control" value="{% if leave %}{{ leave.contact_details }}{% else %}{{ user.phone }}{% endif %}" placeholder="Phone number where you can be reached" readonly>
+            </div>
+            
+            <div class="form-group">
+              <label for="alternate-contact">Alternate Contact Number</label>
+              <input type="tel" id="alternate-contact" name="alternate_contact" class="form-control" 
+       value="{% if leave %}{{ leave.alternate_contact }}{% endif %}" 
+       placeholder="Alternate phone number (optional)" 
+       maxlength="10" 
+       pattern="[0-9]{10}" 
+        title="Please enter exactly 10 digits (optional)"
+         oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+            </div>
+          </div>
+          
+          <div id="date-error" class="error-message">
+            <!-- Message will be dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Simplified Supporting Documents Section -->
+<div class="form-section">
+  <h3 class="section-title">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+    </svg>
+    Supporting Documents
+  </h3>
+  
+  <!-- File Upload Input -->
+  <div class="form-group">
+    <label for="proof_documents">Upload Documents <span class="text-muted">(Optional)</span></label>
+    <div class="file-upload-wrapper">
+      <input type="file" id="proof_documents" name="proof_documents" 
+             class="form-control-file" 
+             accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" 
+             multiple>
+      <small class="form-text text-muted">
+        Upload supporting documents (medical certificate, travel tickets, etc.)<br>
+        Max file size: 10MB per file. Formats: PDF, DOC, JPG, PNG
+      </small>
+    </div>
+  </div>
+</div>
+
+        <!-- Condition to show class arrangements only for non-CCL leave types -->
+        {% if not leave or leave.leave_type != "CCL" %}
+        <div class="form-section" id="class-arrangement-section">
+          <h3 class="section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+            </svg>
+            Class Arrangements
+          </h3>
+          
+          <div id="class-arrangements-container">
+            <!-- Day 1 arrangement -->
+            <div class="class-arrangement" id="day-1">
+              <h4>Day 1: Classes to be Covered <span class="day-badge" id="day1-date-badge"></span></h4>
+              
+              <table class="arrangement-table" data-day="1">
+                <thead>
+                  <tr>
+                    <th>Branch</th>
+                    <th>Year</th>
+                    <th>Section</th>
+                    <th>Period</th>
+                    <th>Subject</th>
+                    <th>Covering Faculty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for i in "123"|make_list %}
+                  {% with counter=forloop.counter %}
+                  <tr>
+                    <td>
+                      <select name="day1_branch{{ counter }}" class="branch-dropdown" style="width: 100%;">
+                        <option value="">Select</option>
+                        <option value="CIVIL" {% if class_arrangements.0 and class_arrangements.0.branch == "CIVIL" %}selected{% endif %}>CIV-Civil Engineering</option>
+                        <option value="MECH" {% if class_arrangements.0 and class_arrangements.0.branch == "MECH" %}selected{% endif %}>MECH-Mechanical Engineering</option>
+                        <option value="EEE" {% if class_arrangements.0 and class_arrangements.0.branch == "EEE" %}selected{% endif %}>EEE-Electrical and Electronics Engineering</option>
+                        <option value="ECE" {% if class_arrangements.0 and class_arrangements.0.branch == "ECE" %}selected{% endif %}>ECE-Electronics and Communication Engineering</option>
+                        <option value="CSE" {% if class_arrangements.0 and class_arrangements.0.branch == "CSE" %}selected{% endif %}>CSE-Computer Science and Engineering</option>
+                        <option value="CSE-AI" {% if class_arrangements.0 and class_arrangements.0.branch == "CSE-AI" %}selected{% endif %}>CAI-Computer Science and Engineering(Artificial Intelligence)</option>
+                        <option value="CSE-DS" {% if class_arrangements.0 and class_arrangements.0.branch == "CSE-DS" %}selected{% endif %}>CDS-Computer Science and Engineering(Data Science)</option>
+                      </select>
+                    </td>
+                    <td>
+                      <select name="day1_year{{ counter }}">
+                        <option value="">Select</option>
+                        <option value="I" {% if class_arrangements.0 and class_arrangements.0.year == "I" %}selected{% endif %}>I</option>
+                        <option value="II" {% if class_arrangements.0 and class_arrangements.0.year == "II" %}selected{% endif %}>II</option>
+                        <option value="III" {% if class_arrangements.0 and class_arrangements.0.year == "III" %}selected{% endif %}>III</option>
+                        <option value="IV" {% if class_arrangements.0 and class_arrangements.0.year == "IV" %}selected{% endif %}>IV</option>
+                      </select>
+                    </td>
+                    <td>
+                      <select name="day1_section{{ counter }}">
+                        <option value="">Select</option>
+                        <option value="A" {% if class_arrangements.0 and class_arrangements.0.section == "A" %}selected{% endif %}>A</option>
+                        <option value="B" {% if class_arrangements.0 and class_arrangements.0.section == "B" %}selected{% endif %}>B</option>
+                        <option value="C" {% if class_arrangements.0 and class_arrangements.0.section == "C" %}selected{% endif %}>C</option>
+                        <option value="D" {% if class_arrangements.0 and class_arrangements.0.section == "D" %}selected{% endif %}>D</option>
+                        <option value="E" {% if class_arrangements.0 and class_arrangements.0.section == "E" %}selected{% endif %}>E</option>
+                      </select>
+                    </td>
+                    <td>
+                      <select name="day1_period{{ counter }}" class="period-select">
+                        <option value="">Select</option>
+                        {% for p in "1234567" %}
+                        <option value="{{ p }}" {% if class_arrangements.0 and class_arrangements.0.period == p %}selected{% endif %}>{{ p }}</option>
+                        {% endfor %}
+                      </select>
+                    </td>
+                    <td>
+                      <input type="text" name="day1_subject{{ counter }}" value="{% if class_arrangements.0 %}{{ class_arrangements.0.subject }}{% endif %}" placeholder="Subject">
+                    </td>
+                    <td>
+                      <input type="text" name="day1_staff_name{{ counter }}" value="{% if class_arrangements.0 %}{{ class_arrangements.0.covering_faculty }}{% endif %}" placeholder="Faculty name" pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed">
+                    </td>
+                  </tr>
+                  {% endwith %}
+                  {% endfor %}
+                </tbody>
+              </table>
+      
+              <button type="button" class="add-row-btn" data-day="1">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                Add Another Class
+              </button>
+            </div>
+          </div>
+          
+          <button type="button" class="add-day-btn" id="addDayBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            Add Another Day
+          </button>
+        </div>
+        {% endif %}
+        
+        <button type="submit" class="submit-btn">{% if leave %}Update Leave Application{% else %}Submit Leave Application{% endif %}</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Make back button more visible when scrolling
+    window.addEventListener('scroll', function() {
+      const backBtn = document.querySelector('.back-btn');
+      if (window.scrollY > 100) {
+        backBtn.style.backgroundColor = 'var(--primary)';
+        backBtn.style.color = 'white';
+        backBtn.style.boxShadow = '0 4px 15px rgba(67, 97, 238, 0.4)';
+      } else {
+        backBtn.style.backgroundColor = 'white';
+        backBtn.style.color = 'var(--primary)';
+        backBtn.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+      }
+    });
+
+    // File upload functionality for proof documents
+    document.getElementById('proof_documents')?.addEventListener('change', function(e) {
+      const fileNamesContainer = document.getElementById('file-names');
+      const files = e.target.files;
+      
+      if (files.length > 0) {
+        let fileList = '';
+        for (let i = 0; i < files.length; i++) {
+          fileList += `${files[i].name} (${formatFileSize(files[i].size)})<br>`;
+        }
+        fileNamesContainer.innerHTML = fileList;
+      } else {
+        fileNamesContainer.textContent = 'No files chosen';
+      }
+    });
+
+    // Helper function to format file size
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // File size validation
+    function validateFileSize(fileInput) {
+      const maxSize = 10 * 1024 * 1024; // 10MB in bytes
+      for (let i = 0; i < fileInput.files.length; i++) {
+        if (fileInput.files[i].size > maxSize) {
+          alert(`File "${fileInput.files[i].name}" exceeds the maximum file size of 10MB. Please choose a smaller file.`);
+          fileInput.value = ''; // Clear the file input
+          document.getElementById('file-names').textContent = 'No files chosen';
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // Add file validation to form submission
+    document.getElementById('leaveForm')?.addEventListener('submit', function(e) {
+      const proofDocuments = document.getElementById('proof-documents');
+      if (proofDocuments && proofDocuments.files.length > 0) {
+        if (!validateFileSize(proofDocuments)) {
+          e.preventDefault();
+          return false;
+        }
+      }
+      return true;
+    });
+
+    // Rest of your existing JavaScript code remains the same...
+    // Function to update period dropdowns based on selected periods
+    function updatePeriodDropdowns(dayNum) {
+      const table = document.querySelector(`.arrangement-table[data-day="${dayNum}"]`);
+      const periodSelects = table.querySelectorAll('.period-select');
+      const selectedPeriods = new Set();
+      
+      // Collect all selected periods
+      periodSelects.forEach(select => {
+        if (select.value) {
+          selectedPeriods.add(select.value);
+        }
+      });
+      
+      // Update each dropdown to disable selected periods
+      periodSelects.forEach(select => {
+        const currentValue = select.value;
+        const options = select.querySelectorAll('option');
+        
+        options.forEach(option => {
+          if (option.value && option.value !== currentValue && selectedPeriods.has(option.value)) {
+            option.disabled = true;
+          } else {
+            option.disabled = false;
+          }
+        });
+      });
+    }
+
+    // Class arrangement functionality
+    function addClassRow(table, dayNum) {
+      const tbody = table.querySelector('tbody');
+      const rowCount = tbody.querySelectorAll('tr').length;
+      
+      if (rowCount >= 7) {
+        alert(`Maximum of 7 classes can be added for Day ${dayNum}`);
+        table.parentElement.querySelector('.add-row-btn').disabled = true;
+        return;
+      }
+      
+      const newRowNum = rowCount + 1;
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td>
+          <select name="day${dayNum}_branch${newRowNum}" class="branch-dropdown" style="width: 100%;">
+            <option value="">Select</option>
+            <option value="CIVIL">CIVIL-Civil Engineering</option>
+            <option value="MECH">MECH-Mechanical Engineering</option>
+            <option value="EEE">EEE-Electrical and Electronics Engineering</option>
+            <option value="ECE">ECE-Electronics and Communication Engineering</option>
+            <option value="CSE">CSE-Computer Science and Engineering</option>
+            <option value="CSE-AI">CSE-AI-Computer Science and Engineering(Artificial Intelligence)</option>
+            <option value="CSE-DS">CSE-DS-Computer Science and Engineering(Data Science)</option>
+          </select>
+        </td>
+        <td>
+          <select name="day${dayNum}_year${newRowNum}">
+            <option value="">Select</option>
+            <option value="I">I</option>
+            <option value="II">II</option>
+            <option value="III">III</option>
+            <option value="IV">IV</option>
+          </select>
+        </td>
+        <td>
+          <select name="day${dayNum}_section${newRowNum}">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+          </select>
+        </td>
+        <td>
+          <select name="day${dayNum}_period${newRowNum}" class="period-select">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+          </select>
+        </td>
+        <td>
+          <input type="text" name="day${dayNum}_subject${newRowNum}" placeholder="Subject">
+        </td>
+        <td>
+          <input type="text" name="day${dayNum}_staff_name${newRowNum}" placeholder="Faculty name" pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed">
+        </td>
+      `;
+      
+      tbody.appendChild(newRow);
+      
+      // Initialize Select2 for the new branch dropdown
+      $(newRow).find('.branch-dropdown').select2({
+        placeholder: "Select a branch",
+        allowClear: true
+      });
+      
+      // Add event listener for period change
+      const periodSelect = newRow.querySelector('.period-select');
+      periodSelect.addEventListener('change', function() {
+        updatePeriodDropdowns(dayNum);
+      });
+      
+      if (newRowNum >= 7) {
+        table.parentElement.querySelector('.add-row-btn').disabled = true;
+      }
+    }
+
+    // Add Another Day functionality
+    document.getElementById('addDayBtn')?.addEventListener('click', function() {
+      const container = document.getElementById('class-arrangements-container');
+      const dayCount = container.querySelectorAll('.class-arrangement').length;
+      const daysApplied = parseFloat(document.getElementById('days-applied').value);
+      
+      if (dayCount >= daysApplied) {
+        alert(`You can only add class arrangements for ${daysApplied} day(s) based on your leave application.`);
+        this.disabled = true;
+        return;
+      }
+      
+      const newDayNum = dayCount + 1;
+      const newDayDiv = document.createElement('div');
+      newDayDiv.className = 'class-arrangement';
+      newDayDiv.id = `day-${newDayNum}`;
+      newDayDiv.innerHTML = `
+        <h4>Day ${newDayNum}: Classes to be Covered <span class="day-badge" id="day${newDayNum}-date-badge"></span></h4>
+        <table class="arrangement-table" data-day="${newDayNum}">
+          <thead>
+            <tr>
+              <th>Branch</th>
+              <th>Year</th>
+              <th>Section</th>
+              <th>Period</th>
+              <th>Subject</th>
+              <th>Covering Faculty</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <select name="day${newDayNum}_branch1" class="branch-dropdown" style="width: 100%;">
+                  <option value="">Select</option>
+                  <option value="CIVIL">CIVIL-Civil Engineering</option>
+                  <option value="MECH">MECH-Mechanical Engineering</option>
+                  <option value="EEE">EEE-Electrical and Electronics Engineering</option>
+                  <option value="ECE">ECE-Electronics and Communication Engineering</option>
+                  <option value="CSE">CSE-Computer Science and Engineering</option>
+                  <option value="CSE-AI">CSE-AI-Computer Science and Engineering(Artificial Intelligence)</option>
+                  <option value="CSE-DS">CSE-DS-Computer Science and Engineering(Data Science)</option>
+                </select>
+              </td>
+              <td>
+                <select name="day${newDayNum}_year1">
+                  <option value="">Select</option>
+                  <option value="I">I</option>
+                  <option value="II">II</option>
+                  <option value="III">III</option>
+                  <option value="IV">IV</option>
+                </select>
+              </td>
+              <td>
+                <select name="day${newDayNum}_section1">
+                  <option value="">Select</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                  <option value="E">E</option>
+                </select>
+              </td>
+              <td>
+                <select name="day${newDayNum}_period1" class="period-select">
+                  <option value="">Select</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                </select>
+              </td>
+              <td>
+                <input type="text" name="day${newDayNum}_subject1" placeholder="Subject">
+              </td>
+              <td>
+                <input type="text" name="day${newDayNum}_staff_name1" placeholder="Faculty name" pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <button type="button" class="add-row-btn" data-day="${newDayNum}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+          </svg>
+          Add Another Class
+        </button>
+      `;
+      
+      container.appendChild(newDayDiv);
+      
+      // Initialize Select2 for the new branch dropdowns
+      $(newDayDiv).find('.branch-dropdown').select2({
+        placeholder: "Select a branch",
+        allowClear: true
+      });
+      
+      // Add event listener for the new "Add Another Class" button
+      newDayDiv.querySelector('.add-row-btn').addEventListener('click', function() {
+        const table = newDayDiv.querySelector('.arrangement-table');
+        addClassRow(table, newDayNum);
+      });
+      
+      // Add event listeners for period dropdowns
+      const periodSelects = newDayDiv.querySelectorAll('.period-select');
+      periodSelects.forEach(select => {
+        select.addEventListener('change', function() {
+          updatePeriodDropdowns(newDayNum);
+        });
+      });
+      
+      // Update the date badge for the new day
+      updateDayDateBadges();
+      
+      // Disable "Add Another Day" button if we've reached the limit
+      if (newDayNum >= daysApplied) {
+        this.disabled = true;
+      }
+    });
+
+    // Initial "Add Another Class" button functionality
+    document.querySelector('.add-row-btn[data-day="1"]')?.addEventListener('click', function() {
+      const table = document.querySelector('.arrangement-table[data-day="1"]');
+      addClassRow(table, 1);
+    });
+
+    // Function to update day date badges
+    function updateDayDateBadges() {
+      const fromDate = document.getElementById("from-date").value;
+      if (!fromDate) return;
+      
+      const fromDateObj = new Date(fromDate);
+      const arrangements = document.querySelectorAll('.class-arrangement');
+      
+      arrangements.forEach((arrangement, index) => {
+        const dayNum = index + 1;
+        const dayDate = new Date(fromDateObj);
+        dayDate.setDate(fromDateObj.getDate() + (dayNum - 1));
+        
+        const badge = arrangement.querySelector('.day-badge');
+        if (badge) {
+          badge.textContent = dayDate.toLocaleDateString('en-US', { 
+            weekday: 'short', 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric' 
+          });
+        }
+      });
+    }
+
+    // Check initial row count and disable button if needed
+    document.addEventListener('DOMContentLoaded', function() {
+      const table = document.querySelector('.arrangement-table[data-day="1"] tbody');
+      if (table) {
+        const rowCount = table.querySelectorAll('tr').length;
+        const addBtn = document.querySelector('.add-row-btn[data-day="1"]');
+        
+        if (rowCount >= 7) {
+          addBtn.disabled = true;
+        }
+        
+        // Add event listeners for period dropdowns in initial table
+        const periodSelects = document.querySelectorAll('.period-select');
+        periodSelects.forEach(select => {
+          select.addEventListener('change', function() {
+            const dayNum = this.closest('.arrangement-table').dataset.day;
+            updatePeriodDropdowns(dayNum);
+          });
+        });
+      }
+      
+      // Update "Add Another Day" button based on days applied
+      const daysApplied = document.getElementById('days-applied');
+      if (daysApplied) {
+        daysApplied.addEventListener('change', function() {
+          const dayCount = document.querySelectorAll('.class-arrangement').length;
+          const addDayBtn = document.getElementById('addDayBtn');
+          
+          if (addDayBtn && parseFloat(this.value) > dayCount) {
+            addDayBtn.disabled = false;
+          } else if (addDayBtn) {
+            addDayBtn.disabled = true;
+            
+            // Remove extra day arrangements if needed
+            const container = document.getElementById('class-arrangements-container');
+            if (container) {
+              const arrangements = container.querySelectorAll('.class-arrangement');
+              const daysToKeep = parseFloat(this.value);
+              
+              for (let i = arrangements.length - 1; i >= daysToKeep; i--) {
+                container.removeChild(arrangements[i]);
+              }
+            }
+          }
+          
+          // Update day date badges
+          updateDayDateBadges();
+        });
+      }
+      
+      // Update day date badges initially
+      updateDayDateBadges();
+      
+      // Add event listener for leave type change
+      const leaveType = document.getElementById("leave-type");
+      if (leaveType) {
+        leaveType.addEventListener("change", toggleClassArrangementSection);
+        toggleClassArrangementSection(); // Set initial state
+      }
+    });
+
+    // Function to calculate to-date based on from-date and number of days
+    function calculateToDate() {
+      const fromDate = document.getElementById("from-date");
+      const daysApplied = document.getElementById("days-applied");
+      const toDate = document.getElementById("to-date");
+      
+      if (fromDate.value && daysApplied.value) {
+        const fromDateObj = new Date(fromDate.value);
+        const days = parseFloat(daysApplied.value);
+        
+        // For half day, to-date is same as from-date
+        if (days === 0.5) {
+          toDate.value = fromDate.value;
+        } else {
+          // Calculate to-date by adding days (minus 1 because from-date is included)
+          const toDateObj = new Date(fromDateObj);
+          toDateObj.setDate(fromDateObj.getDate() + Math.ceil(days) - 1);
+          
+          // Format date as YYYY-MM-DD
+          const year = toDateObj.getFullYear();
+          const month = String(toDateObj.getMonth() + 1).padStart(2, '0');
+          const day = String(toDateObj.getDate()).padStart(2, '0');
+          
+          toDate.value = `${year}-${month}-${day}`;
+        }
+        
+        // Update day date badges
+        updateDayDateBadges();
+         // ✅ ADD THIS HERE - After calculating toDate, validate the range
+        if (fromDate.value && toDate.value) {
+            if (!isCCLLeave()) {
+                setTimeout(() => {
+                    validateDateRangeForSundays(fromDate.value, toDate.value);
+                }, 100);
+            }
+        }
+      }
+    }
+
+    // Function to toggle class arrangement section based on leave type
+    function toggleClassArrangementSection() {
+      const leaveType = document.getElementById("leave-type").value;
+      const classArrangementSection = document.getElementById("class-arrangement-section");
+      const reasonLabel = document.getElementById("reason-label");
+      
+      if (leaveType === "CCL") {
+        // Hide class arrangement section for CCL
+        if (classArrangementSection) classArrangementSection.classList.add("hidden");
+        // Change reason label for CCL
+        if (reasonLabel) reasonLabel.textContent = "Purpose of CCL";
+      } else {
+        // Show class arrangement section for other leave types
+        if (classArrangementSection) classArrangementSection.classList.remove("hidden");
+        // Revert to default reason label
+        if (reasonLabel) reasonLabel.textContent = "Reason for Leave";
+      }
+    }
+
+    // Function to check for date conflicts with existing leave applications
+    async function checkDateConflicts() {
+        const fromDate = document.getElementById("from-date").value;
+        const toDate = document.getElementById("to-date").value;
+        const errorElement = document.getElementById("date-error");
+        const submitBtn = document.querySelector(".submit-btn");
+        
+        if (!fromDate || !toDate) return false;
+        
+        try {
+            // This would be an API call to your backend in a real implementation
+            // For now, we'll use a simulated response
+            const response = await fetch(`/api/user-leaves/?user_id={{ user.userid }}`);
+            const existingLeaves = await response.json();
+            
+            // If using hardcoded data for testing, comment the fetch above and uncomment below:
+            // const existingLeaves = [
+            //     { from_date: "2023-10-15", to_date: "2023-10-16", leave_type: "CL", status: "Pending" },
+            //     { from_date: "2023-10-20", to_date: "2023-10-22", leave_type: "EL", status: "Approved" }
+            // ];
+            
+            const newFromDate = new Date(fromDate);
+            const newToDate = new Date(toDate);
+            let hasConflict = false;
+            
+            for (const leave of existingLeaves) {
+                const existingFrom = new Date(leave.from_date);
+                const existingTo = new Date(leave.to_date);
+                
+                // Check for date overlap (excluding rejected leaves)
+                if ((newFromDate <= existingTo && newToDate >= existingFrom) && 
+                    leave.status !== "Rejected") {
+                    errorElement.textContent = `You have already applied for ${leave.leave_type} leave from ${formatDate(existingFrom)} to ${formatDate(existingTo)} with status: ${leave.status}. Please select different dates.`;
+                    errorElement.style.display = "block";
+                    submitBtn.disabled = true;
+                    hasConflict = true;
+                    break;
+                }
+            }
+            
+            if (!hasConflict) {
+                errorElement.style.display = "none";
+                submitBtn.disabled = false;
+            }
+            
+            return hasConflict;
+        } catch (error) {
+            console.error("Error checking date conflicts:", error);
+            // In case of error, allow submission but log the issue
+            errorElement.style.display = "none";
+            submitBtn.disabled = false;
+            return false;
+        }
+    }
+
+    // Helper function to format dates
+    function formatDate(date) {
+        return date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric' 
+        });
+    }
+
+    // Real-time validation on date changes
+    function validateDatesInRealTime() {
+        const fromDate = document.getElementById("from-date").value;
+        const toDate = document.getElementById("to-date").value;
+        
+        if (fromDate && toDate) {
+            checkDateConflicts();
+        }
+    }
+    function checkIfRangeHasSunday(startDate, endDate) {
+    const from = new Date(startDate);
+    const to = new Date(endDate);
+    const current = new Date(from);
+    
+    while (current <= to) {
+        if (current.getDay() === 0) {
+            return true;
+        }
+        current.setDate(current.getDate() + 1);
+    }
+    return false;
+}
+    // Restrict From Date and To Date based on leave type
+    document.addEventListener("DOMContentLoaded", function () {
+      const leaveType = document.getElementById("leave-type");
+      const fromDate = document.getElementById("from-date");
+      const toDate = document.getElementById("to-date");
+      const daysApplied = document.getElementById("days-applied");
+      const form = document.getElementById("leaveForm");
+      
+      const today = new Date().toISOString().split("T")[0];
+      
+      // Set initial min date for from-date
+      if (fromDate) fromDate.setAttribute("min", today);
+      if (toDate) toDate.setAttribute("min", today);
+
+      // Event listener for leave type change
+      if (leaveType) {
+        leaveType.addEventListener("change", function() {
+          const today = new Date();
+          const threeDaysBefore = new Date();
+          threeDaysBefore.setDate(today.getDate() - 3);
+          const threeDaysAfter = new Date();
+          threeDaysAfter.setDate(today.getDate() + 3);
+          
+          const threeDaysBeforeFormatted = threeDaysBefore.toISOString().split("T")[0];
+          const threeDaysAfterFormatted = threeDaysAfter.toISOString().split("T")[0];
+          
+          if (this.value === "EL") {
+            // For emergency leave, restrict to 3 days before and after today
+            if (fromDate) {
+              fromDate.setAttribute("min", threeDaysBeforeFormatted);
+              fromDate.setAttribute("max", threeDaysAfterFormatted);
+            }
+            if (toDate) {
+              toDate.setAttribute("min", threeDaysBeforeFormatted);
+              toDate.setAttribute("max", threeDaysAfterFormatted);
+            }
+          } else {
+            // For other leave types, set min to today
+            if (fromDate) {
+              fromDate.setAttribute("min", today.toISOString().split("T")[0]);
+              fromDate.removeAttribute("max");
+            }
+            if (toDate) {
+              toDate.setAttribute("min", today.toISOString().split("T")[0]);
+              toDate.removeAttribute("max");
+            }
+          }
+        });
+      }
+
+      // Event listener for from-date change
+      if (fromDate) {
+        fromDate.addEventListener("change", function () {
+          calculateToDate();
+          
+          // Update to-date min to match from-date
+          if (toDate) toDate.setAttribute("min", fromDate.value);
+          
+          // Check for date conflicts
+          validateDatesInRealTime();
+          
+          // Update day date badges
+          updateDayDateBadges();
+        });
+      }
+
+      // Event listener for days-applied change
+      if (daysApplied) {
+        daysApplied.addEventListener("change", function() {
+          calculateToDate();
+          checkDateConflicts();
+        
+          // Update "Add Another Day" button state
+          const dayCount = document.querySelectorAll('.class-arrangement').length;
+          const addDayBtn = document.getElementById('addDayBtn');
+          
+          if (addDayBtn && parseFloat(this.value) > dayCount) {
+            addDayBtn.disabled = false;
+          } else if (addDayBtn) {
+            addDayBtn.disabled = true;
+            
+            // Remove extra day arrangements if needed
+            const container = document.getElementById('class-arrangements-container');
+            if (container) {
+              const arrangements = container.querySelectorAll('.class-arrangement');
+              const daysToKeep = parseFloat(this.value);
+              
+              for (let i = arrangements.length - 1; i >= daysToKeep; i--) {
+                container.removeChild(arrangements[i]);
+              }
+            }
+          }
+          
+          // Check for date conflicts
+          checkDateConflicts();
+          
+          // Update day date badges
+          updateDayDateBadges();
+        });
+      }
+
+      // Event listener for to-date change
+      if (toDate) {
+        toDate.addEventListener("change", function() {
+          // Check for date conflicts when to-date is changed manually
+          checkDateConflicts();
+          validateDatesInRealTime();
+        });
+      }
+
+      // Form submission validation
+      if (form) {
+        form.addEventListener("submit", async function(e) {
+            const hasConflict = await checkDateConflicts();
+            if (hasConflict) {
+                e.preventDefault();
+                alert("You cannot apply for multiple leaves on the same dates. Please select different dates.");
+            }
+        });
+      }
+
+      // Set initial values if editing existing leave
+      if (fromDate && fromDate.value && daysApplied && daysApplied.value) {
+        calculateToDate();
+        updateDayDateBadges();
+      }
+    });
+
+    // Initialize Select2 for branch dropdowns
+    $(document).ready(function() {
+      $('.branch-dropdown').select2({
+        placeholder: "Select a branch",
+        allowClear: true
+      });
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+  // ... existing code ...
+  
+  // ========== ADD SUNDAY RESTRICTION LOGIC HERE ==========
+  
+  // Function to check if a date is Sunday
+  function isSunday(dateString) {
+    const date = new Date(dateString);
+    return date.getDay() === 0; // Sunday = 0
+  }
+  
+  // Function to show Sunday error message
+  function showSundayError() {
+    alert('Sundays are not allowed for this leave type. Please select another date.');
+  }
+  
+  // Function to check if current leave type is CCL
+  function isCCLLeave() {
+    const leaveTypeSelect = document.getElementById('leave-type');
+    if (!leaveTypeSelect) return false;
+    
+    const selectedLeaveType = leaveTypeSelect.value;
+    return selectedLeaveType === 'CCL' || selectedLeaveType === 'ccl';
+  }
+  
+  // Function to get the next working day (excluding Sunday)
+  function getNextWorkingDay(dateString) {
+    let date = new Date(dateString);
+    date.setDate(date.getDate() + 1);
+    while (date.getDay() === 0) { // Skip Sundays
+      date.setDate(date.getDate() + 1);
+    }
+    return date.toISOString().split('T')[0];
+  }
+  
+  // Validate date based on leave type
+  function validateDateForSunday(input, dateValue) {
+    if (!dateValue || isCCLLeave()) {
+      return true; // CCL allows Sundays
+    }
+    
+    if (isSunday(dateValue)) {
+      showSundayError();
+      const nextWorkingDay = getNextWorkingDay(dateValue);
+      input.value = nextWorkingDay;
+      return false;
+    }
+    return true;
+  }
+  
+  // Validate date range for non-CCL leaves
+  function validateDateRangeForSundays(fromDateVal, toDateVal) {
+    if (!fromDateVal || !toDateVal || isCCLLeave()) {
+      return true; // CCL allows all dates
+    }
+    
+    const fromDate = new Date(fromDateVal);
+    const toDate = new Date(toDateVal);
+    const currentDate = new Date(fromDate);
+    
+    // Check each day in the range
+    while (currentDate <= toDate) {
+      if (currentDate.getDay() === 0) { // Sunday found
+       const sundayDate = new Date(currentDate);
+            const dateString = sundayDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            alert(`Leave period includes Sunday (${dateString}) which is not allowed for this leave type. Please adjust your dates.`);
+            
+            // Suggest alternatives
+            if (fromDateVal === toDateVal) {
+                // Single day leave on Sunday
+                const nextWorkingDay = getNextWorkingDay(fromDateVal);
+                document.getElementById('from-date').value = nextWorkingDay;
+                if (typeof calculateToDate === 'function') {
+                    calculateToDate();
+                }
+            }
+            return false;
+        }
+      currentDate.setDate(currentDate.getDate() + 1);
+    }
+    return true;
+  }
+  
+  // Update date validation message based on leave type
+  function updateDateValidationMessage() {
+    const isCCL = isCCLLeave();
+    const helpText = document.getElementById('date-validation-help');
+    
+    if (!helpText) {
+      // Create help text if it doesn't exist
+      const helpDiv = document.createElement('div');
+      helpDiv.id = 'date-validation-help';
+      helpDiv.style.marginTop = '5px';
+      helpDiv.style.fontSize = '0.85em';
+      helpDiv.style.padding = '5px 10px';
+      helpDiv.style.borderRadius = '4px';
+      helpDiv.style.display = 'inline-block';
+      
+      // Insert after from-date field
+      const fromDateGroup = document.querySelector('input[name="from_date"]')?.closest('.form-group');
+      if (fromDateGroup) {
+        fromDateGroup.appendChild(helpDiv);
+      }
+    }
+    
+    const messageDiv = document.getElementById('date-validation-help');
+    if (messageDiv) {
+      if (isCCL) {
+        messageDiv.innerHTML = '<i class="fas fa-check-circle"></i> Sundays are allowed for CCL';
+        messageDiv.style.backgroundColor = '#dcfce7';
+        messageDiv.style.color = '#166534';
+        messageDiv.style.border = '1px solid #bbf7d0';
+      } else {
+        messageDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Sundays are not allowed for this leave type';
+        messageDiv.style.backgroundColor = '#fef3c7';
+        messageDiv.style.color = '#92400e';
+        messageDiv.style.border = '1px solid #fde68a';
+      }
+    }
+  }
+  
+  // ========== MODIFY EXISTING DATE EVENT LISTENERS ==========
+  
+  // Find your existing event listeners for from-date and to-date
+  // And modify them to include Sunday validation
+  
+  // First, let's find your existing from-date and to-date elements
+  const fromDateInput = document.getElementById('from-date');
+  const toDateInput = document.getElementById('to-date');
+  const leaveTypeSelect = document.getElementById('leave-type');
+  
+  // Modify from-date event listener
+  if (fromDateInput) {
+    // Store the original change event handler
+    const originalFromDateHandler = fromDateInput.onchange;
+    
+    // Create new handler with Sunday validation
+    fromDateInput.addEventListener('change', function() {
+      // First, validate for Sunday
+      if (!isCCLLeave()) {
+        validateDateForSunday(this, this.value);
+      }
+      
+      // Then run original calculation
+      if (typeof calculateToDate === 'function') {
+        calculateToDate();
+      }
+      
+      // Update to-date min
+      if (toDateInput) {
+        toDateInput.setAttribute("min", this.value);
+      }
+      
+      // Check for date conflicts
+      if (typeof validateDatesInRealTime === 'function') {
+        validateDatesInRealTime();
+      }
+      
+      // Update day badges
+      if (typeof updateDayDateBadges === 'function') {
+        updateDayDateBadges();
+      }
+      
+      // Validate date range for Sundays
+      if (toDateInput && toDateInput.value) {
+        validateDateRangeForSundays(this.value, toDateInput.value);
+      }
+    });
+  }
+  
+  // Modify to-date event listener
+  if (toDateInput) {
+    toDateInput.addEventListener('change', function() {
+      // First, validate for Sunday
+      if (!isCCLLeave()) {
+        validateDateForSunday(this, this.value);
+      }
+      
+      // Then run original validation
+      if (typeof checkDateConflicts === 'function') {
+        checkDateConflicts();
+      }
+      
+      if (typeof validateDatesInRealTime === 'function') {
+        validateDatesInRealTime();
+      }
+      
+      // Validate date range for Sundays
+      if (fromDateInput && fromDateInput.value) {
+        validateDateRangeForSundays(fromDateInput.value, this.value);
+      }
+    });
+  }
+  
+  // Modify leave type change event listener
+  if (leaveTypeSelect) {
+    // Store the original change handler
+    const originalLeaveTypeHandler = leaveTypeSelect.onchange;
+    
+    leaveTypeSelect.addEventListener('change', function() {
+      // Update Sunday validation message
+      updateDateValidationMessage();
+      
+      // If changing from CCL to another type, validate existing dates
+      if (!isCCLLeave()) {
+        if (fromDateInput && fromDateInput.value && isSunday(fromDateInput.value)) {
+          showSundayError();
+          const nextWorkingDay = getNextWorkingDay(fromDateInput.value);
+          fromDateInput.value = nextWorkingDay;
+        }
+        
+        if (toDateInput && toDateInput.value && isSunday(toDateInput.value)) {
+          showSundayError();
+          const nextWorkingDay = getNextWorkingDay(toDateInput.value);
+          toDateInput.value = nextWorkingDay;
+        }
+        
+        // Validate date range if both dates exist
+        if (fromDateInput.value && toDateInput.value) {
+          validateDateRangeForSundays(fromDateInput.value, toDateInput.value);
+        }
+      }
+      
+      // Run original handler if it exists
+      if (typeof originalLeaveTypeHandler === 'function') {
+        originalLeaveTypeHandler();
+      }
+      
+      // Also call existing toggleClassArrangementSection if it exists
+      if (typeof toggleClassArrangementSection === 'function') {
+        toggleClassArrangementSection();
+      }
+    });
+  }
+  
+  // Modify your existing form submission handler
+  const form = document.getElementById('leaveForm');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      // Add Sunday validation before form submission
+      if (!isCCLLeave()) {
+        // Check from-date
+        if (fromDateInput && fromDateInput.value && isSunday(fromDateInput.value)) {
+          e.preventDefault();
+          showSundayError();
+          fromDateInput.focus();
+          return false;
+        }
+        
+        // Check to-date
+        if (toDateInput && toDateInput.value && isSunday(toDateInput.value)) {
+          e.preventDefault();
+          showSundayError();
+          toDateInput.focus();
+          return false;
+        }
+        
+        // Check date range
+        if (fromDateInput.value && toDateInput.value) {
+          const fromDate = new Date(fromDateInput.value);
+          const toDate = new Date(toDateInput.value);
+          const currentDate = new Date(fromDate);
+          let hasSunday = false;
+          
+          while (currentDate <= toDate) {
+            if (currentDate.getDay() === 0) {
+              hasSunday = true;
+              break;
+            }
+            currentDate.setDate(currentDate.getDate() + 1);
+          }
+          
+          if (hasSunday) {
+            e.preventDefault();
+            alert('Leave period includes Sundays which are not allowed for this leave type. Please adjust your dates.');
+            return false;
+          }
+        }
+      }
+      
+      // Continue with existing validation (date conflicts, etc.)
+      return true;
+    });
+  }
+  
+  // Initialize the validation message
+  updateDateValidationMessage();
+  
+  // ... rest of your existing code ...
+});
+  </script>
+</body>
+</html>
