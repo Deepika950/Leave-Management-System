@@ -1785,15 +1785,14 @@ def departmental_approvals_view(request):
         total_pending = pending_requests.count()
         
     elif user_role == "principal":
-        # Principal can see all pending leaves
+        # Show all leaves where to_date hasn't passed, regardless of approval status
+        # But only for leaves that were meant for Principal's attention
         pending_requests = LeaveRequest.objects.filter(
-            Q(forwarded_to_principal=True) | Q(user__role='hod') | Q(user__role='faculty'),
-            principal_approved="pending", # Not yet approved/rejected by principal
-            to_date__gte=current_date  # 🔴 ADD THIS LINE
+            Q(forwarded_to_principal=True) | Q(user__role='hod'),
+            to_date__gte=current_date
         ).select_related('user', 'hod').order_by("-created_at")
         
         total_pending = pending_requests.count()
-
     # 5) Get current date/time for deadline checks
     
     current_datetime = timezone.now()

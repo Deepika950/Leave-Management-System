@@ -19,7 +19,7 @@
       padding: 35px 40px;
       border-radius: 12px;
       width: 100%;
-      max-width: 500px;
+      max-width: 600px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
 
@@ -141,6 +141,29 @@
           <option value="Assistant Professor" {% if user.designation == "Assistant Professor" %}selected{% endif %}>Assistant Professor</option>
           <option value="Associate Professor" {% if user.designation == "Associate Professor" %}selected{% endif %}>Associate Professor</option>
           <option value="Professor" {% if user.designation == "Professor" %}selected{% endif %}>Professor</option>
+          <option value="Attender" {% if user.designation == "Attender" %}selected{% endif %}>Attender</option>
+          <option value="clerk" {% if user.designation == "clerk" %}selected{% endif %}>Clerk</option>
+          <option value="Lab Assistant" {% if user.designation == "Lab Assistant" %}selected{% endif %}>Lab Assistant</option>
+          <option value="Lab Pro" {% if user.designation == "Lab Pro" %}selected{% endif %}>Lab Pro</option>
+          <option value="Lab Tech" {% if user.designation == "Lab Tech" %}selected{% endif %}>Lab Tech</option>
+          <option value="TPO" {% if user.designation == "TPO" %}selected{% endif %}>TPO</option>
+          <option value="System Admin" {% if user.designation == "System Admin" %}selected{% endif %}>System Admin</option>
+          <option value="Record Assistant" {% if user.designation == "Record Assistant" %}selected{% endif %}>Record Assistant</option>
+          <option value="Assistant Electrician" {% if user.designation == "Assistant Electrician" %}selected{% endif %}>Assistant Electrician</option>
+          <option value="PD" {% if user.designation == "PD" %}selected{% endif %}>PD</option>
+          <option value="Librarian" {% if user.designation == "Librarian" %}selected{% endif %}>Librarian</option>
+          <option value="Assistant Librarian" {% if user.designation == "Assistant Librarian" %}selected{% endif %}>Assistant Librarian</option>
+          <option value="Director" {% if user.designation == "Director" %}selected{% endif %}>Director</option>
+          <option value="AO" {% if user.designation == "AO" %}selected{% endif %}>AO</option>
+          <option value="Driver" {% if user.designation == "Driver" %}selected{% endif %}>Driver</option>
+          <option value="Sr.Assistant" {% if user.designation == "Sr.Assistant" %}selected{% endif %}>Sr.Assistant</option>
+          <option value="Electrician" {% if user.designation == "Electrician" %}selected{% endif %}>Electrician</option>
+          <option value="CO&ACCT" {% if user.designation == "CO&ACCT" %}selected{% endif %}>CO&ACCT</option>
+          <option value="Jr.Assistant" {% if user.designation == "Jr.Assistant" %}selected{% endif %}>Jr.Assistant</option>
+          <option value="Accountant" {% if user.designation == "Accountant" %}selected{% endif %}>Accountant</option>
+          <option value="Worker" {% if user.designation == "Worker" %}selected{% endif %}>Worker</option>
+          <option value="Campus Supervisor" {% if user.designation == "Campus Supervisor" %}selected{% endif %}>Campus Supervisor</option>
+          <option value="NA" {% if user.designation == "NA" %}selected{% endif %}>NA</option>
         </select>
       </div>
 
@@ -149,6 +172,9 @@
         <select name="department" required>
           <option value="">-- Select Department --</option>
           <option value="Office" {% if user.department == "Office" %}selected{% endif %}>Office</option>
+          <option value="Exam Section" {% if user.department == "Exam Section" %}selected{% endif %}>Exam Section</option>
+          <option value="H&S" {% if user.department == "H&S" %}selected{% endif %}>H&S</option>
+          <option value="MBA" {% if user.department == "MBA" %}selected{% endif %}>MBA</option>
           <option value="Civil" {% if user.department == "Civil" %}selected{% endif %}>Civil</option>
           <option value="Mech" {% if user.department == "Mech" %}selected{% endif %}>Mech</option>
           <option value="EEE" {% if user.department == "EEE" %}selected{% endif %}>EEE</option>
