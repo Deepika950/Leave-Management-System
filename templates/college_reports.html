@@ -1095,6 +1095,203 @@
         gap: 12px;
     }
 }
+/* -------- SMALL LAPTOP / LARGE TABLET -------- */
+@media (max-width: 1200px) {
+
+    .reports-container {
+        grid-template-columns: 240px 1fr;
+    }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .faculty-table th,
+    .faculty-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* -------- TABLET -------- */
+@media (max-width: 992px) {
+
+    .reports-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 2;
+        width: 100%;
+    }
+
+    .main-content {
+        order: 1;
+        width: 100%;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .faculty-table {
+        width: 100%;
+        table-layout: fixed;
+        word-wrap: break-word;
+    }
+
+    .faculty-table th,
+    .faculty-table td {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+
+
+/* -------- MOBILE -------- */
+@media (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .page-title {
+        font-size: 20px;
+        flex-wrap: wrap;
+    }
+
+    .back-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .user-info {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-card {
+        min-height: 110px;
+        padding: 14px;
+    }
+
+    .faculty-card {
+        padding: 15px;
+    }
+
+    .faculty-table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .faculty-table th,
+    .faculty-table td {
+        font-size: 12px;
+        padding: 8px;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    /* Reduce less important columns automatically */
+    .faculty-table th:nth-child(6),
+    .faculty-table td:nth-child(6),
+    .faculty-table th:nth-child(7),
+    .faculty-table td:nth-child(7) {
+        display: none;
+    }
+
+    .btn,
+    .page-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+
+/* -------- VERY SMALL PHONES -------- */
+@media (max-width: 480px) {
+
+    .header {
+        text-align: center;
+        align-items: center;
+    }
+
+    .page-title {
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .summary-value {
+        font-size: 20px;
+    }
+
+    .summary-label {
+        font-size: 12px;
+    }
+
+    .role-badge,
+    .status-badge,
+    .gender-badge {
+        font-size: 10px;
+        padding: 4px 6px;
+        min-width: auto;
+    }
+
+    /* Hide more columns on very small screens */
+    .faculty-table th:nth-child(3),
+    .faculty-table td:nth-child(3),
+    .faculty-table th:nth-child(8),
+    .faculty-table td:nth-child(8) {
+        display: none;
+    }
+}
+
+
+/* -------- TOUCH DEVICE OPTIMIZATION -------- */
+@media (hover: none) and (pointer: coarse) {
+
+    .btn,
+    .page-btn,
+    .checkbox-label,
+    .modal-close {
+        min-height: 44px;
+    }
+
+    .filter-select,
+    .filter-input,
+    .search-input {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .summary-cards {
+        gap: 14px;
+    }
+}
 
     </style>
 </head>
