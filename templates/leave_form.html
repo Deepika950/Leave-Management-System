@@ -222,7 +222,7 @@
       overflow: hidden;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
-    
+   
     .arrangement-table th {
       background-color: var(--primary-light);
       color: var(--primary);
@@ -242,8 +242,8 @@
       overflow: hidden;
       white-space: wrap;
       text-overflow: ellipsis;
-  
-    } 
+ 
+    }
     .arrangement-table td {
       padding: 0.75rem 1rem;
       border-top: 1px solid #e2e8f0;
@@ -312,7 +312,7 @@
     .select2-container--default .select2-results__option--highlighted[aria-selected] {
       background-color: var(--primary);
     }
-    
+   
 
     .add-row-btn, .add-day-btn {
       display: inline-flex;
@@ -328,7 +328,7 @@
       transition: all 0.2s ease;
       margin-top: 0.5rem;
     }
-  
+ 
     .add-day-btn {
       float: right;
     }
@@ -392,7 +392,7 @@
         left: 1.5rem;
         transform: none;
       }
-      
+     
       .back-btn:hover {
         transform: translateY(-2px);
       }
@@ -402,7 +402,7 @@
       .form-group {
         flex: 1 0 100%;
       }
-      
+     
       .form-header h1 {
         font-size: 1.5rem;
       }
@@ -412,16 +412,16 @@
         left: 1rem;
         padding: 0.4rem 0.8rem;
       }
-      
+     
       .arrangement-table {
         display: block;
         overflow-x: auto;
       }
-      
+     
       .select2-container {
         width: 100% !important;
       }
-      
+     
       .add-day-btn {
         float: none;
         margin-top: 1rem;
@@ -550,6 +550,7 @@
   </style>
 </head>
 <body>
+  
   {% if messages %}
   {% for message in messages %}
     <div class="alert alert-{{ message.tags }} alert-right">
@@ -564,6 +565,13 @@
   {% endfor %}
 {% endif %}
 
+  
+ 
+  <div class="container">
+    {% load static %}
+  <!-- TEST WITH ONLINE IMAGE -->
+    <!-- Replace it with this: -->
+<div style="position: relative; display: flex; align-items: center; gap: 15px;">
   <button class="back-btn" onclick="window.location.href='/dashboard'">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
       <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
@@ -571,7 +579,10 @@
     Back to Dashboard
   </button>
   
-  <div class="container">
+  <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+       alt="SVREC Badge" 
+       style="height: 150px; width: 100%;">
+</div>
     <div class="form-header">
       <h1>Faculty Leave Application</h1>
       <p>Please fill out this form to request leave approval</p>
@@ -580,7 +591,7 @@
     <div class="form-body">
       <form method="POST" id="leaveForm" enctype="multipart/form-data">
         {% csrf_token %}
-        
+       
         <div class="form-section">
           <h3 class="section-title">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -599,7 +610,7 @@
               <input type="text" id="employee-id" name="employee_id" class="form-control" value="{{ user.userid }}" readonly>
             </div>  
           </div>
-          
+         
           <div class="form-row">
             <div class="form-group">
               <label for="designation">Designation</label>
@@ -612,7 +623,7 @@
             </div>
           </div>
         </div>
-        
+       
         <div class="form-section">
           <h3 class="section-title">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -620,23 +631,26 @@
             </svg>
             Leave Details
           </h3>
-          
+         
           <div class="form-row">
             <div class="form-group">
-              <label for="leave-type" class="required">Leave Type</label>
-              <select id="leave-type" name="leave_type" class="form-control" required>
-                <option value="">Select Leave Type</option>
-                <option value="CL" {% if leave and leave.leave_type == "CL" %}selected{% endif %}>Casual Leave (CL)</option>
-                <option value="CCL" {% if leave and leave.leave_type == "CCL" %}selected{% endif %}>Compensatory Casual Leave(CCL)</option>
-                <option value="AL" {% if leave and leave.leave_type == "AL" %}selected{% endif %}>Academic Leave (AL)</option>
-                <option value="EL" {% if leave and leave.leave_type == "EL" %}selected{% endif %}>Emergency Leave (EL)</option>
-                {% if show_maternity %}
-                <option value="ML" {% if leave and leave.leave_type == "ML" %}selected{% endif %}>Maternity Leave (ML)</option>
-                {% endif %}
-                <option value="OD" {% if leave and leave.leave_type == "OD" %}selected{% endif %}>On Duty (OD)</option>
-              </select>
+                <label for="leave-type" class="required">Leave Type</label>
+                <select id="leave-type" name="leave_type" class="form-control" required>
+                    <option value="">Select Leave Type</option>
+                    {% for lt in available_leave_types %}
+                    <option value="{{ lt.code }}" 
+                            {% if leave and leave.leave_type == lt.code %}selected{% endif %}
+                            data-gender="{{ lt.gender_specific }}"
+                            data-max-days="{{ lt.max_days_per_year }}"
+                            data-requires-document="{{ lt.requires_document }}">
+                        {{ lt.name }} ({{ lt.code }})
+                        {% if lt.max_days_per_year > 0 %} - Max {{ lt.max_days_per_year }} days/year{% endif %}
+                        {% if lt.requires_document %} - Requires document{% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
             </div>
-            
+           
             <div class="form-group">
               <label for="days-applied" class="required">Number of Days</label>
               <select id="days-applied" name="days_applied" class="form-control" required>
@@ -647,42 +661,42 @@
               </select>
             </div>
           </div>
-          
+         
           <div class="form-row">
             <div class="form-group">
               <label for="from-date" class="required">From Date</label>
               <input type="date" id="from-date" name="from_date" class="form-control" value="{% if leave %}{{ leave.from_date|date:'Y-m-d' }}{% endif %}" required>
             </div>
-            
+           
             <div class="form-group">
               <label for="to-date" class="required">To Date</label>
               <input type="date" id="to-date" name="to_date" class="form-control" value="{% if leave %}{{ leave.to_date|date:'Y-m-d' }}{% endif %}" required readonly>
             </div>
           </div>
-          
+         
           <div class="form-group">
             <label for="reason" class="required" id="reason-label">Reason for Leave</label>
             <textarea id="reason" name="reason" class="form-control" required>{% if leave %}{{ leave.reason }}{% endif %}</textarea>
           </div>
-          
+         
           <div class="form-row">
             <div class="form-group">
               <label for="contact-details" class="required">Contact Details During Leave</label>
               <input type="text" id="contact-details" name="contact_details" class="form-control" value="{% if leave %}{{ leave.contact_details }}{% else %}{{ user.phone }}{% endif %}" placeholder="Phone number where you can be reached" readonly>
             </div>
-            
+           
             <div class="form-group">
               <label for="alternate-contact">Alternate Contact Number</label>
-              <input type="tel" id="alternate-contact" name="alternate_contact" class="form-control" 
-       value="{% if leave %}{{ leave.alternate_contact }}{% endif %}" 
-       placeholder="Alternate phone number (optional)" 
-       maxlength="10" 
-       pattern="[0-9]{10}" 
+              <input type="tel" id="alternate-contact" name="alternate_contact" class="form-control"
+       value="{% if leave %}{{ leave.alternate_contact }}{% endif %}"
+       placeholder="Alternate phone number (optional)"
+       maxlength="10"
+       pattern="[0-9]{10}"
         title="Please enter exactly 10 digits (optional)"
          oninput="this.value = this.value.replace(/[^0-9]/g, '');">
             </div>
           </div>
-          
+         
           <div id="date-error" class="error-message">
             <!-- Message will be dynamically populated -->
           </div>
@@ -696,14 +710,14 @@
     </svg>
     Supporting Documents
   </h3>
-  
+ 
   <!-- File Upload Input -->
   <div class="form-group">
     <label for="proof_documents">Upload Documents <span class="text-muted">(Optional)</span></label>
     <div class="file-upload-wrapper">
-      <input type="file" id="proof_documents" name="proof_documents" 
-             class="form-control-file" 
-             accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" 
+      <input type="file" id="proof_documents" name="proof_documents"
+             class="form-control-file"
+             accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
              multiple>
       <small class="form-text text-muted">
         Upload supporting documents (medical certificate, travel tickets, etc.)<br>
@@ -722,12 +736,12 @@
             </svg>
             Class Arrangements
           </h3>
-          
+         
           <div id="class-arrangements-container">
             <!-- Day 1 arrangement -->
             <div class="class-arrangement" id="day-1">
               <h4>Day 1: Classes to be Covered <span class="day-badge" id="day1-date-badge"></span></h4>
-              
+             
               <table class="arrangement-table" data-day="1">
                 <thead>
                   <tr>
@@ -746,13 +760,12 @@
                     <td>
                       <select name="day1_branch{{ counter }}" class="branch-dropdown" style="width: 100%;">
                         <option value="">Select</option>
-                        <option value="CIVIL" {% if class_arrangements.0 and class_arrangements.0.branch == "CIVIL" %}selected{% endif %}>CIV-Civil Engineering</option>
-                        <option value="MECH" {% if class_arrangements.0 and class_arrangements.0.branch == "MECH" %}selected{% endif %}>MECH-Mechanical Engineering</option>
-                        <option value="EEE" {% if class_arrangements.0 and class_arrangements.0.branch == "EEE" %}selected{% endif %}>EEE-Electrical and Electronics Engineering</option>
-                        <option value="ECE" {% if class_arrangements.0 and class_arrangements.0.branch == "ECE" %}selected{% endif %}>ECE-Electronics and Communication Engineering</option>
-                        <option value="CSE" {% if class_arrangements.0 and class_arrangements.0.branch == "CSE" %}selected{% endif %}>CSE-Computer Science and Engineering</option>
-                        <option value="CSE-AI" {% if class_arrangements.0 and class_arrangements.0.branch == "CSE-AI" %}selected{% endif %}>CAI-Computer Science and Engineering(Artificial Intelligence)</option>
-                        <option value="CSE-DS" {% if class_arrangements.0 and class_arrangements.0.branch == "CSE-DS" %}selected{% endif %}>CDS-Computer Science and Engineering(Data Science)</option>
+                        {% for dept in all_departments %}
+                        <option value="{{ dept.code|default:dept.name }}" 
+                                {% if class_arrangements.0 and class_arrangements.0.branch == dept.code %}selected{% endif %}>
+                            {{ dept.code|default:dept.name }}-{{ dept.name }}
+                        </option>
+                        {% endfor %}
                       </select>
                     </td>
                     <td>
@@ -793,7 +806,7 @@
                   {% endfor %}
                 </tbody>
               </table>
-      
+     
               <button type="button" class="add-row-btn" data-day="1">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                   <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
@@ -802,7 +815,7 @@
               </button>
             </div>
           </div>
-          
+         
           <button type="button" class="add-day-btn" id="addDayBtn">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
@@ -811,13 +824,22 @@
           </button>
         </div>
         {% endif %}
-        
+       
         <button type="submit" class="submit-btn">{% if leave %}Update Leave Application{% else %}Submit Leave Application{% endif %}</button>
       </form>
     </div>
   </div>
 
   <script>
+    // Pass department data to JavaScript from Django template
+    var departmentOptions = [
+      {% for dept in all_departments %}
+      {
+        value: "{{ dept.code|default:dept.name }}",
+        text: "{{ dept.code|default:dept.name }}-{{ dept.name }}"
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
     // Make back button more visible when scrolling
     window.addEventListener('scroll', function() {
       const backBtn = document.querySelector('.back-btn');
@@ -836,7 +858,7 @@
     document.getElementById('proof_documents')?.addEventListener('change', function(e) {
       const fileNamesContainer = document.getElementById('file-names');
       const files = e.target.files;
-      
+     
       if (files.length > 0) {
         let fileList = '';
         for (let i = 0; i < files.length; i++) {
@@ -889,19 +911,19 @@
       const table = document.querySelector(`.arrangement-table[data-day="${dayNum}"]`);
       const periodSelects = table.querySelectorAll('.period-select');
       const selectedPeriods = new Set();
-      
+     
       // Collect all selected periods
       periodSelects.forEach(select => {
         if (select.value) {
           selectedPeriods.add(select.value);
         }
       });
-      
+     
       // Update each dropdown to disable selected periods
       periodSelects.forEach(select => {
         const currentValue = select.value;
         const options = select.querySelectorAll('option');
-        
+       
         options.forEach(option => {
           if (option.value && option.value !== currentValue && selectedPeriods.has(option.value)) {
             option.disabled = true;
@@ -913,29 +935,30 @@
     }
 
     // Class arrangement functionality
+    // Class arrangement functionality
     function addClassRow(table, dayNum) {
       const tbody = table.querySelector('tbody');
       const rowCount = tbody.querySelectorAll('tr').length;
-      
+    
       if (rowCount >= 7) {
         alert(`Maximum of 7 classes can be added for Day ${dayNum}`);
         table.parentElement.querySelector('.add-row-btn').disabled = true;
         return;
       }
-      
+    
       const newRowNum = rowCount + 1;
+      
+      // Create options HTML from departmentOptions
+      let branchOptions = '<option value="">Select</option>';
+      departmentOptions.forEach(function(dept) {
+        branchOptions += `<option value="${dept.value}">${dept.text}</option>`;
+      });
+      
       const newRow = document.createElement('tr');
       newRow.innerHTML = `
         <td>
           <select name="day${dayNum}_branch${newRowNum}" class="branch-dropdown" style="width: 100%;">
-            <option value="">Select</option>
-            <option value="CIVIL">CIVIL-Civil Engineering</option>
-            <option value="MECH">MECH-Mechanical Engineering</option>
-            <option value="EEE">EEE-Electrical and Electronics Engineering</option>
-            <option value="ECE">ECE-Electronics and Communication Engineering</option>
-            <option value="CSE">CSE-Computer Science and Engineering</option>
-            <option value="CSE-AI">CSE-AI-Computer Science and Engineering(Artificial Intelligence)</option>
-            <option value="CSE-DS">CSE-DS-Computer Science and Engineering(Data Science)</option>
+            ${branchOptions}
           </select>
         </td>
         <td>
@@ -976,147 +999,148 @@
           <input type="text" name="day${dayNum}_staff_name${newRowNum}" placeholder="Faculty name" pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed">
         </td>
       `;
-      
+    
       tbody.appendChild(newRow);
-      
+    
       // Initialize Select2 for the new branch dropdown
       $(newRow).find('.branch-dropdown').select2({
         placeholder: "Select a branch",
         allowClear: true
       });
-      
+    
       // Add event listener for period change
       const periodSelect = newRow.querySelector('.period-select');
       periodSelect.addEventListener('change', function() {
         updatePeriodDropdowns(dayNum);
       });
-      
+    
       if (newRowNum >= 7) {
         table.parentElement.querySelector('.add-row-btn').disabled = true;
       }
     }
 
     // Add Another Day functionality
-    document.getElementById('addDayBtn')?.addEventListener('click', function() {
-      const container = document.getElementById('class-arrangements-container');
-      const dayCount = container.querySelectorAll('.class-arrangement').length;
-      const daysApplied = parseFloat(document.getElementById('days-applied').value);
-      
-      if (dayCount >= daysApplied) {
-        alert(`You can only add class arrangements for ${daysApplied} day(s) based on your leave application.`);
-        this.disabled = true;
-        return;
-      }
-      
-      const newDayNum = dayCount + 1;
-      const newDayDiv = document.createElement('div');
-      newDayDiv.className = 'class-arrangement';
-      newDayDiv.id = `day-${newDayNum}`;
-      newDayDiv.innerHTML = `
-        <h4>Day ${newDayNum}: Classes to be Covered <span class="day-badge" id="day${newDayNum}-date-badge"></span></h4>
-        <table class="arrangement-table" data-day="${newDayNum}">
-          <thead>
-            <tr>
-              <th>Branch</th>
-              <th>Year</th>
-              <th>Section</th>
-              <th>Period</th>
-              <th>Subject</th>
-              <th>Covering Faculty</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <select name="day${newDayNum}_branch1" class="branch-dropdown" style="width: 100%;">
-                  <option value="">Select</option>
-                  <option value="CIVIL">CIVIL-Civil Engineering</option>
-                  <option value="MECH">MECH-Mechanical Engineering</option>
-                  <option value="EEE">EEE-Electrical and Electronics Engineering</option>
-                  <option value="ECE">ECE-Electronics and Communication Engineering</option>
-                  <option value="CSE">CSE-Computer Science and Engineering</option>
-                  <option value="CSE-AI">CSE-AI-Computer Science and Engineering(Artificial Intelligence)</option>
-                  <option value="CSE-DS">CSE-DS-Computer Science and Engineering(Data Science)</option>
-                </select>
-              </td>
-              <td>
-                <select name="day${newDayNum}_year1">
-                  <option value="">Select</option>
-                  <option value="I">I</option>
-                  <option value="II">II</option>
-                  <option value="III">III</option>
-                  <option value="IV">IV</option>
-                </select>
-              </td>
-              <td>
-                <select name="day${newDayNum}_section1">
-                  <option value="">Select</option>
-                  <option value="A">A</option>
-                  <option value="B">B</option>
-                  <option value="C">C</option>
-                  <option value="D">D</option>
-                  <option value="E">E</option>
-                </select>
-              </td>
-              <td>
-                <select name="day${newDayNum}_period1" class="period-select">
-                  <option value="">Select</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6</option>
-                  <option value="7">7</option>
-                </select>
-              </td>
-              <td>
-                <input type="text" name="day${newDayNum}_subject1" placeholder="Subject">
-              </td>
-              <td>
-                <input type="text" name="day${newDayNum}_staff_name1" placeholder="Faculty name" pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed">
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <button type="button" class="add-row-btn" data-day="${newDayNum}">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-          </svg>
-          Add Another Class
-        </button>
-      `;
-      
-      container.appendChild(newDayDiv);
-      
-      // Initialize Select2 for the new branch dropdowns
-      $(newDayDiv).find('.branch-dropdown').select2({
-        placeholder: "Select a branch",
-        allowClear: true
-      });
-      
-      // Add event listener for the new "Add Another Class" button
-      newDayDiv.querySelector('.add-row-btn').addEventListener('click', function() {
-        const table = newDayDiv.querySelector('.arrangement-table');
-        addClassRow(table, newDayNum);
-      });
-      
-      // Add event listeners for period dropdowns
-      const periodSelects = newDayDiv.querySelectorAll('.period-select');
-      periodSelects.forEach(select => {
-        select.addEventListener('change', function() {
-          updatePeriodDropdowns(newDayNum);
-        });
-      });
-      
-      // Update the date badge for the new day
-      updateDayDateBadges();
-      
-      // Disable "Add Another Day" button if we've reached the limit
-      if (newDayNum >= daysApplied) {
-        this.disabled = true;
-      }
+    // Add Another Day functionality
+document.getElementById('addDayBtn')?.addEventListener('click', function() {
+  const container = document.getElementById('class-arrangements-container');
+  const dayCount = container.querySelectorAll('.class-arrangement').length;
+  const daysApplied = parseFloat(document.getElementById('days-applied').value);
+ 
+  if (dayCount >= daysApplied) {
+    alert(`You can only add class arrangements for ${daysApplied} day(s) based on your leave application.`);
+    this.disabled = true;
+    return;
+  }
+   
+  const newDayNum = dayCount + 1;
+  const newDayDiv = document.createElement('div');
+  newDayDiv.className = 'class-arrangement';
+  newDayDiv.id = `day-${newDayNum}`;
+  
+  // Create options HTML from departmentOptions
+  let branchOptions = '<option value="">Select</option>';
+  departmentOptions.forEach(function(dept) {
+    branchOptions += `<option value="${dept.value}">${dept.text}</option>`;
+  });
+  
+  newDayDiv.innerHTML = `
+    <h4>Day ${newDayNum}: Classes to be Covered <span class="day-badge" id="day${newDayNum}-date-badge"></span></h4>
+    <table class="arrangement-table" data-day="${newDayNum}">
+      <thead>
+        <tr>
+          <th>Branch</th>
+          <th>Year</th>
+          <th>Section</th>
+          <th>Period</th>
+          <th>Subject</th>
+          <th>Covering Faculty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <select name="day${newDayNum}_branch1" class="branch-dropdown" style="width: 100%;">
+              ${branchOptions}
+            </select>
+          </td>
+          <td>
+            <select name="day${newDayNum}_year1">
+              <option value="">Select</option>
+              <option value="I">I</option>
+              <option value="II">II</option>
+              <option value="III">III</option>
+              <option value="IV">IV</option>
+            </select>
+          </td>
+          <td>
+            <select name="day${newDayNum}_section1">
+              <option value="">Select</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+            </select>
+          </td>
+          <td>
+            <select name="day${newDayNum}_period1" class="period-select">
+              <option value="">Select</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" name="day${newDayNum}_subject1" placeholder="Subject">
+          </td>
+          <td>
+            <input type="text" name="day${newDayNum}_staff_name1" placeholder="Faculty name" pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button type="button" class="add-row-btn" data-day="${newDayNum}">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+      </svg>
+      Add Another Class
+    </button>
+  `;
+ 
+  container.appendChild(newDayDiv);
+ 
+  // Initialize Select2 for the new branch dropdowns
+  $(newDayDiv).find('.branch-dropdown').select2({
+    placeholder: "Select a branch",
+    allowClear: true
+  });
+ 
+  // Add event listener for the new "Add Another Class" button
+  newDayDiv.querySelector('.add-row-btn').addEventListener('click', function() {
+    const table = newDayDiv.querySelector('.arrangement-table');
+    addClassRow(table, newDayNum);
+  });
+ 
+  // Add event listeners for period dropdowns
+  const periodSelects = newDayDiv.querySelectorAll('.period-select');
+  periodSelects.forEach(select => {
+    select.addEventListener('change', function() {
+      updatePeriodDropdowns(newDayNum);
     });
+  });
+ 
+  // Update the date badge for the new day
+  updateDayDateBadges();
+ 
+  // Disable "Add Another Day" button if we've reached the limit
+  if (newDayNum >= daysApplied) {
+    this.disabled = true;
+  }
+});
 
     // Initial "Add Another Class" button functionality
     document.querySelector('.add-row-btn[data-day="1"]')?.addEventListener('click', function() {
@@ -1125,41 +1149,78 @@
     });
 
     // Function to update day date badges
-    function updateDayDateBadges() {
-      const fromDate = document.getElementById("from-date").value;
-      if (!fromDate) return;
-      
-      const fromDateObj = new Date(fromDate);
-      const arrangements = document.querySelectorAll('.class-arrangement');
-      
-      arrangements.forEach((arrangement, index) => {
+    // Function to update day date badges - FIXED to skip Sundays
+function updateDayDateBadges() {
+    const fromDate = document.getElementById("from-date").value;
+    const leaveType = document.getElementById("leave-type").value;
+   
+    if (!fromDate) return;
+   
+    const fromDateObj = new Date(fromDate);
+    const arrangements = document.querySelectorAll('.class-arrangement');
+   
+    // Check if it's CCL leave (CCL includes Sundays)
+    const isCCL = leaveType === "CCL" || leaveType === "ccl";
+   
+    arrangements.forEach((arrangement, index) => {
         const dayNum = index + 1;
-        const dayDate = new Date(fromDateObj);
-        dayDate.setDate(fromDateObj.getDate() + (dayNum - 1));
-        
+        let dayDate = new Date(fromDateObj);
+       
+        if (isCCL) {
+            // For CCL: Count all days including Sundays
+            dayDate.setDate(fromDateObj.getDate() + (dayNum - 1));
+        } else {
+            // For non-CCL leaves: Skip Sundays
+            let daysAdded = 0;
+            let workingDaysCounted = 0;
+           
+            while (workingDaysCounted < dayNum) {
+                const currentDate = new Date(fromDateObj);
+                currentDate.setDate(fromDateObj.getDate() + daysAdded);
+               
+                // Check if it's Sunday
+                if (currentDate.getDay() !== 0 || isCCL) {
+                    // Not Sunday (or it's CCL which includes Sundays)
+                    workingDaysCounted++;
+                }
+               
+                if (workingDaysCounted === dayNum) {
+                    dayDate = currentDate;
+                    break;
+                }
+               
+                daysAdded++;
+            }
+        }
+       
         const badge = arrangement.querySelector('.day-badge');
         if (badge) {
-          badge.textContent = dayDate.toLocaleDateString('en-US', { 
-            weekday: 'short', 
-            year: 'numeric', 
-            month: 'short', 
-            day: 'numeric' 
-          });
+            badge.textContent = dayDate.toLocaleDateString('en-US', {
+                weekday: 'short',
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+           
+            // Add a data attribute for the actual date (YYYY-MM-DD format)
+            const year = dayDate.getFullYear();
+            const month = String(dayDate.getMonth() + 1).padStart(2, '0');
+            const day = String(dayDate.getDate()).padStart(2, '0');
+            badge.dataset.actualDate = `${year}-${month}-${day}`;
         }
-      });
-    }
-
+    });
+}
     // Check initial row count and disable button if needed
     document.addEventListener('DOMContentLoaded', function() {
       const table = document.querySelector('.arrangement-table[data-day="1"] tbody');
       if (table) {
         const rowCount = table.querySelectorAll('tr').length;
         const addBtn = document.querySelector('.add-row-btn[data-day="1"]');
-        
+       
         if (rowCount >= 7) {
           addBtn.disabled = true;
         }
-        
+       
         // Add event listeners for period dropdowns in initial table
         const periodSelects = document.querySelectorAll('.period-select');
         periodSelects.forEach(select => {
@@ -1169,39 +1230,39 @@
           });
         });
       }
-      
+     
       // Update "Add Another Day" button based on days applied
       const daysApplied = document.getElementById('days-applied');
       if (daysApplied) {
         daysApplied.addEventListener('change', function() {
           const dayCount = document.querySelectorAll('.class-arrangement').length;
           const addDayBtn = document.getElementById('addDayBtn');
-          
+         
           if (addDayBtn && parseFloat(this.value) > dayCount) {
             addDayBtn.disabled = false;
           } else if (addDayBtn) {
             addDayBtn.disabled = true;
-            
+           
             // Remove extra day arrangements if needed
             const container = document.getElementById('class-arrangements-container');
             if (container) {
               const arrangements = container.querySelectorAll('.class-arrangement');
               const daysToKeep = parseFloat(this.value);
-              
+             
               for (let i = arrangements.length - 1; i >= daysToKeep; i--) {
                 container.removeChild(arrangements[i]);
               }
             }
           }
-          
+         
           // Update day date badges
           updateDayDateBadges();
         });
       }
-      
+     
       // Update day date badges initially
       updateDayDateBadges();
-      
+     
       // Add event listener for leave type change
       const leaveType = document.getElementById("leave-type");
       if (leaveType) {
@@ -1212,41 +1273,55 @@
 
     // Function to calculate to-date based on from-date and number of days
     function calculateToDate() {
-      const fromDate = document.getElementById("from-date");
-      const daysApplied = document.getElementById("days-applied");
-      const toDate = document.getElementById("to-date");
-      
-      if (fromDate.value && daysApplied.value) {
-        const fromDateObj = new Date(fromDate.value);
-        const days = parseFloat(daysApplied.value);
-        
-        // For half day, to-date is same as from-date
-        if (days === 0.5) {
-          toDate.value = fromDate.value;
-        } else {
-          // Calculate to-date by adding days (minus 1 because from-date is included)
-          const toDateObj = new Date(fromDateObj);
-          toDateObj.setDate(fromDateObj.getDate() + Math.ceil(days) - 1);
-          
-          // Format date as YYYY-MM-DD
-          const year = toDateObj.getFullYear();
-          const month = String(toDateObj.getMonth() + 1).padStart(2, '0');
-          const day = String(toDateObj.getDate()).padStart(2, '0');
-          
-          toDate.value = `${year}-${month}-${day}`;
-        }
-        
-        // Update day date badges
-        updateDayDateBadges();
-         // ✅ ADD THIS HERE - After calculating toDate, validate the range
-        if (fromDate.value && toDate.value) {
-            if (!isCCLLeave()) {
-                setTimeout(() => {
-                    validateDateRangeForSundays(fromDate.value, toDate.value);
-                }, 100);
-            }
+  const fromDate = document.getElementById("from-date");
+  const daysApplied = document.getElementById("days-applied");
+  const toDate = document.getElementById("to-date");
+  const leaveType = document.getElementById("leave-type").value;
+ 
+  if (fromDate.value && daysApplied.value) {
+    const fromDateObj = new Date(fromDate.value);
+    const requestedDays = parseInt(daysApplied.value);
+   
+    let toDateObj;
+   
+    if (leaveType === "CCL") {
+      // For CCL: Count ALL days including Sundays
+      toDateObj = new Date(fromDateObj);
+      toDateObj.setDate(fromDateObj.getDate() + requestedDays - 1);
+    } else {
+      // For non-CCL leaves: Skip Sundays
+      toDateObj = new Date(fromDateObj);
+      let daysCounted = 1; // Start counting from the fromDate
+     
+      // Add days until we reach the requested number of working days
+      while (daysCounted < requestedDays) {
+        toDateObj.setDate(toDateObj.getDate() + 1);
+        // If it's not Sunday, count it
+        if (toDateObj.getDay() !== 0) { // 0 = Sunday
+          daysCounted++;
         }
       }
+        updateDayDateBadges();
+    }
+   
+    // Format the date as YYYY-MM-DD
+    const year = toDateObj.getFullYear();
+    const month = String(toDateObj.getMonth() + 1).padStart(2, '0');
+    const day = String(toDateObj.getDate()).padStart(2, '0');
+   
+    toDate.value = `${year}-${month}-${day}`;
+   
+    // Update day date badges
+    updateDayDateBadges();
+  }
+}
+
+    // Helper function to format date as YYYY-MM-DD
+    function formatDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
     }
 
     // Function to toggle class arrangement section based on leave type
@@ -1254,7 +1329,7 @@
       const leaveType = document.getElementById("leave-type").value;
       const classArrangementSection = document.getElementById("class-arrangement-section");
       const reasonLabel = document.getElementById("reason-label");
-      
+     
       if (leaveType === "CCL") {
         // Hide class arrangement section for CCL
         if (classArrangementSection) classArrangementSection.classList.add("hidden");
@@ -1274,31 +1349,31 @@
         const toDate = document.getElementById("to-date").value;
         const errorElement = document.getElementById("date-error");
         const submitBtn = document.querySelector(".submit-btn");
-        
+       
         if (!fromDate || !toDate) return false;
-        
+       
         try {
             // This would be an API call to your backend in a real implementation
             // For now, we'll use a simulated response
             const response = await fetch(`/api/user-leaves/?user_id={{ user.userid }}`);
             const existingLeaves = await response.json();
-            
+           
             // If using hardcoded data for testing, comment the fetch above and uncomment below:
             // const existingLeaves = [
             //     { from_date: "2023-10-15", to_date: "2023-10-16", leave_type: "CL", status: "Pending" },
             //     { from_date: "2023-10-20", to_date: "2023-10-22", leave_type: "EL", status: "Approved" }
             // ];
-            
+           
             const newFromDate = new Date(fromDate);
             const newToDate = new Date(toDate);
             let hasConflict = false;
-            
+           
             for (const leave of existingLeaves) {
                 const existingFrom = new Date(leave.from_date);
                 const existingTo = new Date(leave.to_date);
-                
+               
                 // Check for date overlap (excluding rejected leaves)
-                if ((newFromDate <= existingTo && newToDate >= existingFrom) && 
+                if ((newFromDate <= existingTo && newToDate >= existingFrom) &&
                     leave.status !== "Rejected") {
                     errorElement.textContent = `You have already applied for ${leave.leave_type} leave from ${formatDate(existingFrom)} to ${formatDate(existingTo)} with status: ${leave.status}. Please select different dates.`;
                     errorElement.style.display = "block";
@@ -1307,12 +1382,12 @@
                     break;
                 }
             }
-            
+           
             if (!hasConflict) {
                 errorElement.style.display = "none";
                 submitBtn.disabled = false;
             }
-            
+           
             return hasConflict;
         } catch (error) {
             console.error("Error checking date conflicts:", error);
@@ -1325,10 +1400,10 @@
 
     // Helper function to format dates
     function formatDate(date) {
-        return date.toLocaleDateString('en-US', { 
-            year: 'numeric', 
-            month: 'short', 
-            day: 'numeric' 
+        return date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
         });
     }
 
@@ -1336,7 +1411,7 @@
     function validateDatesInRealTime() {
         const fromDate = document.getElementById("from-date").value;
         const toDate = document.getElementById("to-date").value;
-        
+       
         if (fromDate && toDate) {
             checkDateConflicts();
         }
@@ -1345,7 +1420,7 @@
     const from = new Date(startDate);
     const to = new Date(endDate);
     const current = new Date(from);
-    
+   
     while (current <= to) {
         if (current.getDay() === 0) {
             return true;
@@ -1360,10 +1435,9 @@
       const fromDate = document.getElementById("from-date");
       const toDate = document.getElementById("to-date");
       const daysApplied = document.getElementById("days-applied");
-      const form = document.getElementById("leaveForm");
-      
+      const form = document.getElementById("leaveForm");    
       const today = new Date().toISOString().split("T")[0];
-      
+     
       // Set initial min date for from-date
       if (fromDate) fromDate.setAttribute("min", today);
       if (toDate) toDate.setAttribute("min", today);
@@ -1376,21 +1450,58 @@
           threeDaysBefore.setDate(today.getDate() - 3);
           const threeDaysAfter = new Date();
           threeDaysAfter.setDate(today.getDate() + 3);
-          
+         
           const threeDaysBeforeFormatted = threeDaysBefore.toISOString().split("T")[0];
           const threeDaysAfterFormatted = threeDaysAfter.toISOString().split("T")[0];
-          
-          if (this.value === "EL") {
-            // For emergency leave, restrict to 3 days before and after today
-            if (fromDate) {
-              fromDate.setAttribute("min", threeDaysBeforeFormatted);
-              fromDate.setAttribute("max", threeDaysAfterFormatted);
-            }
-            if (toDate) {
-              toDate.setAttribute("min", threeDaysBeforeFormatted);
-              toDate.setAttribute("max", threeDaysAfterFormatted);
-            }
-          } else {
+         if (this.value === "EL") {
+  const today = new Date();
+  const threeDaysAgo = new Date();
+  threeDaysAgo.setDate(today.getDate() - 3);
+ 
+  const todayStr = today.toISOString().split("T")[0];
+  const threeDaysAgoStr = threeDaysAgo.toISOString().split("T")[0];
+ 
+  if (fromDate) {
+    fromDate.setAttribute("min", threeDaysAgoStr);  // ✅ Min: past 3 days
+    fromDate.setAttribute("max", todayStr);         // ✅ Max: today
+    fromDate.value = "";                            // ✅ EMPTY: Let user choose!
+    fromDate.readOnly = false;                      // ✅ Allow editing
+  }
+ 
+  if (toDate) {
+    toDate.setAttribute("min", threeDaysAgoStr);
+    toDate.setAttribute("max", todayStr);
+    toDate.value = "";                              // ✅ EMPTY
+    toDate.readOnly = true;                         // ✅ Read-only (will auto-fill)
+  }
+ 
+  // ✅ Reset days dropdown
+  // ✅ Reset days dropdown
+if (daysApplied) {
+  daysApplied.value = "";                         // ✅ Clear selection
+  daysApplied.disabled = false;                   // ✅ CHANGE: Enable it for EL (1-3 days)
+ 
+  // Optional: Show special message
+  const label = document.querySelector('label[for="days-applied"]');
+  if (label) {
+    label.innerHTML = 'Number of Days <span style="color:#666;font-size:0.8em"></span>';  // ✅ CORRECT
+  }
+}
+  // ✅ Show instructions
+  const errorDiv = document.getElementById('date-error');
+  if (errorDiv) {
+    errorDiv.innerHTML = `
+  <div style="background-color: #e0f2fe; padding: 10px; border-radius: 5px; margin: 10px 0;">
+    <strong>Emergency Leave:</strong><br>
+    • Select any date from ${threeDaysAgoStr} to ${todayStr}<br>
+    • Choose 1, 2, or 3 days<br>
+    • To-date will auto-calculate based on days selected ✅ CORRECT
+  </div>
+`;
+    errorDiv.style.display = "block";
+  }
+}
+          else {
             // For other leave types, set min to today
             if (fromDate) {
               fromDate.setAttribute("min", today.toISOString().split("T")[0]);
@@ -1401,6 +1512,8 @@
               toDate.removeAttribute("max");
             }
           }
+          updateDayDateBadges();
+        toggleClassArrangementSection();
         });
       }
 
@@ -1408,13 +1521,13 @@
       if (fromDate) {
         fromDate.addEventListener("change", function () {
           calculateToDate();
-          
+         
           // Update to-date min to match from-date
           if (toDate) toDate.setAttribute("min", fromDate.value);
-          
+         
           // Check for date conflicts
           validateDatesInRealTime();
-          
+         
           // Update day date badges
           updateDayDateBadges();
         });
@@ -1425,31 +1538,31 @@
         daysApplied.addEventListener("change", function() {
           calculateToDate();
           checkDateConflicts();
-        
+       
           // Update "Add Another Day" button state
           const dayCount = document.querySelectorAll('.class-arrangement').length;
           const addDayBtn = document.getElementById('addDayBtn');
-          
+         
           if (addDayBtn && parseFloat(this.value) > dayCount) {
             addDayBtn.disabled = false;
           } else if (addDayBtn) {
             addDayBtn.disabled = true;
-            
+           
             // Remove extra day arrangements if needed
             const container = document.getElementById('class-arrangements-container');
             if (container) {
               const arrangements = container.querySelectorAll('.class-arrangement');
               const daysToKeep = parseFloat(this.value);
-              
+             
               for (let i = arrangements.length - 1; i >= daysToKeep; i--) {
                 container.removeChild(arrangements[i]);
               }
             }
           }
-          
+         
           // Check for date conflicts
           checkDateConflicts();
-          
+         
           // Update day date badges
           updateDayDateBadges();
         });
@@ -1491,29 +1604,29 @@
     });
     document.addEventListener('DOMContentLoaded', function() {
   // ... existing code ...
-  
+ 
   // ========== ADD SUNDAY RESTRICTION LOGIC HERE ==========
-  
+ 
   // Function to check if a date is Sunday
   function isSunday(dateString) {
     const date = new Date(dateString);
     return date.getDay() === 0; // Sunday = 0
   }
-  
+ 
   // Function to show Sunday error message
   function showSundayError() {
     alert('Sundays are not allowed for this leave type. Please select another date.');
   }
-  
+ 
   // Function to check if current leave type is CCL
   function isCCLLeave() {
     const leaveTypeSelect = document.getElementById('leave-type');
     if (!leaveTypeSelect) return false;
-    
+   
     const selectedLeaveType = leaveTypeSelect.value;
     return selectedLeaveType === 'CCL' || selectedLeaveType === 'ccl';
   }
-  
+ 
   // Function to get the next working day (excluding Sunday)
   function getNextWorkingDay(dateString) {
     let date = new Date(dateString);
@@ -1523,13 +1636,13 @@
     }
     return date.toISOString().split('T')[0];
   }
-  
+ 
   // Validate date based on leave type
   function validateDateForSunday(input, dateValue) {
     if (!dateValue || isCCLLeave()) {
       return true; // CCL allows Sundays
     }
-    
+   
     if (isSunday(dateValue)) {
       showSundayError();
       const nextWorkingDay = getNextWorkingDay(dateValue);
@@ -1538,51 +1651,41 @@
     }
     return true;
   }
-  
+ 
   // Validate date range for non-CCL leaves
   function validateDateRangeForSundays(fromDateVal, toDateVal) {
-    if (!fromDateVal || !toDateVal || isCCLLeave()) {
-      return true; // CCL allows all dates
-    }
-    
-    const fromDate = new Date(fromDateVal);
-    const toDate = new Date(toDateVal);
-    const currentDate = new Date(fromDate);
-    
-    // Check each day in the range
-    while (currentDate <= toDate) {
-      if (currentDate.getDay() === 0) { // Sunday found
-       const sundayDate = new Date(currentDate);
-            const dateString = sundayDate.toLocaleDateString('en-US', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            
-            alert(`Leave period includes Sunday (${dateString}) which is not allowed for this leave type. Please adjust your dates.`);
-            
-            // Suggest alternatives
-            if (fromDateVal === toDateVal) {
-                // Single day leave on Sunday
-                const nextWorkingDay = getNextWorkingDay(fromDateVal);
-                document.getElementById('from-date').value = nextWorkingDay;
-                if (typeof calculateToDate === 'function') {
-                    calculateToDate();
-                }
-            }
-            return false;
-        }
-      currentDate.setDate(currentDate.getDate() + 1);
-    }
-    return true;
+  if (!fromDateVal || !toDateVal || isCCLLeave()) {
+    return true; // CCL allows all dates
   }
-  
+ 
+  // For non-CCL leaves, we auto-skip Sundays, so no validation needed
+  // Just show an info message if needed
+  const fromDate = new Date(fromDateVal);
+  const toDate = new Date(toDateVal);
+  const currentDate = new Date(fromDate);
+  let sundayCount = 0;
+ 
+  // Count Sundays in range for information only
+  while (currentDate <= toDate) {
+    if (currentDate.getDay() === 0) {
+      sundayCount++;
+    }
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+ 
+  // Optional: Show info message about skipped Sundays
+  if (sundayCount > 0) {
+    console.log(`${sundayCount} Sunday(s) will be automatically excluded from leave count.`);
+  }
+ 
+  return true;
+}
+ 
   // Update date validation message based on leave type
   function updateDateValidationMessage() {
     const isCCL = isCCLLeave();
     const helpText = document.getElementById('date-validation-help');
-    
+   
     if (!helpText) {
       // Create help text if it doesn't exist
       const helpDiv = document.createElement('div');
@@ -1592,14 +1695,14 @@
       helpDiv.style.padding = '5px 10px';
       helpDiv.style.borderRadius = '4px';
       helpDiv.style.display = 'inline-block';
-      
+     
       // Insert after from-date field
       const fromDateGroup = document.querySelector('input[name="from_date"]')?.closest('.form-group');
       if (fromDateGroup) {
         fromDateGroup.appendChild(helpDiv);
       }
     }
-    
+   
     const messageDiv = document.getElementById('date-validation-help');
     if (messageDiv) {
       if (isCCL) {
@@ -1615,56 +1718,54 @@
       }
     }
   }
-  
+ 
   // ========== MODIFY EXISTING DATE EVENT LISTENERS ==========
-  
+ 
   // Find your existing event listeners for from-date and to-date
   // And modify them to include Sunday validation
-  
+ 
   // First, let's find your existing from-date and to-date elements
   const fromDateInput = document.getElementById('from-date');
   const toDateInput = document.getElementById('to-date');
   const leaveTypeSelect = document.getElementById('leave-type');
-  
+ 
   // Modify from-date event listener
   if (fromDateInput) {
     // Store the original change event handler
     const originalFromDateHandler = fromDateInput.onchange;
-    
+   
     // Create new handler with Sunday validation
     fromDateInput.addEventListener('change', function() {
       // First, validate for Sunday
-      if (!isCCLLeave()) {
-        validateDateForSunday(this, this.value);
-      }
-      
+     
+     
       // Then run original calculation
       if (typeof calculateToDate === 'function') {
         calculateToDate();
       }
-      
+     
       // Update to-date min
       if (toDateInput) {
         toDateInput.setAttribute("min", this.value);
       }
-      
+     
       // Check for date conflicts
       if (typeof validateDatesInRealTime === 'function') {
         validateDatesInRealTime();
       }
-      
+     
       // Update day badges
       if (typeof updateDayDateBadges === 'function') {
         updateDayDateBadges();
       }
-      
+     
       // Validate date range for Sundays
       if (toDateInput && toDateInput.value) {
         validateDateRangeForSundays(this.value, toDateInput.value);
       }
     });
   }
-  
+ 
   // Modify to-date event listener
   if (toDateInput) {
     toDateInput.addEventListener('change', function() {
@@ -1672,32 +1773,32 @@
       if (!isCCLLeave()) {
         validateDateForSunday(this, this.value);
       }
-      
+     
       // Then run original validation
       if (typeof checkDateConflicts === 'function') {
         checkDateConflicts();
       }
-      
+     
       if (typeof validateDatesInRealTime === 'function') {
         validateDatesInRealTime();
       }
-      
+     
       // Validate date range for Sundays
       if (fromDateInput && fromDateInput.value) {
         validateDateRangeForSundays(fromDateInput.value, this.value);
       }
     });
   }
-  
+ 
   // Modify leave type change event listener
   if (leaveTypeSelect) {
     // Store the original change handler
     const originalLeaveTypeHandler = leaveTypeSelect.onchange;
-    
+   
     leaveTypeSelect.addEventListener('change', function() {
       // Update Sunday validation message
       updateDateValidationMessage();
-      
+     
       // If changing from CCL to another type, validate existing dates
       if (!isCCLLeave()) {
         if (fromDateInput && fromDateInput.value && isSunday(fromDateInput.value)) {
@@ -1705,86 +1806,72 @@
           const nextWorkingDay = getNextWorkingDay(fromDateInput.value);
           fromDateInput.value = nextWorkingDay;
         }
-        
+       
         if (toDateInput && toDateInput.value && isSunday(toDateInput.value)) {
           showSundayError();
           const nextWorkingDay = getNextWorkingDay(toDateInput.value);
           toDateInput.value = nextWorkingDay;
         }
-        
+       
         // Validate date range if both dates exist
         if (fromDateInput.value && toDateInput.value) {
           validateDateRangeForSundays(fromDateInput.value, toDateInput.value);
         }
       }
-      
+     
       // Run original handler if it exists
       if (typeof originalLeaveTypeHandler === 'function') {
         originalLeaveTypeHandler();
       }
-      
+     
       // Also call existing toggleClassArrangementSection if it exists
       if (typeof toggleClassArrangementSection === 'function') {
         toggleClassArrangementSection();
       }
     });
   }
-  
+ 
   // Modify your existing form submission handler
-  const form = document.getElementById('leaveForm');
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      // Add Sunday validation before form submission
-      if (!isCCLLeave()) {
-        // Check from-date
-        if (fromDateInput && fromDateInput.value && isSunday(fromDateInput.value)) {
+  // Modify your existing form submission handler
+// Form submission validation
+if (form) {
+  form.addEventListener("submit", async function(e) {
+      const hasConflict = await checkDateConflicts();
+      if (hasConflict) {
           e.preventDefault();
-          showSundayError();
-          fromDateInput.focus();
-          return false;
-        }
-        
-        // Check to-date
-        if (toDateInput && toDateInput.value && isSunday(toDateInput.value)) {
-          e.preventDefault();
-          showSundayError();
-          toDateInput.focus();
-          return false;
-        }
-        
-        // Check date range
-        if (fromDateInput.value && toDateInput.value) {
-          const fromDate = new Date(fromDateInput.value);
-          const toDate = new Date(toDateInput.value);
-          const currentDate = new Date(fromDate);
-          let hasSunday = false;
-          
-          while (currentDate <= toDate) {
-            if (currentDate.getDay() === 0) {
-              hasSunday = true;
-              break;
-            }
-            currentDate.setDate(currentDate.getDate() + 1);
-          }
-          
-          if (hasSunday) {
-            e.preventDefault();
-            alert('Leave period includes Sundays which are not allowed for this leave type. Please adjust your dates.');
-            return false;
-          }
-        }
+          alert("You cannot apply for multiple leaves on the same dates. Please select different dates.");
       }
-      
-      // Continue with existing validation (date conflicts, etc.)
-      return true;
-    });
-  }
-  
+  });
+}
+ 
   // Initialize the validation message
   updateDateValidationMessage();
-  
+ 
   // ... rest of your existing code ...
 });
+// Add this validation function
+function validateELDays() {
+  const leaveType = document.getElementById('leave-type').value;
+  const daysApplied = parseInt(document.getElementById('days-applied').value);
+ 
+  if (leaveType === 'EL' && daysApplied > 3) {
+    alert('Emergency Leave can be for maximum 3 days only.');
+    document.getElementById('days-applied').value = '3';
+    calculateToDate();
+    return false;
+  }
+  return true;
+}
+
+// Add to form submission
+document.getElementById('leaveForm').addEventListener('submit', function(e) {
+  if (!validateELDays()) {
+    e.preventDefault();
+    return false;
+  }
+});
+
   </script>
 </body>
 </html>
+

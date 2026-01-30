@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Reports | Principal Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --primary-dark: #1a68d1;
+            --primary-light: #e8f2ff;
+            --accent: #ff6b8b;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --divider: #e2e8f0;
+            --background: #f7fafc;
+            --card-bg: #ffffff;
+            --success: #0abb92;
+            --warning: #ffa800;
+            --error: #fd397a;
+            --info: #5578eb;
+            --gradient-start: #4b9fff;
+            --gradient-end: #2c7be5;
+            --border-radius: 12px;
+            --hod-color: #8b5cf6;
+            --faculty-color: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles - SAME AS DEPARTMENT REPORTS */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(120deg, var(--gradient-start), var(--gradient-end));
+            border-radius: var(--border-radius);
+            color: white;
+            box-shadow: 0 10px 20px rgba(44, 123, 229, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .page-title {
+            font-weight: 700;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-info {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+        }
+        
+        .user-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Reports Container - SAME LAYOUT */
+        .reports-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+        }
+        
+        /* Sidebar Filters - SAME STYLE */
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--divider);
+            height: fit-content;
+        }
+        
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .filter-select, .filter-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--divider);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .filter-select:focus, .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.2);
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(44, 123, 229, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: #d9e7ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(44, 123, 229, 0.2);
+        }
+        
+        .btn-export {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-export:hover {
+            background: #09a57e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(10, 187, 146, 0.3);
+        }
+        
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 1px solid var(--divider);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Summary Cards - SAME STYLE */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--divider);
+            text-align: center;
+            transition: transform 0.3s ease;
+            min-height: 100px;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            margin: 0 auto 12px;
+        }
+
+        .summary-icon.total { background: var(--primary); }
+        .summary-icon.approved { background: var(--success); }
+        .summary-icon.pending { background: var(--warning); }
+        .summary-icon.rejected { background: var(--error); }
+        .summary-icon.hod { background: var(--hod-color); }
+        .summary-icon.faculty { background: var(--faculty-color); }
+
+        .summary-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Faculty Table Card - SAME STYLE */
+        .faculty-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--divider);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .faculty-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+            background: var(--primary-light);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--primary);
+        }
+        
+        .faculty-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--card-bg);
+            font-size: 14px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--divider);
+        }
+        
+        .faculty-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 16px;
+            font-size: 13px;
+            position: sticky;
+            top: 0;
+        }
+        
+        .faculty-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--divider);
+            font-size: 14px;
+        }
+        
+        .faculty-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .faculty-table tr:hover td {
+            background-color: var(--primary-light);
+            cursor: pointer;
+        }
+        
+        /* Role Badges */
+        .role-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+            min-width: 70px;
+        }
+        
+        .hod-badge {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--hod-color);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .faculty-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--faculty-color);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 90px;
+            text-align: center;
+        }
+        
+        .status-approved {
+            background: rgba(10, 187, 146, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(10, 187, 146, 0.3);
+        }
+        
+        .status-rejected {
+            background: rgba(253, 57, 122, 0.15);
+            color: var(--error);
+            border: 1px solid rgba(253, 57, 122, 0.3);
+        }
+        
+        .status-pending {
+            background: rgba(255, 168, 0, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 168, 0, 0.3);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+            opacity: 0.5;
+        }
+        
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state .subtext {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Leave Details Modal - SAME */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            background: linear-gradient(120deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: var(--primary);
+        }
+        
+        .loading i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Pagination - SAME */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            border-top: 1px solid var(--divider);
+        }
+        
+        .page-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--divider);
+            background: white;
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .page-btn:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Responsive Design - SAME */
+        @media (max-width: 1024px) {
+            .reports-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .faculty-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .modal-content {
+                width: 95%;
+                max-height: 90vh;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .user-info {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sidebar, .main-content > * {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .sidebar { animation-delay: 0.1s; }
+        .summary-cards { animation-delay: 0.2s; }
+        .faculty-card { animation-delay: 0.3s; }
+        
+        /* Highlight animation for table rows */
+        .faculty-table tr {
+            transition: all 0.3s ease;
+        }
+        
+        .faculty-table tr:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        /* Add these styles to your existing CSS */
+.gender-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+    min-width: 70px;
+}
+
+.gender-male {
+    background: rgba(44, 123, 229, 0.15);
+    color: var(--primary);
+    border: 1px solid rgba(44, 123, 229, 0.3);
+}
+
+.gender-female {
+    background: rgba(255, 107, 139, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(255, 107, 139, 0.3);
+}
+
+.lop-count {
+    background: rgba(253, 57, 122, 0.15);
+    color: var(--error);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: inline-block;
+    border: 1px solid rgba(253, 57, 122, 0.3);
+}
+
+.department-total-row {
+    background-color: var(--primary-light) !important;
+    border-top: 2px solid var(--primary);
+}
+
+.department-total-row:hover td {
+    background-color: var(--primary-light) !important;
+    cursor: default;
+}
+
+.department-total-row td {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Add these CSS styles for principal */
+.principal-badge {
+    background: rgba(255, 107, 139, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(255, 107, 139, 0.3);
+}
+
+.summary-icon.principal {
+    background: var(--accent);
+}
+
+.summary-icon.male {
+    background: var(--primary);
+}
+
+.summary-icon.female {
+    background: #ff6b8b;
+}
+
+.summary-icon.lop {
+    background: var(--error);
+}
+
+/* Optional: Highlight principal rows */
+.principal-row {
+    background-color: rgba(255, 107, 139, 0.05) !important;
+    border-left: 3px solid var(--accent);
+}
+
+.principal-row:hover td {
+    background-color: rgba(255, 107, 139, 0.1) !important;
+}
+/* Summary Breakdown Styles */
+.summary-breakdown {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.breakdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+.breakdown-item i {
+    width: 16px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.breakdown-text {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Adjust existing summary card for taller layout */
+.summary-card {
+    min-height: 140px; /* Increased from 100px */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px; /* Increased padding */
+}
+
+.summary-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+}
+
+.summary-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .summary-breakdown {
+        gap: 3px;
+    }
+    
+    .breakdown-item {
+        font-size: 20px;
+    }
+    
+    .summary-card {
+        min-height: 130px;
+        padding: 12px;
+    }
+}
+/* Add these to your existing CSS in superadmin_reports.html */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-primary);
+    padding: 4px 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+/* Summary card icons for different roles */
+.summary-icon.principal {
+    background: var(--accent) !important;
+}
+
+.summary-icon.hod {
+    background: var(--hod-color) !important;
+}
+
+.summary-icon.faculty {
+    background: var(--faculty-color) !important;
+}
+
+.summary-icon.male {
+    background: var(--primary) !important;
+}
+
+.summary-icon.female {
+    background: #ff6b8b !important;
+}
+
+/* Principal badge styling */
+.principal-badge {
+    background: rgba(255, 107, 139, 0.15) !important;
+    color: var(--accent) !important;
+    border: 1px solid rgba(255, 107, 139, 0.3) !important;
+}
+
+/* Principal row highlight */
+.principal-row {
+    background-color: rgba(255, 107, 139, 0.05) !important;
+    border-left: 3px solid var(--accent);
+}
+
+.principal-row:hover td {
+    background-color: rgba(255, 107, 139, 0.1) !important;
+}
+
+/* Compact departments */
+.departments-grid.compact {
+    gap: 4px;
+}
+
+.dept-item.compact {
+    padding: 5px;
+    min-height: 40px;
+    font-size: 10px;
+}
+
+/* Custom Scrollbar Styling */
+.departments-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+.departments-scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.departments-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+.departments-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+    </style>
+</head>
+<body>
+    {% if messages %}
+      <div style="position: absolute; top: 20px; left:50%; transform: translateX(-50%); z-index: 1000;">
+          {% for message in messages %}
+              <div style="background-color: #d4edda;
+                          color: #155724;
+                          padding: 10px 20px;
+                          border-radius: 5px;
+                          box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                          font-weight: bold;
+                          min-width: 200px;
+                          text-align: center;
+                          animation: fadeIn 0.5s, fadeOut 0.5s 2.5s forwards;">
+                  {{ message }}
+              </div>
+          {% endfor %}
+      </div>
+    {% endif %}
+    <div class="container">
+        {% load static %}
+        <!-- TEST WITH ONLINE IMAGE -->
+        <div style="display: flex; align-items: center; gap: 15px;">
+        <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+            alt="SVREC Badge" 
+            style="height: 150px; width: 100%;">
+        </div>
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 class="page-title"><i class="fas fa-university"></i> SuperAdmin Reports</h1>
+                <div class="user-info">
+                    <span><i class="fas fa-user"></i> {{ user.name }}</span>
+                    <span><i class="fas fa-id-badge"></i> {{ user.userid }}</span>
+                    <span><i class="fas fa-user-tie"></i> SuperAdmin</span>
+                </div>
+            </div>
+            <a href="{% url 'dashboard' %}" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+        
+        <!-- Reports Container -->
+        <div class="reports-container">
+            <!-- Sidebar Filters -->
+            <div class="sidebar">
+                <h3 class="sidebar-title"><i class="fas fa-filter"></i> Filters</h3>
+                
+                <form id="filterForm" method="GET" action="{% url 'superadmin_reports' %}">
+                    <!-- Search -->
+                    <div class="search-container">
+                        <input type="text" name="search" class="search-input" placeholder="Search faculty..." value="{{ selected_filters.search }}">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+        
+                    <!-- User Type Filter (Checkboxes) -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-users"></i> User Type</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="user_type" value="principal" 
+                                    {% if 'principal' in selected_filters.user_type %}checked{% endif %}>
+                                <span>Principals</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="user_type" value="hod" 
+                                    {% if 'hod' in selected_filters.user_type %}checked{% endif %}>
+                                <span>HODs</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="user_type" value="faculty" 
+                                    {% if 'faculty' in selected_filters.user_type %}checked{% endif %}>
+                                <span>Faculty</span>
+                            </label>
+                        </div>
+                    </div>                            
+                    <!-- Department Filter - Fixed version -->
+                    <!-- To this: -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-building"></i> Departments</label>
+                        <div class="checkbox-group departments-scroll-container" style="max-height: 150px; overflow-y: auto; padding-right: 5px;">
+                            <!-- Select All option -->
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="select_all_departments" class="select-all-checkbox">
+                                <span><strong>Select All Departments</strong></span>
+                            </label>                            
+                            {% for dept in departments %}
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="department" value="{{ dept.id }}" 
+                                    {% if dept.id|stringformat:"s" in selected_filters.departments %}checked{% endif %}
+                                    class="department-checkbox">
+                                <span>{{ dept.name }}</span>
+                            </label>
+                            {% empty %}
+                            <div style="padding: 8px; color: var(--text-secondary); font-size: 13px;">
+                                No departments found
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+        
+                    <!-- Year Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-calendar-alt"></i> Select Year</label>
+                        <select name="year" class="filter-select">
+                            <option value="">All Years</option>
+                            {% for year in years %}
+                            <option value="{{ year }}" {% if selected_filters.year == year|stringformat:"s" %}selected{% endif %}>{{ year }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+        
+                    <!-- Month Filter (Checkboxes) -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-calendar"></i> Select Month</label>
+                        <div class="checkbox-group" style="max-height: 150px; overflow-y: auto;">
+                            {% for month_value, month_name in months %}
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="month" value="{{ month_value }}" 
+                                    {% if month_value|stringformat:"s" in selected_filters.months %}checked{% endif %}>
+                                <span>{{ month_name }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+        
+                    <!-- Gender Filter (Checkboxes like college reports) -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-venus-mars"></i> Select Gender</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="gender_male" name="gender_male" 
+                                    value="true" {% if selected_filters.gender_male %}checked{% endif %}>
+                                <span>Male</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="gender_female" name="gender_female" 
+                                    value="true" {% if selected_filters.gender_female %}checked{% endif %}>
+                                <span>Female</span>
+                            </label>
+                        </div>
+                    </div>
+        
+                    <!-- Status filters (Checkboxes like college reports) -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-check-circle"></i> Show Status</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showApproved" name="approved" 
+                                    value="true" {% if selected_filters.approved %}checked{% endif %}>
+                                <span>Approved</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showRejected" name="rejected" 
+                                    value="true" {% if selected_filters.rejected %}checked{% endif %}>
+                                <span>Rejected</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showPending" name="pending" 
+                                    value="true" {% if selected_filters.pending %}checked{% endif %}>
+                                <span>Pending</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Apply Filters
+                        </button>
+                        <button type="button" id="resetBtn" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Filters
+                        </button>
+                        <button type="button" class="btn btn-export" onclick="exportToCSV()">
+                            <i class="fas fa-download"></i> Export CSV
+                        </button>
+                    </div>
+                </form>
+    
+                <div class="loading" id="loadingIndicator">
+                    <i class="fas fa-spinner"></i> Loading data...
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Professional Summary Cards Section -->
+                <!-- Professional Summary Cards Section -->
+                <div class="summary-cards" style="grid-template-columns: repeat(4, 1fr); gap: 20px;">  
+                    <!-- Card 1: Total Staff - Professional Design -->
+                    <div class="summary-card" style="background: linear-gradient(135deg, #f8fafc, #ffffff); border-left: 4px solid var(--primary);">
+                        <div class="card-header" style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <div class="summary-icon" style="background: var(--primary); width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <i class="fas fa-users" style="color: white; font-size: 18px;"></i>
+                            </div>
+                            <div>
+                                <div class="summary-value" style="font-size: 28px; font-weight: 800; color: var(--primary);">{{ total_users }}</div>
+                                <div class="summary-label" style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">TOTAL STAFF</div>
+                            </div>
+                        </div>
+                        <div class="card-breakdown" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 10px; border-top: 1px solid rgba(44, 123, 229, 0.2);">
+                            <!-- Principal Count -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 700; color: var(--accent);">{{ principal_count }}</div>
+                                <div style="font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                    <i class="fas fa-user-tie" style="color: var(--accent);"></i> Principal
+                                </div>
+                            </div>
+                            <!-- HOD Count -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 700; color: var(--hod-color);">{{ hod_count }}</div>
+                                <div style="font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                    <i class="fas fa-user-shield"></i> HOD
+                                </div>
+                            </div>
+                            <!-- Faculty + Clerk Count -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 700; color: var(--faculty-color);">{{ faculty_count }}</div>
+                                <div style="font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                    <i class="fas fa-chalkboard-teacher"></i> Faculty
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Gender Distribution - Professional Design -->
+                    <div class="summary-card" style="background: linear-gradient(135deg, #f8fafc, #ffffff); border-left: 4px solid #dc6af6;">
+                        <div class="card-header" style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <div class="summary-icon" style="background: linear-gradient(135deg, #ff6b8b, #ff8fab); width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <i class="fas fa-venus-mars" style="color: white; font-size: 18px;"></i>
+                            </div>
+                            <div>
+                                <div class="summary-value" style="font-size: 28px; font-weight: 800; color: #ff6b8b;">{{ female_count|add:male_count }}</div>
+                                <div class="summary-label" style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">GENDER DISTRIBUTION</div>
+                            </div>
+                        </div>
+                        <div class="card-breakdown" style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(255, 107, 139, 0.2);">
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 700; color: var(--primary);">{{ male_count }}</div>
+                                <div style="font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                    <i class="fas fa-mars" style="color: var(--primary);"></i> Male
+                                </div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 700; color: #ff6b8b;">{{ female_count }}</div>
+                                <div style="font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                    <i class="fas fa-venus" style="color: #ff6b8b;"></i> Female
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3: Departments Overview -->
+                    <!-- Card 3: Departments Overview - Professional with Scroll -->
+                    <div class="summary-card" style="grid-column: span 2; background: linear-gradient(135deg, #f8fafc, #ffffff); border-left: 4px solid var(--success); position: relative; overflow: hidden;">
+                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-right: 10px;">
+                            <div style="display: flex; align-items: center;">
+                                <div class="summary-icon" style="background: linear-gradient(135deg, var(--success), #0ce0a8); width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                    <i class="fas fa-building" style="color: white; font-size: 18px;"></i>
+                                </div>
+                                <div>
+                                    <div class="summary-value" style="font-size: 28px; font-weight: 800; color: var(--success);">{{ departments|length }}</div>
+                                    <div class="summary-label" style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">DEPARTMENTS</div>
+                                </div>
+                            </div>
+                            <!-- <div style="display: flex; gap: 15px; font-size: 12px;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 16px; font-weight: 700; color: var(--primary);">{{ male_count }}</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Male</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 16px; font-weight: 700; color: #ff6b8b;">{{ female_count }}</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Female</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 16px; font-weight: 700; color: var(--success);">{{ total_users }}</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Total</div>
+                                </div>
+                            </div> -->
+                        </div>
+                        
+                        <!-- Departments Scrollable Container -->
+                        <div class="departments-scroll-container" style="height: 100px; overflow-y: auto; overflow-x: hidden; padding-right: 5px;">
+                            <div class="departments-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 5px;">
+                                <!-- ✅ CHANGE THIS: Use departments_list instead of departments -->
+                                {% for dept in departments_list %}
+                                <div class="dept-card" style="background: white; border-radius: 8px; padding: 12px; border: 1px solid var(--divider); box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s ease;">
+                                    <div style="font-size: 12px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                        {{ dept.name }}
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; gap: 10px;">
+                                            <div style="display: flex; align-items: center; gap: 3px;">
+                                                <i class="fas fa-mars" style="color: var(--primary); font-size: 10px;"></i>
+                                                <span style="font-size: 11px; font-weight: 600; color: var(--text-primary);">{{ dept.male_count }}</span>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 3px;">
+                                                <i class="fas fa-venus" style="color: #ff6b8b; font-size: 10px;"></i>
+                                                <span style="font-size: 11px; font-weight: 600; color: var(--text-primary);">{{ dept.female_count }}</span>
+                                            </div>
+                                        </div>
+                                        <div style="font-size: 13px; font-weight: 800; color: var(--success);">
+                                            {{ dept.total }}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <div style="grid-column: span 2; text-align: center; padding: 20px; color: var(--text-secondary);">
+                                    <i class="fas fa-building" style="font-size: 32px; opacity: 0.3; margin-bottom: 10px; display: block;"></i>
+                                    <div style="font-size: 14px;">No departments found</div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <!-- Scroll Indicator -->
+                        {% if dept_data|length > 4 %}
+                        <div class="scroll-indicator" style="position: absolute; bottom: 10px; right: 15px; display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--text-secondary);">
+                            <i class="fas fa-chevron-down"></i>
+                            <span>Scroll for more</span>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Custom Scrollbar Styling -->
+                        <style>
+                            .departments-scroll-container::-webkit-scrollbar {
+                                width: 6px;
+                            }
+                            .departments-scroll-container::-webkit-scrollbar-track {
+                                background: #f1f1f1;
+                                border-radius: 10px;
+                            }
+                            .departments-scroll-container::-webkit-scrollbar-thumb {
+                                background: var(--primary);
+                                border-radius: 10px;
+                            }
+                            .departments-scroll-container::-webkit-scrollbar-thumb:hover {
+                                background: var(--primary-dark);
+                            }
+                            .dept-card:hover {
+                                transform: translateY(-2px);
+                                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                            }
+                        </style>
+                    </div>
+                </div>
+                <!-- Faculty Table Card - UPDATED TO MATCH DEPARTMENT REPORTS -->
+                <!-- Change table title -->
+                <div class="faculty-card">
+                    <div class="section-header">
+                        <h3 class="section-title"><i class="fas fa-users-cog"></i> Complete Leave Summary (All Users)</h3>
+                        <div class="table-info">
+                            <!-- Update showing count -->
+                            Showing <span id="showingCount">{{ all_users_data|length }}</span> of {{ all_users_data|length }} users
+                        </div>
+                    </div>   
+                    <table class="faculty-table" id="facultyTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>User ID</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Gender</th>
+                                <!-- Dynamic headers for each leave type -->
+                                {% for lt in all_leave_types_db %}
+                                <th>{{ lt.code }}</th>
+                                {% endfor %}
+                                <th>Total</th>
+                                <th>LOP</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="facultyTableBody">
+                            <!-- Change loop variable from faculty_data to all_users_data -->
+                            {% for person in all_users_data %}
+                            <tr class="user-row" data-userid="{{ person.userid }}" data-role="{{ person.role }}">
+                                <td><strong>{{ person.name }}</strong></td>
+                                <td>{{ person.userid }}</td>
+                                <td>
+                                    <!-- UPDATE ROLE BADGES - Add principal badge -->
+                                    <span class="role-badge 
+                                        {% if person.role == 'principal' %}principal-badge
+                                        {% elif person.role == 'hod' %}hod-badge
+                                        {% else %}faculty-badge{% endif %}">
+                                        {{ person.role|title }}
+                                    </span>
+                                </td>
+                                <td>{{ person.department }}</td>
+                                <td>
+                                    <span class="gender-badge {% if person.gender == 'Female' %}gender-female{% else %}gender-male{% endif %}">
+                                        {{ person.gender }}
+                                    </span>
+                                </td>
+                                <!-- Dynamic leave type counts -->
+                                {% for lt in all_leave_types_db %}
+                                <td>
+                                    {% if lt.gender_specific == 'female' and person.gender != 'Female' %}
+                                        <span style="color: var(--text-secondary);">-</span>
+                                    {% elif lt.gender_specific == 'male' and person.gender != 'Male' %}
+                                        <span style="color: var(--text-secondary);">-</span>
+                                    {% else %}
+                                        {% for count_item in person.leave_counts_list %}
+                                            {% if count_item.code == lt.code %}
+                                                {{ count_item.count }}
+                                            {% endif %}
+                                        {% empty %}
+                                            0
+                                        {% endfor %}
+                                    {% endif %}
+                                </td>
+                                {% endfor %}
+                                <td><strong>{{ person.total_leaves }}</strong></td>
+                                <td><span class="lop-count">{{ person.loss_of_pay }}</span></td>
+                                <td>
+                                <button class="btn btn-primary btn-sm view-details" data-userid="{{ person.userid }}">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="14" class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>No user data found for the selected filters</p>
+                                    <p class="subtext">Try adjusting your filters or search term</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            
+                            <!-- UPDATE TOTAL ROW - Change to OVERALL TOTALS -->
+                            {% if all_users_data %}
+                            <tr class="department-total-row">
+                                <td colspan="5" style="text-align: center;">
+                                    <i class="fas fa-chart-bar"></i> <strong>OVERALL TOTALS</strong>
+                                </td>
+                                <!-- Dynamic leave type totals -->
+                                {% for lt in all_leave_types_db %}
+                                <td><strong>
+                                    {% for key, value in overall_totals.items %}
+                                        {% if key == lt.code %}
+                                            {{ value }}
+                                        {% endif %}
+                                    {% endfor %}
+                                </strong></td>
+                                {% endfor %}
+                                <td><strong>{{ overall_totals.total_leaves }}</strong></td>
+                                <td><span class="lop-count"><strong>{{ overall_totals.loss_of_pay }}</strong></span></td>
+                                <td>-</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+    
+                    <!-- Update pagination condition -->
+                    {% if all_users_data|length > 10 %}
+                    <div class="pagination" id="pagination">
+                        <button class="page-btn prev-btn" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <div class="page-numbers"></div>
+                        <button class="page-btn next-btn">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>               
+            </div>
+        </div>
+    </div>
+    
+    <!-- Leave Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-user-circle"></i> Leave Details
+                </h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    // Select All Departments functionality
+    // Select All Departments functionality - FIXED
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectAllCheckbox = document.getElementById('select_all_departments');
+        const departmentCheckboxes = document.querySelectorAll('.department-checkbox');
+        
+        if (selectAllCheckbox && departmentCheckboxes.length > 0) {
+            // Initialize Select All state based on checked checkboxes
+            updateSelectAllState();
+            
+            // Select All checkbox functionality
+            selectAllCheckbox.addEventListener('change', function() {
+                departmentCheckboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+                // No need to submit form here
+            });
+            
+            // Update Select All when individual checkboxes change
+            departmentCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    updateSelectAllState();
+                });
+            });
+        }    
+        function updateSelectAllState() {
+            if (selectAllCheckbox && departmentCheckboxes.length > 0) {
+                const allChecked = Array.from(departmentCheckboxes).every(cb => cb.checked);
+                selectAllCheckbox.checked = allChecked;
+            }
+        }
+        
+        // Better reset function
+        document.getElementById('resetBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Create a URL without query parameters
+            const currentUrl = window.location.href.split('?')[0];
+            
+            // Redirect to clean URL (without filters)
+            window.location.href = currentUrl;
+        });
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+    // View details button events - This should call the UPDATED function
+    document.querySelectorAll('.view-details').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const userId = this.dataset.userid;
+            showFacultyLeaveDetails(userId); // This calls the FIXED function
+        });
+    });
+        
+        // Modal close events
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('detailsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Reset button
+        document.getElementById('resetBtn').addEventListener('click', resetFilters);
+        
+        // Initialize pagination
+        initializePagination();
+        
+        // Search with debounce
+        const searchInput = document.querySelector('input[name="search"]');
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                this.form.submit();
+            }, 500);
+        });
+    });
+    
+    // Show faculty leave details modal
+    // Show faculty leave details modal - WITH FILTERS for superadmin
+    function showFacultyLeaveDetails(userId) {
+        console.log('Fetching leave details for user:', userId);
+        
+        const modal = document.getElementById('detailsModal');
+        const modalBody = document.getElementById('modalBody');
+        
+        // Get ALL current filter values properly
+        const form = document.getElementById('filterForm');
+        const params = new URLSearchParams();
+        
+        // Add source parameter
+        params.append('source', 'superadmin');
+        
+        // Get ALL inputs from the form
+        const inputs = form.querySelectorAll('input, select');
+        
+        inputs.forEach(input => {
+            if (input.name && input.type !== 'submit' && input.type !== 'button') {
+                if (input.type === 'checkbox') {
+                    if (input.checked) {
+                        // For checkboxes, send 'true' as value
+                        if (input.name === 'gender_male' || input.name === 'gender_female' || 
+                            input.name === 'approved' || input.name === 'rejected' || 
+                            input.name === 'pending') {
+                            params.append(input.name, 'true');
+                        } else {
+                            // For multi-select checkboxes (user_type, department, month)
+                            params.append(input.name, input.value);
+                        }
+                    }
+                } else if (input.type === 'select-one' || input.type === 'text') {
+                    // For select and text inputs
+                    if (input.value && input.value.trim() !== '') {
+                        params.append(input.name, input.value);
+                    }
+                }
+            }
+        });
+        
+        console.log('Sending params:', params.toString());
+        
+        // Show loading
+        modalBody.innerHTML = `
+            <div class="loading" style="text-align: center; padding: 40px; color: var(--primary);">
+                <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 10px;"></i>
+                <p>Loading leave details with applied filters...</p>
+            </div>
+        `;
+        
+        // Show modal
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // Fetch leave details WITH ALL FILTERS
+        fetch(`/faculty-leave-details/${userId}/?${params.toString()}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Received data:', data);
+            if (data.success) {
+                modalBody.innerHTML = createLeaveDetailsTableHTML(data);
+                
+                // Show applied filters in modal
+                const filtersInfo = document.createElement('div');
+                filtersInfo.style.cssText = 'background: #f0f7ff; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; color: var(--primary); border-left: 4px solid var(--primary);';
+                
+                let filtersText = '<strong><i class="fas fa-filter"></i> Currently Applied Filters:</strong><br>';
+                const filters = data.filters || {};
+                
+                // Build filters display text
+                const filterItems = [];
+                
+                if (filters.year && filters.year !== 'all') filterItems.push(`Year: ${filters.year}`);
+                if (filters.month && filters.month.length > 0) filterItems.push(`Month: ${filters.month.join(', ')}`);
+                if (filters.user_type && filters.user_type.length > 0) filterItems.push(`User Type: ${filters.user_type.join(', ')}`);
+                if (filters.department && filters.department.length > 0) filterItems.push(`Departments: ${filters.department.length} selected`);
+                
+                // Status filters
+                const statusFilters = [];
+                if (filters.approved) statusFilters.push('Approved');
+                if (filters.rejected) statusFilters.push('Rejected');
+                if (filters.pending) statusFilters.push('Pending');
+                if (statusFilters.length > 0) filterItems.push(`Status: ${statusFilters.join(', ')}`);
+                
+                // Gender filters
+                const genderFilters = [];
+                if (filters.gender_male) genderFilters.push('Male');
+                if (filters.gender_female) genderFilters.push('Female');
+                if (genderFilters.length > 0) filterItems.push(`Gender: ${genderFilters.join(', ')}`);
+                
+                if (filters.search) filterItems.push(`Search: "${filters.search}"`);
+                
+                if (filterItems.length > 0) {
+                    filtersText += filterItems.join(' • ');
+                } else {
+                    filtersText += 'No filters applied (showing all data)';
+                }
+                
+                filtersInfo.innerHTML = filtersText;
+                modalBody.insertBefore(filtersInfo, modalBody.firstChild);
+                
+            } else {
+                modalBody.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Error loading leave details</p>
+                        <p class="subtext">${data.error || 'Please try again'}</p>
+                    </div>
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Fetch error:', error);
+            modalBody.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Error loading leave details</p>
+                    <p class="subtext">${error.message}</p>
+                </div>
+            `;
+        });
+    }
+    // Helper function to get all filter parameters
+    function getAllFilterParams() {
+        const form = document.getElementById('filterForm');
+        const params = new URLSearchParams();
+        
+        // Add source
+        params.append('source', 'superadmin');
+        
+        // Get all form inputs
+        const inputs = form.querySelectorAll('input, select, textarea');
+        
+        inputs.forEach(input => {
+            if (input.name) {
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    if (input.checked) {
+                        params.append(input.name, input.value);
+                    }
+                } else if (input.type !== 'submit' && input.type !== 'button') {
+                    if (input.value && input.value.trim() !== '') {
+                        params.append(input.name, input.value);
+                    }
+                }
+            }
+        });
+        
+        return params;
+    }
+    
+    // Create leave details table HTML
+    function createLeaveDetailsTableHTML(data) {
+        const faculty = data.faculty;
+        const leaves = data.leaves;
+        
+        // Check if we have leave_type_counts in the response
+        const leaveTypeCounts = faculty.leave_type_counts || {};
+        
+        // Build statistics summary dynamically
+        let statsHTML = '';
+        
+        if (Object.keys(leaveTypeCounts).length > 0) {
+            statsHTML = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 20px;">';
+            
+            for (const [leaveCode, count] of Object.entries(leaveTypeCounts)) {
+                statsHTML += `
+                    <div style="text-align: center; padding: 12px; background: #e8f5e9; border-radius: 8px;">
+                        <div style="font-size: 20px; font-weight: 700; color: #2e7d32;">${count}</div>
+                        <div style="font-size: 11px; color: var(--text-secondary);">${leaveCode}</div>
+                    </div>
+                `;
+            }
+            
+            // Add LOP if exists
+            if (faculty.loss_of_pay && faculty.loss_of_pay > 0) {
+                statsHTML += `
+                    <div style="text-align: center; padding: 12px; background: #ffebee; border-radius: 8px;">
+                        <div style="font-size: 20px; font-weight: 700; color: #c62828;">${faculty.loss_of_pay}</div>
+                        <div style="font-size: 11px; color: var(--text-secondary);">LOP</div>
+                    </div>
+                `;
+            }
+            
+            // Add Total
+            if (faculty.total_leaves) {
+                statsHTML += `
+                    <div style="text-align: center; padding: 12px; background: #e3f2fd; border-radius: 8px;">
+                        <div style="font-size: 20px; font-weight: 700; color: var(--primary);">${faculty.total_leaves}</div>
+                        <div style="font-size: 11px; color: var(--text-secondary);">Total</div>
+                    </div>
+                `;
+            }
+            
+            statsHTML += '</div>';
+        } else {
+            // Fallback to generic message
+            statsHTML = '<p>No leave statistics available.</p>';
+        }
+        
+        return `
+            <!-- Faculty Info -->
+            <div style="background: var(--primary-light); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 style="margin: 0 0 15px 0; color: var(--primary);">
+                    <i class="fas fa-user-circle"></i> ${faculty.name} - Leave History
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; font-size: 14px;">
+                    <div>
+                        <span style="color: var(--text-secondary);">User ID:</span>
+                        <strong> ${faculty.userid}</strong>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-secondary);">Role:</span>
+                        <strong> ${faculty.role}</strong>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-secondary);">Department:</span>
+                        <strong> ${faculty.department}</strong>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-secondary);">Gender:</span>
+                        <strong> ${faculty.gender}</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics Summary - DYNAMIC -->
+            ${statsHTML}
+            
+            <!-- Leave Details Table -->
+            ${leaves.length > 0 ? createLeavesTableHTML(leaves) : createNoLeavesHTML()}
+            
+            <!-- Export Button -->
+            <div style="margin-top: 20px; text-align: center;">
+                <button onclick="exportLeavesToCSV()" class="btn btn-export" style="padding: 8px 16px; font-size: 14px;">
+                    <i class="fas fa-download"></i> Export to CSV
+                </button>
+            </div>
+        `;
+    }
+
+    // Helper function for leaves table
+    function createLeavesTableHTML(leaves) {
+        return `
+            <div style="margin-bottom: 10px;">
+                <h5 style="margin: 0; color: var(--text-primary);">
+                    <i class="fas fa-list-alt"></i> All Leave Applications (${leaves.length} records)
+                </h5>
+            </div>
+            
+            <div style="overflow-x: auto; max-height: 400px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                    <thead>
+                        <tr style="background: var(--primary); color: white; position: sticky; top: 0;">
+                            <th style="padding: 12px; text-align: left; font-weight: 600;">From Date</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 600;">To Date</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 600;">Days</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 600;">Type</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 600;">Status</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 600;">Applied On</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 600;">Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${leaves.map((leave, index) => `
+                            <tr style="${index % 2 === 0 ? 'background: #f9f9f9;' : 'background: white;'} border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px; font-weight: 500;">${leave.from_date}</td>
+                                <td style="padding: 12px; font-weight: 500;">${leave.to_date}</td>
+                                <td style="padding: 12px; text-align: center; font-weight: 600;">${leave.no_of_days}</td>
+                                <td style="padding: 12px;">
+                                    <span style="padding: 4px 8px; background: #e3f2fd; border-radius: 4px; font-size: 12px;">
+                                        ${leave.leave_type}
+                                    </span>
+                                </td>
+                                <td style="padding: 12px;">
+                                    <span class="status-badge ${getStatusClass(leave.status)}" 
+                                        style="padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; display: inline-block;">
+                                        ${leave.status}
+                                    </span>
+                                </td>
+                                <td style="padding: 12px;">${leave.applied_on}</td>
+                                <td style="padding: 12px; max-width: 200px; word-wrap: break-word;">${leave.reason || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    // Helper function for no leaves
+    function createNoLeavesHTML() {
+        return `
+            <div class="empty-state" style="text-align: center; padding: 40px;">
+                <i class="fas fa-inbox" style="font-size: 48px; color: #ccc; margin-bottom: 15px;"></i>
+                <p style="font-size: 16px; margin-bottom: 10px;">No leave records found</p>
+                <p class="subtext" style="color: var(--text-secondary); font-size: 14px;">
+                    This staff member has not applied for any leaves
+                </p>
+            </div>
+        `;
+    }
+    
+    // Get status class for badge
+    function getStatusClass(status) {
+        const statusLower = status.toLowerCase();
+        if (statusLower.includes('approved')) return 'status-approved';
+        if (statusLower.includes('rejected')) return 'status-rejected';
+        if (statusLower.includes('pending')) return 'status-pending';
+        return '';
+    }
+    
+    // Export leaves to CSV
+    function exportLeavesToCSV() {
+        try {
+            const table = document.querySelector('.modal-content table');
+            if (!table) {
+                alert("No data to export");
+                return;
+            }
+            
+            const rows = table.querySelectorAll('tr');
+            let csvContent = [];
+            
+            rows.forEach(row => {
+                const cols = [];
+                const cells = row.querySelectorAll('th, td');
+                
+                cells.forEach(cell => {
+                    let text = cell.textContent.trim();
+                    // Handle status badges
+                    if (cell.querySelector('.status-badge')) {
+                        text = cell.querySelector('.status-badge').textContent.trim();
+                    }
+                    text = text.replace(/"/g, '""');
+                    cols.push('"' + text + '"');
+                });
+                
+                csvContent.push(cols.join(','));
+            });
+            
+            const csvString = csvContent.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            // Get faculty name for filename
+            const facultyName = document.querySelector('h4')?.textContent?.split(' - ')[0] || 'staff';
+            const cleanName = facultyName.replace(/[^a-zA-Z0-9]/g, '_');
+            const today = new Date().toISOString().slice(0, 10);
+            const filename = `${cleanName}_leave_details_${today}.csv`;
+            
+            link.href = url;
+            link.setAttribute('download', filename);
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            // Show success message
+            const exportBtn = event?.target;
+            if (exportBtn) {
+                const originalText = exportBtn.innerHTML;
+                exportBtn.innerHTML = '<i class="fas fa-check"></i> Exported!';
+                exportBtn.disabled = true;
+                
+                setTimeout(() => {
+                    exportBtn.innerHTML = originalText;
+                    exportBtn.disabled = false;
+                }, 2000);
+            }
+            
+        } catch (error) {
+            console.error("Export error:", error);
+            alert("Error exporting data: " + error.message);
+        }
+    }
+    
+    // Close modal
+    function closeModal() {
+        const modal = document.getElementById('detailsModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Reset filters - FIXED VERSION
+    function resetFilters() {
+        // Clear all form inputs
+        const form = document.getElementById('filterForm');
+        
+        // Clear text inputs
+        form.querySelectorAll('input[type="text"]').forEach(input => {
+            input.value = '';
+        });
+        
+        // Clear select inputs
+        form.querySelectorAll('select').forEach(select => {
+            select.value = '';
+        });
+        
+        // Uncheck all checkboxes (except we want to keep some default?)
+        form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        
+        // Optionally: Set some default checkboxes (like Approved status)
+        // form.querySelector('input[name="approved"]').checked = true;
+        
+        // Submit the form
+        form.submit();
+    }
+    
+    // Export to CSV (main table)
+    // Export to CSV - Without College Totals row and without Action column
+    function exportToCSV() {
+        const table = document.getElementById('facultyTable');
+        if (!table) {
+            alert("Table not found!");
+            return;
+        }
+        
+        let csvContent = [];
+        const rows = table.querySelectorAll('tr');
+        
+        rows.forEach((row, rowIndex) => {
+            // Skip college totals row and empty state row
+            if (row.classList.contains('department-total-row') || 
+                row.classList.contains('empty-state')) {
+                return; // Skip this row completely
+            }
+            
+            const cols = [];
+            const cells = row.querySelectorAll('th, td');
+            
+            cells.forEach((cell, cellIndex) => {
+                // Skip Action column (last column)
+                if (cellIndex === cells.length - 1) {
+                    return; // Skip this column completely
+                }
+                
+                let text = cell.textContent.trim();
+                
+                // Clean text for CSV
+                text = text.replace(/"/g, '""');
+                cols.push('"' + text + '"');
+            });
+            
+            if (cols.length > 0) {
+                csvContent.push(cols.join(','));
+            }
+        });
+        
+        if (csvContent.length === 0) {
+            alert("No data to export!");
+            return;
+        }
+        
+        // Download CSV
+        const csvString = csvContent.join('\n');
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        
+        a.href = url;
+        a.download = 'superadmin_report_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        // Show success message
+        const exportBtn = document.querySelector('.btn-export');
+        if (exportBtn) {
+            const originalText = exportBtn.innerHTML;
+            exportBtn.innerHTML = '<i class="fas fa-check"></i> Exported!';
+            exportBtn.disabled = true;
+            
+            setTimeout(() => {
+                exportBtn.innerHTML = originalText;
+                exportBtn.disabled = false;
+            }, 2000);
+        }
+    }
+    
+    // Initialize pagination
+    function initializePagination() {
+        const rowsPerPage = 10;
+        const tableRows = document.querySelectorAll('#facultyTableBody tr:not(.empty-state)');
+        const totalPages = Math.ceil(tableRows.length / rowsPerPage);
+        
+        if (totalPages <= 1) return;
+        
+        const pagination = document.getElementById('pagination');
+        const prevBtn = pagination.querySelector('.prev-btn');
+        const nextBtn = pagination.querySelector('.next-btn');
+        const pageNumbers = pagination.querySelector('.page-numbers');
+        
+        let currentPage = 1;
+        
+        showPage(currentPage);
+        
+        for (let i = 1; i <= totalPages; i++) {
+            const pageBtn = document.createElement('button');
+            pageBtn.className = 'page-btn';
+            pageBtn.textContent = i;
+            if (i === 1) pageBtn.classList.add('active');
+            
+            pageBtn.addEventListener('click', () => {
+                currentPage = i;
+                showPage(currentPage);
+                updatePaginationButtons();
+            });
+            
+            pageNumbers.appendChild(pageBtn);
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+                updatePaginationButtons();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+                updatePaginationButtons();
+            }
+        });
+        
+        function showPage(page) {
+            const start = (page - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            
+            tableRows.forEach((row, index) => {
+                row.style.display = (index >= start && index < end) ? '' : 'none';
+            });
+            
+            document.querySelectorAll('.page-numbers .page-btn').forEach((btn, index) => {
+                if (index + 1 === page) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            const showingCount = Math.min(end, tableRows.length);
+            document.getElementById('showingCount').textContent = showingCount;
+        }
+        
+        function updatePaginationButtons() {
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+        
+        updatePaginationButtons();
+    }
+    // Add this function to handle gender checkboxes
+    function handleGenderCheckboxes() {
+        const maleCheckbox = document.getElementById('gender_male');
+        const femaleCheckbox = document.getElementById('gender_female');
+        
+        // Allow multiple selection for gender
+        maleCheckbox.addEventListener('change', function() {
+            // Optional: Add any logic if needed
+        });
+        
+        femaleCheckbox.addEventListener('change', function() {
+            // Optional: Add any logic if needed
+        });
+    }
+
+    // Call this function when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        handleGenderCheckboxes();
+        // ... your existing DOMContentLoaded code ...
+    });
+
+    // Select All functionality for all checkbox groups
+    document.addEventListener('DOMContentLoaded', function() {
+        // Departments select all
+        const selectAllDept = document.getElementById('select_all_departments');
+        const departmentCheckboxes = document.querySelectorAll('.department-checkbox');
+        
+        if (selectAllDept && departmentCheckboxes.length > 0) {
+            selectAllDept.addEventListener('change', function() {
+                departmentCheckboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+            });
+            
+            // Update Select All when individual checkboxes change
+            departmentCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const allChecked = Array.from(departmentCheckboxes).every(cb => cb.checked);
+                    selectAllDept.checked = allChecked;
+                });
+            });
+            
+            // Initialize Select All state
+            const allDeptChecked = Array.from(departmentCheckboxes).every(cb => cb.checked);
+            selectAllDept.checked = allDeptChecked;
+        }
+        
+        // User Type select all (you might want to add this)
+        const userTypeCheckboxes = document.querySelectorAll('input[name="user_type"]');
+        if (userTypeCheckboxes.length > 0) {
+            // You can add similar logic for user type if needed
+        }
+        
+        // Month select all (you might want to add this)
+        const monthCheckboxes = document.querySelectorAll('input[name="month"]');
+        if (monthCheckboxes.length > 0) {
+            // You can add similar logic for months if needed
+        }
+        
+        // Better reset function
+        document.getElementById('resetBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Redirect to clean URL (without filters)
+            const currentUrl = window.location.href.split('?')[0];
+            window.location.href = currentUrl;
+        });
+    });
+</script>
+</body>
+</html>

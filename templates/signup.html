@@ -131,6 +131,13 @@
 </head>
 <body>
   <div class="signup-container">
+    {% load static %}
+  <!-- TEST WITH ONLINE IMAGE -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+           alt="SVREC Badge" 
+           style="height: 100px; width: 100%;">
+    </div>
     <h2>Create Account</h2>
     <form method="POST">
       {% csrf_token %}

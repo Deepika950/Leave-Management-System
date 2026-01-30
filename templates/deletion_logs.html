@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deletion Logs</title>
+    <style>
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .log-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .log-table th, .log-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .log-table th { background: #f8f9fa; font-weight: 600; }
+        .log-table tr:hover { background: #f5f5f5; }
+        .reason-cell { max-width: 300px; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+    {% include 'dashboard_sidebar.html' %}
+    
+    <div class="main-content">
+        <div class="container">
+            <h1>User Deletion Logs</h1>
+            <p>Total deletions: {{ logs.count }}</p>
+            
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Deleted User</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Deleted By</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.deletion_time|date:"Y-m-d H:i" }}</td>
+                        <td>{{ log.deleted_user_name }} ({{ log.deleted_user_id }})</td>
+                        <td>{{ log.department }}</td>
+                        <td>{{ log.role }}</td>
+                        <td>{{ log.superadmin_name }} ({{ log.deleted_by_superadmin }})</td>
+                        <td class="reason-cell">{{ log.reason|default:"No reason provided" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center;">No deletion logs found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

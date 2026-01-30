@@ -435,6 +435,13 @@
 </head>
 <body>
     <div class="leave-details-container">
+        {% load static %}
+  <!-- TEST WITH ONLINE IMAGE -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+           alt="SVREC Badge" 
+           style="height: 150px; width: 100%;">
+    </div>
         <div class="header">
             <h1><i class="fas fa-file-invoice"></i> Leave Application Details</h1>
             <div class="subtitle">Application submitted on {{ leave.created_at|date:"F d, Y" }} at {{ leave.created_at|date:"H:i" }}</div>
@@ -475,65 +482,65 @@
             </div>
 
             <!-- Leave Details -->
-            <div class="detail-card">
-                <div class="section-title">
-                    <i class="fas fa-calendar-check"></i> Leave Details
-                </div>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">Leave Type</span>
-                        <span class="info-value">{{ leave.leave_type }}</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">From Date</span>
-                        <span class="info-value">{{ leave.from_date }}</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">To Date</span>
-                        <span class="info-value">{{ leave.to_date }}</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Total Days</span>
-                        <span class="info-value">{{ leave.no_of_days }}</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Application Date</span>
-                        <span class="info-value">{{ leave.created_at|date:"M d, Y H:i" }}</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Application Status</span>
-                        <span class="info-value">
-                            {% if leave.principal_approved == "approved" %}
-                                <span class="status-badge status-approved">
-                                    <i class="fas fa-check-circle"></i> Approved
-                                </span>
-                            {% elif leave.principal_approved == "rejected" or leave.hod_approved == "rejected" %}
-                                <span class="status-badge status-rejected">
-                                    <i class="fas fa-times-circle"></i> Rejected
-                                </span>
-                            {% else %}
-                                <span class="status-badge status-pending">
-                                    <i class="fas fa-clock"></i> Pending
-                                </span>
-                            {% endif %}
-                        </span>
-                    </div>
-                </div>
-                
-                <div class="info-item">
-                    <span class="info-label">Reason for Leave</span>
-                    <div class="reason-box">
-                        "{{ leave.reason }}"
-                    </div>
-                </div>
-                
-                <div class="info-item">
-                    <span class="info-label">Contact During Leave</span>
-                    <div class="contact-box">
-                        {{ leave.contact_details }}
-                    </div>
-                </div>
-            </div>
+<div class="detail-card">
+    <div class="section-title">
+        <i class="fas fa-calendar-check"></i> Leave Details
+    </div>
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="info-label">Leave Type</span>
+            <span class="info-value">{{ leave.leave_type }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">From Date</span>
+            <span class="info-value">{{ leave.from_date }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">To Date</span>
+            <span class="info-value">{{ leave.to_date }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Total Days</span>
+            <span class="info-value">{{ leave.no_of_days }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Application Date</span>
+            <span class="info-value">{{ leave.created_at|date:"M d, Y H:i" }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Application Status</span>
+            <span class="info-value">
+                {% if leave.current_status == 'approved' or leave.current_status == 'auto_approved' %}
+                    <span class="status-badge status-approved">
+                        <i class="fas fa-check-circle"></i> Approved
+                    </span>
+                {% elif leave.current_status == 'rejected' %}
+                    <span class="status-badge status-rejected">
+                        <i class="fas fa-times-circle"></i> Rejected
+                    </span>
+                {% else %}
+                    <span class="status-badge status-pending">
+                        <i class="fas fa-clock"></i> Pending
+                    </span>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+    
+    <div class="info-item">
+        <span class="info-label">Reason for Leave</span>
+        <div class="reason-box">
+            "{{ leave.reason }}"
+        </div>
+    </div>
+    
+    <div class="info-item">
+        <span class="info-label">Contact During Leave</span>
+        <div class="contact-box">
+            {{ leave.contact_details }}
+        </div>
+    </div>
+</div>
             <!-- Supporting Documents Section -->
 <div class="detail-card">
     <div class="section-title">
@@ -621,64 +628,95 @@
                 {% endif %}
             </div>
 
-            <!-- HOD Remarks (Visible only to Principal) -->
-            {% if user.role == "principal" and leave.hod_remarks %}
-            <div class="remarks-card">
-                <div class="section-title">
-                    <i class="fas fa-comment-alt"></i> HOD Remarks
-                </div>
-                <div class="remarks-text">
-                    "{{ leave.hod_remarks }}"
-                </div>
-                <div class="info-item" style="margin-top: 16px;">
-                    <span class="info-label">Remarked by</span>
-                    <span class="info-value">{{ leave.hod.name }} (Head of Department)</span>
-                </div>
-            </div>
-            {% endif %}
 
             <!-- Principal's Decision -->
-            {% if leave.principal_approved != "pending" %}
-            <div class="decision-card">
-                <div class="section-title">
-                    <i class="fas fa-gavel"></i> Principal's Decision
-                </div>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">Final Status</span>
-                        <span class="info-value">
-                            {% if leave.principal_approved == "approved" %}
-                                <span class="status-badge status-approved">
-                                    <i class="fas fa-check-circle"></i> Approved
-                                </span>
-                            {% else %}
-                                <span class="status-badge status-rejected">
-                                    <i class="fas fa-times-circle"></i> Rejected
-                                </span>
-                            {% endif %}
-                        </span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Decision Date</span>
-                        <span class="info-value">{{ leave.updated_at|date:"M d, Y H:i" }}</span>
-                    </div>
-                </div>
-                
-                {% if leave.principal_approved == "rejected" %}
-                <div class="info-item">
-                    <span class="info-label">Rejection Reason</span>
-                    <div class="rejection-reason">
-                        "{{ leave.rejection_reason }}"
-                    </div>
-                </div>
-                {% endif %}
-            </div>
-            {% endif %}
+            <!-- Decision & Rejection Information (Visible to everyone when rejected) -->
+{% if leave.current_status == 'rejected' %}
+<div class="decision-card">
+    <div class="section-title">
+        <i class="fas fa-gavel"></i> Decision Information
+    </div>
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="info-label">Final Status</span>
+            <span class="info-value">
+                <span class="status-badge status-rejected">
+                    <i class="fas fa-times-circle"></i> Rejected
+                </span>
+            </span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Decision Date</span>
+            <span class="info-value">{{ leave.updated_at|date:"M d, Y H:i" }}</span>
+        </div>
+        {% if leave.rejected_by %}
+        <div class="info-item">
+            <span class="info-label">Rejected By</span>
+            <span class="info-value">{{ leave.rejected_by }}</span>
+        </div>
+        {% endif %}
+    </div>
+    
+    {% if leave.show_rejection_reason_to_faculty and leave.rejection_reason %}
+    <div class="info-item">
+        <span class="info-label">Rejection Reason</span>
+        <div class="rejection-reason">
+            "{{ leave.rejection_reason }}"
+        </div>
+    </div>
+    {% elif leave.rejection_reason and user.role in "principal hod superadmin" %}
+    <div class="info-item">
+        <span class="info-label">Rejection Reason</span>
+        <div class="rejection-reason">
+            "{{ leave.rejection_reason }}"
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% elif leave.principal_approved != "pending" and leave.current_status == 'approved' %}
+<div class="decision-card">
+    <div class="section-title">
+        <i class="fas fa-gavel"></i> Principal's Decision
+    </div>
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="info-label">Final Status</span>
+            <span class="info-value">
+                <span class="status-badge status-approved">
+                    <i class="fas fa-check-circle"></i> Approved
+                </span>
+            </span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Decision Date</span>
+            <span class="info-value">{{ leave.updated_at|date:"M d, Y H:i" }}</span>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- HOD Remarks (Visible to Principal and the applicant) -->
+{% if leave.hod_remarks and user.role in "principal superadmin hod" or user.id == leave.user.id %}
+<div class="remarks-card">
+    <div class="section-title">
+        <i class="fas fa-comment-alt"></i> HOD Remarks
+    </div>
+    <div class="remarks-text">
+        "{{ leave.hod_remarks }}"
+    </div>
+    {% if leave.hod %}
+    <div class="info-item" style="margin-top: 16px;">
+        <span class="info-label">Remarked by</span>
+        <span class="info-value">{{ leave.hod.name }} (Head of Department)</span>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
 
             <!-- Action Buttons -->
             <!-- Action Buttons -->
 <div class="action-buttons">
-    {% if user.role == "hod" or user.role == "principal" %}
+    {% if user.role == "hod" or user.role == "principal" or user.role == "SUPERADMIN" or user.role == "superadmin" %}
         <a href="{% url 'departmental_approvals' %}" class="btn btn-back">
             <i class="fas fa-arrow-left"></i> Back to Approvals
         </a>

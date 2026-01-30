@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete User - SUPERADMIN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #4f46e5, #3730a3);
+            color: white;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .profile-info .user-id {
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .nav-menu {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(to right, #4b6cb7, #1e428b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            text-align: left;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: linear-gradient(to right, #5b7cc7, #2e529b);
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-item i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            width: 24px;
+            min-width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(to right, #5b7cc7, #2e529b);
+            border-left: 4px solid #f59e0b;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .search-form, .user-details, .otp-form {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .user-details table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .user-details th, .user-details td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-details th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-details tr:hover {
+            background: #f8f9fa;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-verify {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .btn-verify:hover {
+            background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .otp-input {
+            font-size: 24px !important;
+            text-align: center;
+            letter-spacing: 10px;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            margin-top: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 8px;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box {
+            margin: 15px 0;
+            padding: 15px;
+            background: #e8f4fd;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .info-box p {
+            margin: 5px 0;
+            color: #0c5460;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #f1f5f9;
+            text-decoration: none;
+        }
+
+        .messages {
+            margin-bottom: 25px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 1px solid #b1dfbb;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 1px solid #f1b0b7;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            color: #0c5460;
+            border: 1px solid #abdde5;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        h3 {
+            margin-bottom: 20px;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        
+    </style>
+</head>
+<body>
+    
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            {% load static %}
+  <!-- TEST WITH ONLINE IMAGE -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+           alt="SVREC Badge" 
+           style="height: 150px; width: 100%;">
+    </div>
+    <hr style="
+        border: 0;
+        height: 1px;
+        background: linear-gradient(to right, #4f46e5, #3730a3);
+        opacity: 0.8;
+    ">      
+            
+            <!-- Display Messages -->
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Search Form -->
+            <div class="search-form">
+                <h1 style="background-color: white; padding-left: 200px;"><i class="fas fa-user-minus"></i> Delete User Account</h1>
+                <h3><i class="fas fa-search"></i> Search User by ID</h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="search_userid">Enter User ID:</label>
+                        <input type="text" id="search_userid" name="search_userid" 
+                               placeholder="e.g., FAC001, HOD001, PRINCIPAL001" required
+                               value="{% if request.POST.search_userid %}{{ request.POST.search_userid }}{% endif %}">
+                    </div>
+                    <button type="submit" name="search_user" class="btn-danger">
+                        <i class="fas fa-search"></i> Search User
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Display User Details if found -->
+            {% if user_to_delete %}
+            <div class="user-details">
+                <h3><i class="fas fa-user"></i> User Found</h3>
+                <table>
+                    
+                    <tr>
+                        <td><strong>User ID</strong></td>
+                        <td>{{ user_to_delete.userid }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Name</strong></td>
+                        <td>{{ user_to_delete.name }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Role</strong></td>
+                        <td><span style="background: #4f46e5; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.85rem;">
+                            {{ user_to_delete.role|upper }}
+                        </span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Department</strong></td>
+                        <td>{{ user_to_delete.department|default:"Not specified" }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Designation</strong></td>
+                        <td>{{ user_to_delete.designation|default:"Not specified" }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gender</strong></td>
+                        <td>{{ user_to_delete.gender|default:"Not specified" }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email</strong></td>
+                        <td>{{ user_to_delete.email|default:"Not specified" }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phone</strong></td>
+                        <td>{{ user_to_delete.phone|default:"Not specified" }}</td>
+                    </tr>
+                </table>
+                
+                <!-- Warning Box -->
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Warning</h4>
+                    <p>This action will permanently delete the user account and all associated data including:</p>
+                    <ul style="margin: 10px 0 10px 20px; color: #856404;">
+                        <li>User profile information</li>
+                        <li>All leave applications and records</li>
+                        <li>Class arrangements made for their leaves</li>
+                        <li>Leave documents and proofs</li>
+                    </ul>
+                    <p><strong>This action cannot be undone!</strong></p>
+                </div>
+                
+                {% if not otp_sent %}
+                <!-- Send OTP Form -->
+                <form method="POST" style="margin-top: 20px;">
+                    {% csrf_token %}
+                    <input type="hidden" name="target_userid" value="{{ user_to_delete.userid }}">
+                    <button type="submit" name="send_otp" class="btn-danger">
+                        <i class="fas fa-paper-plane"></i> Send OTP to Delete User
+                    </button>
+                    <p style="margin-top: 10px; color: #6c757d; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> OTP will be sent to user's email: <strong>{{ user_to_delete.email }}</strong>
+                    </p>
+                </form>
+                {% endif %}
+                
+                {% if otp_sent %}
+                <!-- OTP Verification Form -->
+                <div class="otp-form" style="margin-top: 25px;">
+                    <h3><i class="fas fa-shield-alt"></i> Verify OTP</h3>
+                    
+                    {% if otp_error %}
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle"></i> {{ otp_error }}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="info-box">
+                        <p><strong>OTP sent to user's email:</strong> {{ user_to_delete.email }}</p>
+                        <p><strong>User to delete:</strong> {{ user_to_delete.name }} ({{ user_to_delete.userid }})</p>
+                        <p><strong>Valid for:</strong> 10 minutes</p>
+                        <p><strong>Note:</strong> Ask the user to provide the OTP received in their email</p>
+                    </div>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="target_userid" value="{{ user_to_delete.userid }}">
+                        
+                        <div class="form-group">
+                            <label for="otp">Enter 6-digit OTP:</label>
+                            <input type="text" id="otp" name="otp" 
+                                   class="otp-input"
+                                   pattern="\d{6}" maxlength="6" 
+                                   placeholder="123456" required
+                                   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                   autocomplete="off">
+                        </div>
+                        
+                        <button type="submit" name="verify_otp" class="btn-verify">
+                            <i class="fas fa-trash-alt"></i> Delete User Account
+                        </button>
+                    </form>
+                    
+                    <div style="text-align: center; margin-top: 15px;">
+                        <p style="color: #6c757d; font-size: 0.9rem;">
+                            <i class="fas fa-clock"></i> OTP will expire in 10 minutes
+                        </p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <!-- Back to Dashboard -->
+            <div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'dashboard' %}" class="back-link" 
+       style="display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 12px;
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+              color: white;
+              padding: 14px 32px;
+              border: none;
+              border-radius: 50px;
+              font-size: 16px;
+              font-weight: 600;
+              cursor: pointer;
+              text-decoration: none;
+              box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+              transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+              min-width: 220px;">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+        </div>
+    </div>
+
+    <!-- Simple Logout Modal Script -->
+    <script>
+        function openLogoutModal() {
+            if (confirm("Are you sure you want to logout?")) {
+                window.location.href = "{% url 'logout' %}";
+            }
+        }
+        
+        // Auto-focus search input or OTP input
+        document.addEventListener('DOMContentLoaded', function() {
+        // Try to focus on OTP input first
+        var otpInput = document.getElementById('otp');
+        if (otpInput) {
+            otpInput.focus();
+        } else {
+            // If no OTP input, focus on search input
+            var searchInput = document.getElementById('search_userid');
+            if (searchInput) {
+                searchInput.focus();
+            }
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Leave Types</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        textarea,
+        select,
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: black;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #f8f9fa;
+        }
+        .status-active {
+            color: green;
+            font-weight: bold;
+        }
+        .status-inactive {
+            color: red;
+            font-weight: bold;
+        }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 5px;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .code-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #6c757d;
+            color: white;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+        .gender-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .gender-any { background: #e3f2fd; color: #1565c0; }
+        .gender-male { background: #bbdefb; color: #0d47a1; }
+        .gender-female { background: #fce4ec; color: #880e4f; }
+        .toggle-section {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .toggle-header {
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .toggle-content {
+            margin-top: 10px;
+            display: none;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.modal-title {
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-buttons {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.modal-buttons .btn {
+    margin-left: 10px;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% load static %}
+  <!-- TEST WITH ONLINE IMAGE -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+           alt="SVREC Badge" 
+           style="height: 150px; width: 100%;">
+    </div>
+         <!-- Add this back button at the top -->
+        <div style="margin-bottom: 20px;">
+            <a href="{% url 'dashboard' %}" style="text-decoration: none;">
+                <button class="btn" style="background: #6c757d; color: white; padding: 8px 16px;">
+                    ← Back to Dashboard
+                </button>
+            </a>
+        </div>
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div style="padding: 10px; margin-bottom: 10px; border-radius: 4px; 
+                       {% if message.tags == 'error' %}background: #f8d7da; color: #721c24;
+                       {% else %}background: #d4edda; color: #155724;{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="card">
+    <h2>Add New Leave Type</h2>
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Basic Information -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>Leave Type Name *</label>
+                <input type="text" name="lt_name" required placeholder="e.g., Casual Leave, Conference Leave">
+            </div>
+            <div class="form-group">
+                <label>Short Code *</label>
+                <input type="text" name="lt_code" required placeholder="e.g., CL, CONF" style="text-transform: uppercase;">
+            </div>
+        </div>
+        
+        <!-- Date Calculation Conditions -->
+        <div class="toggle-section">
+            <div class="toggle-header" onclick="toggleSection('dateCalculation')">
+                <span>📅 Date Calculation Rules</span>
+                <span id="dateCalculationToggle">▶</span>
+            </div>
+            <div class="toggle-content" id="dateCalculation">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Counting Logic</label>
+                        <select name="counting_logic">
+                            <option value="exclude_sundays">Exclude Sundays (Default)</option>
+                            <option value="all_days">Count All Days (Include Sundays)</option>
+                            <option value="exclude_weekends">Exclude Weekends (Sat & Sun)</option>
+                            <option value="working_days">Working Days Only (Mon-Fri)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cannot Start on Sunday?</label>
+                        <select name="cannot_start_sunday">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cannot End on Sunday?</label>
+                        <select name="cannot_end_sunday">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Date Range Conditions -->
+        <div class="toggle-section">
+            <div class="toggle-header" onclick="toggleSection('dateRange')">
+                <span>📆 Date Range Restrictions</span>
+                <span id="dateRangeToggle">▶</span>
+            </div>
+            <div class="toggle-content" id="dateRange">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Allow Past Dates?</label>
+                        <select name="allow_past_dates">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Past Days Allowed</label>
+                        <input type="number" name="past_days_allowed" min="0" max="365" value="0">
+                        <small>0 = today only</small>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Allow Future Dates?</label>
+                        <select name="allow_future_dates">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Future Days Limit</label>
+                        <input type="number" name="future_days_allowed" min="0" max="365" value="365">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Duration Conditions -->
+        <div class="toggle-section">
+            <div class="toggle-header" onclick="toggleSection('duration')">
+                <span>⏱️ Duration Rules</span>
+                <span id="durationToggle">▶</span>
+            </div>
+            <div class="toggle-content" id="duration">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Minimum Days Per Application</label>
+                        <input type="number" name="min_days_per_application" min="1" max="365" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Maximum Days Per Application</label>
+                        <input type="number" name="max_days_per_application" min="1" max="365" value="30">
+                        <small>0 = no limit</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Consecutive Days Limit</label>
+                        <input type="number" name="consecutive_days_limit" min="0" max="365" value="0">
+                        <small>0 = no limit</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Annual Limit Conditions -->
+        <div class="toggle-section">
+            <div class="toggle-header" onclick="toggleSection('annualLimit')">
+                <span>📊 Annual Limit Rules</span>
+                <span id="annualLimitToggle">▶</span>
+            </div>
+            <div class="toggle-content" id="annualLimit">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Has Annual Limit?</label>
+                        <select name="has_annual_limit">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Limit Days</label>
+                        <input type="number" name="annual_limit_days" min="0" max="365" value="0">
+                        <small>0 = unlimited</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Balance Impact -->
+        <div class="toggle-section">
+            <div class="toggle-header" onclick="toggleSection('balanceImpact')">
+                <span>💰 Balance Impact</span>
+                <span id="balanceImpactToggle">▶</span>
+            </div>
+            <div class="toggle-content" id="balanceImpact">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Balance Impact Type</label>
+                        <select name="balance_impact">
+                            <option value="deducts_balance">Deducts from Leave Balance</option>
+                            <option value="no_impact">Does Not Affect Balance</option>
+                            <option value="special_balance">Uses Special Balance</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Approval Flow -->
+        <div class="toggle-section">
+            <div class="toggle-header" onclick="toggleSection('approvalFlow')">
+                <span>✅ Approval Flow</span>
+                <span id="approvalFlowToggle">▶</span>
+            </div>
+            <div class="toggle-content" id="approvalFlow">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Approval Flow</label>
+                        <select name="approval_flow">
+                            <option value="hod_principal">HOD then Principal</option>
+                            <option value="hod_only">HOD Approval Only</option>
+                            <option value="principal_only">Principal Only</option>
+                            <option value="auto_approve">Auto Approved</option>
+                            <option value="superadmin">Superadmin Approval</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Requires Approval?</label>
+                        <select name="requires_approval">
+                            <option value="true">Yes</option>
+                            <option value="false">No (Auto-approve)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Other Conditions -->
+        <div class="toggle-section">
+            <div class="toggle-header" onclick="toggleSection('otherConditions')">
+                <span>⚙️ Other Conditions</span>
+                <span id="otherConditionsToggle">▶</span>
+            </div>
+            <div class="toggle-content" id="otherConditions">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender Specific</label>
+                        <select name="gender_specific">
+                            <option value="any">Any Gender</option>
+                            <option value="male">Male Only</option>
+                            <option value="female">Female Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Requires Document?</label>
+                        <select name="requires_document">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Can Carry Forward?</label>
+                        <select name="can_carry_forward">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Carry Forward Limit (days)</label>
+                        <input type="number" name="carry_forward_limit" min="0" max="365" value="0">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Description -->
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="lt_description" placeholder="Describe this leave type and any special instructions..."></textarea>
+        </div>
+        
+        <button type="submit" name="add_leavetype" class="btn btn-primary">Add Leave Type</button>
+    </form>
+</div>
+        
+        <div class="card">
+    <h2>Existing Leave Types ({{ leavetypes.count }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Annual Limit</th>  <!-- CHANGED FROM "Max Days" -->
+                <th>Gender</th>
+                <th>Approval</th>
+                <th>Carry Forward</th>
+                <th>Document</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lt in leavetypes %}
+            <tr>
+                <td><span class="code-badge">{{ lt.code }}</span></td>
+                <td>
+                    <strong>{{ lt.name }}</strong>
+                    {% if lt.description %}
+                    <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                        {{ lt.description|truncatechars:50 }}
+                    </div>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if lt.annual_limit_days > 0 %}  <!-- CHANGED FROM max_days_per_year -->
+                    {{ lt.annual_limit_days }} days
+                    {% else %}
+                    Unlimited
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="gender-badge gender-{{ lt.gender_specific }}">
+                        {{ lt.get_gender_specific_display }}
+                    </span>
+                </td>
+                <td>
+                    {% if lt.requires_approval %}
+                    <span style="color: green;">✓ Required</span>
+                    {% else %}
+                    <span style="color: blue;">Auto</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if lt.can_carry_forward %}
+                    Yes ({{ lt.carry_forward_limit }} days)
+                    {% else %}
+                    No
+                    {% endif %}
+                </td>
+                <td>
+                    {% if lt.requires_document %}
+                    <span style="color: orange;">✓ Required</span>
+                    {% else %}
+                    Not Required
+                    {% endif %}
+                </td>
+                <td>
+                    {% if lt.is_active %}
+                    <span class="status-active">Active</span>
+                    {% else %}
+                    <span class="status-inactive">Inactive</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <button onclick="editLeaveType({{ lt.id }})" class="btn btn-warning">Edit</button>
+                    <form method="POST" style="display: inline;" id="deleteForm{{ lt.id }}">
+                        {% csrf_token %}
+                        <input type="hidden" name="delete_lt_id" value="{{ lt.id }}">
+                        <input type="hidden" name="delete_leavetype" value="1">
+                        <button type="button" class="btn btn-danger" 
+                                onclick="showDeletePopup('{{ lt.id }}', '{{ lt.name|escapejs }}', '{{ lt.code|escapejs }}')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" style="text-align: center;">No leave types found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal-overlay">
+            <div class="modal-content" style="width: 400px;">
+                <div class="modal-header">
+                    <h3 class="modal-title">Confirm Delete</h3>
+                    <button type="button" class="close-btn" onclick="closeDeleteModal()">&times;</button>
+                </div>
+                <div style="padding: 10px 0;">
+                    <p id="deleteMessage">Are you sure you want to delete this leave type?</p>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn" onclick="closeDeleteModal()">Cancel</button>
+                    <button type="button" class="btn btn-danger" onclick="performDelete()">Delete</button>
+                </div>
+            </div>
+        </div>
+        <!-- Edit Modal -->
+        <div id="editModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; width: 600px; max-height: 90vh; overflow-y: auto;">
+                <h2>Edit Leave Type</h2>
+                <form method="POST" id="editForm">
+                    {% csrf_token %}
+                    <input type="hidden" id="edit_lt_id" name="lt_id">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Leave Type Name *</label>
+                            <input type="text" id="edit_lt_name" name="edit_lt_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Leave Code *</label>
+                            <input type="text" id="edit_lt_code" name="edit_lt_code" required style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Limit Days</label>
+                            <input type="number" id="edit_annual_limit_days" name="edit_annual_limit_days" min="0" value="0">
+                            <small>0 = unlimited</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender Specific</label>
+                            <select id="edit_lt_gender" name="edit_lt_gender">
+                                <option value="any">Any Gender</option>
+                                <option value="male">Male Only</option>
+                                <option value="female">Female Only</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Carry Forward Limit</label>
+                            <input type="number" id="edit_lt_carry_limit" name="edit_lt_carry_limit" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="edit_lt_requires_approval" name="edit_lt_requires_approval">
+                                <label for="edit_lt_requires_approval" style="font-weight: normal;">Requires Approval</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="toggle-section">
+                        <div class="toggle-header" onclick="toggleSection('editAdvancedOptions')">
+                            <span>Advanced Options</span>
+                            <span id="editAdvancedToggle">▶</span>
+                        </div>
+                        <div class="toggle-content" id="editAdvancedOptions">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="edit_lt_can_carry_forward" name="edit_lt_can_carry_forward">
+                                        Can Carry Forward
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="edit_lt_requires_document" name="edit_lt_requires_document">
+                                        Requires Document
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="edit_is_active" name="edit_is_active">
+                                        Active
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Allowed Designations</label>
+                                <div class="checkbox-grid" id="editAllowedDesignations">
+                                    {% for desig in designations %}
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="edit_allowed_designations" value="{{ desig.id }}" id="edit_desig_{{ desig.id }}">
+                                        <label for="edit_desig_{{ desig.id }}" style="font-weight: normal;">{{ desig.name }}</label>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Allowed Departments</label>
+                                <div class="checkbox-grid" id="editAllowedDepartments">
+                                    {% for dept in departments %}
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="edit_allowed_departments" value="{{ dept.id }}" id="edit_dept_{{ dept.id }}">
+                                        <label for="edit_dept_{{ dept.id }}" style="font-weight: normal;">{{ dept.name }}</label>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="edit_lt_description" name="edit_lt_description"></textarea>
+                    </div>
+                    
+                    <div style="text-align: right; margin-top: 20px;">
+                        <button type="button" onclick="closeEditModal()" class="btn">Cancel</button>
+                        <button type="submit" name="edit_leavetype" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const toggle = document.getElementById(sectionId === 'advancedOptions' ? 'advancedToggle' : 'editAdvancedToggle');
+            
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                toggle.textContent = '▶';
+            } else {
+                content.style.display = 'block';
+                toggle.textContent = '▼';
+            }
+        }
+        
+        function editLeaveType(ltId) {
+            // Show loading
+            document.getElementById('editModal').style.display = 'block';
+            
+            // Fetch leave type details via AJAX
+            fetch(`/get-leavetype-details/${ltId}/`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const lt = data.data;
+                        
+                        // Fill form fields
+                        document.getElementById('edit_lt_id').value = lt.id;
+                        document.getElementById('edit_lt_name').value = lt.name;
+                        document.getElementById('edit_lt_code').value = lt.code;
+                        document.getElementById('edit_annual_limit_days').value = lt.annual_limit_days;
+                        document.getElementById('edit_lt_gender').value = lt.gender_specific;
+                        document.getElementById('edit_lt_requires_approval').checked = lt.requires_approval;
+                        document.getElementById('edit_lt_can_carry_forward').checked = lt.can_carry_forward;
+                        document.getElementById('edit_lt_carry_limit').value = lt.carry_forward_limit;
+                        document.getElementById('edit_lt_requires_document').checked = lt.requires_document;
+                        document.getElementById('edit_is_active').checked = lt.is_active;
+                        document.getElementById('edit_lt_description').value = lt.description || '';
+                        
+                        // Check allowed designations
+                        lt.allowed_designations.forEach(desigId => {
+                            const checkbox = document.querySelector(`#editAllowedDesignations input[value="${desigId}"]`);
+                            if (checkbox) checkbox.checked = true;
+                        });
+                        
+                        // Check allowed departments
+                        lt.allowed_departments.forEach(deptId => {
+                            const checkbox = document.querySelector(`#editAllowedDepartments input[value="${deptId}"]`);
+                            if (checkbox) checkbox.checked = true;
+                        });
+                    } else {
+                        alert('Error loading leave type details');
+                        closeEditModal();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error loading leave type details');
+                    closeEditModal();
+                });
+        }
+        
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEditModal();
+            }
+        });
+        let currentDeleteId = null;
+
+function showDeletePopup(ltId, ltName, ltCode) {
+    currentDeleteId = ltId;
+    document.getElementById('deleteMessage').textContent = 
+        'Are you sure you want to delete leave type: "' + ltName + '" (' + ltCode + ')?';
+    document.getElementById('deleteModal').style.display = 'flex';
+}
+
+function closeDeleteModal() {
+    document.getElementById('deleteModal').style.display = 'none';
+    currentDeleteId = null;
+}
+
+function performDelete() {
+    if (currentDeleteId) {
+        document.getElementById('deleteForm' + currentDeleteId).submit();
+    }
+    closeDeleteModal();
+}
+
+// Close delete modal when clicking outside
+document.getElementById('deleteModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeDeleteModal();
+    }
+});
+// Auto-hide messages after 5 seconds
+setTimeout(function() {
+    const messagesContainer = document.querySelector('.messages');
+    if (messagesContainer) {
+        messagesContainer.style.transition = 'opacity 0.5s ease';
+        messagesContainer.style.opacity = '0';
+        setTimeout(function() {
+            messagesContainer.style.display = 'none';
+        }, 500);
+    }
+}, 5000); // 5 seconds = 5000 milliseconds
+    </script>
+</body>
+</html>

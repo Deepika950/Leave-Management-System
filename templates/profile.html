@@ -90,6 +90,17 @@
     .profile-form button:hover {
       background-color: #1d4ed8;
     }
+    .badge-container {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-top: 30px;
+}
+
+.badge-container img {
+  height: 120px;
+  width: 100%;
+}
+
   </style>
 </head>
 <body>
@@ -109,8 +120,14 @@
       {% endfor %}
   </div>
   {% endif %}
+  
+  <!-- TEST WITH ONLINE IMAGE -->
 
   <form method="POST" action="{% url 'profile' %}" class="profile-form" onsubmit="return validateEmail()">
+    {% load static %}
+    <div class="badge-container">
+    <img src="{% static 'admin/img/svrec_badge.jpeg' %}" alt="SVREC Badge">
+  </div>
     {% csrf_token %}
     <h2>Edit Profile</h2>
 
@@ -122,71 +139,41 @@
 
     <label>Password:</label>
     <input type="password" name="password" placeholder="Change password (leave blank to keep same)" maxlength="128">
+    {% if not is_superadmin %}
+        <div class="gender-group">
+          <label>Gender:</label><br>
+          <input type="radio" name="gender" value="Male" {% if user.gender == "Male" %}checked{% endif %}> Male
+          <input type="radio" name="gender" value="Female" {% if user.gender == "Female" %}checked{% endif %}> Female
+        </div>
 
-    <div class="gender-group">
-      <label>Gender:</label><br>
-      <input type="radio" name="gender" value="Male" {% if user.gender == "Male" %}checked{% endif %}> Male
-      <input type="radio" name="gender" value="Female" {% if user.gender == "Female" %}checked{% endif %}> Female
-    </div>
-
-    <label>Role:</label>
-    <input type="text" value="{{ user.role }}" readonly>
-    <div style="display: flex; gap: 20px; align-items: center;">
+        <label>Role:</label>
+        <input type="text" value="{{ user.role }}" readonly>
+        <div style="display: flex; gap: 20px; align-items: center;">
+      <div>
+        <label>Department:</label>
+        <select name="department" {% if not is_clerk_or_superadmin %}required{% endif %}>
+          <option value="">-- Select Department --</option>
+          {% for dept in departments %}
+          <option value="{{ dept.id }}" {% if user.department and user.department.id == dept.id %}selected{% endif %}>
+            {{ dept.name }} {% if dept.code %}({{ dept.code }}){% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
 
       <div>
         <label>Designation:</label>
-        <select name="designation" required>
+        <select name="designation" {% if not is_clerk_or_superadmin %}required{% endif %}>
           <option value="">-- Select Designation --</option>
-          <option value="Lecturer" {% if user.designation == "Lecturer" %}selected{% endif %}>Lecturer</option>
-          <option value="Assistant Professor" {% if user.designation == "Assistant Professor" %}selected{% endif %}>Assistant Professor</option>
-          <option value="Associate Professor" {% if user.designation == "Associate Professor" %}selected{% endif %}>Associate Professor</option>
-          <option value="Professor" {% if user.designation == "Professor" %}selected{% endif %}>Professor</option>
-          <option value="Attender" {% if user.designation == "Attender" %}selected{% endif %}>Attender</option>
-          <option value="clerk" {% if user.designation == "clerk" %}selected{% endif %}>Clerk</option>
-          <option value="Lab Assistant" {% if user.designation == "Lab Assistant" %}selected{% endif %}>Lab Assistant</option>
-          <option value="Lab Pro" {% if user.designation == "Lab Pro" %}selected{% endif %}>Lab Pro</option>
-          <option value="Lab Tech" {% if user.designation == "Lab Tech" %}selected{% endif %}>Lab Tech</option>
-          <option value="TPO" {% if user.designation == "TPO" %}selected{% endif %}>TPO</option>
-          <option value="System Admin" {% if user.designation == "System Admin" %}selected{% endif %}>System Admin</option>
-          <option value="Record Assistant" {% if user.designation == "Record Assistant" %}selected{% endif %}>Record Assistant</option>
-          <option value="Assistant Electrician" {% if user.designation == "Assistant Electrician" %}selected{% endif %}>Assistant Electrician</option>
-          <option value="PD" {% if user.designation == "PD" %}selected{% endif %}>PD</option>
-          <option value="Librarian" {% if user.designation == "Librarian" %}selected{% endif %}>Librarian</option>
-          <option value="Assistant Librarian" {% if user.designation == "Assistant Librarian" %}selected{% endif %}>Assistant Librarian</option>
-          <option value="Director" {% if user.designation == "Director" %}selected{% endif %}>Director</option>
-          <option value="AO" {% if user.designation == "AO" %}selected{% endif %}>AO</option>
-          <option value="Driver" {% if user.designation == "Driver" %}selected{% endif %}>Driver</option>
-          <option value="Sr.Assistant" {% if user.designation == "Sr.Assistant" %}selected{% endif %}>Sr.Assistant</option>
-          <option value="Electrician" {% if user.designation == "Electrician" %}selected{% endif %}>Electrician</option>
-          <option value="CO&ACCT" {% if user.designation == "CO&ACCT" %}selected{% endif %}>CO&ACCT</option>
-          <option value="Jr.Assistant" {% if user.designation == "Jr.Assistant" %}selected{% endif %}>Jr.Assistant</option>
-          <option value="Accountant" {% if user.designation == "Accountant" %}selected{% endif %}>Accountant</option>
-          <option value="Worker" {% if user.designation == "Worker" %}selected{% endif %}>Worker</option>
-          <option value="Campus Supervisor" {% if user.designation == "Campus Supervisor" %}selected{% endif %}>Campus Supervisor</option>
-          <option value="NA" {% if user.designation == "NA" %}selected{% endif %}>NA</option>
+          {% for desig in designations %}
+          <option value="{{ desig.id }}" {% if user.designation and user.designation.id == desig.id %}selected{% endif %}>
+            {{ desig.name }} ({{ desig.get_category_display }})
+          </option>
+          {% endfor %}
         </select>
       </div>
-
-      <div>
-        <label>Department:</label>
-        <select name="department" required>
-          <option value="">-- Select Department --</option>
-          <option value="Office" {% if user.department == "Office" %}selected{% endif %}>Office</option>
-          <option value="Exam Section" {% if user.department == "Exam Section" %}selected{% endif %}>Exam Section</option>
-          <option value="H&S" {% if user.department == "H&S" %}selected{% endif %}>H&S</option>
-          <option value="MBA" {% if user.department == "MBA" %}selected{% endif %}>MBA</option>
-          <option value="Civil" {% if user.department == "Civil" %}selected{% endif %}>Civil</option>
-          <option value="Mech" {% if user.department == "Mech" %}selected{% endif %}>Mech</option>
-          <option value="EEE" {% if user.department == "EEE" %}selected{% endif %}>EEE</option>
-          <option value="ECE" {% if user.department == "ECE" %}selected{% endif %}>ECE</option>
-          <option value="CSE" {% if user.department == "CSE" %}selected{% endif %}>CSE</option>
-          <option value="CSE-AI" {% if user.department == "CSE-AI" %}selected{% endif %}>CSE-AI</option>
-          <option value="CSE-DS" {% if user.department == "CSE-DS" %}selected{% endif %}>CSE-DS</option>
-          <option value="CDC" {% if user.department == "CDC" %}selected{% endif %}>CDC</option>
-        </select>
-      </div>
-    
     </div>
+  {% endif %}
 
 
     <label>Email:</label>
@@ -195,6 +182,7 @@
        placeholder="{% if not user.email %}None{% endif %}"
        maxlength="150" required>
 <div id="emailError" class="error-message">Please enter a valid email address (e.g. user@example.com).</div>
+{% if not is_superadmin %}
 
 <label>Phone:</label>
 <input type="tel" name="phone"
@@ -203,7 +191,7 @@
        minlength="10" maxlength="10" required
        pattern="[0-9]{10}" title="Please enter exactly 10 digits.">
 
-
+{% endif %}
     <button type="submit">Save Changes</button>
   </form>
 

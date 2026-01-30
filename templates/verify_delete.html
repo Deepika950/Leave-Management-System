@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify OTP - Delete User</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #4f46e5, #3730a3);
+            color: white;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .profile-info .user-id {
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .nav-menu {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(to right, #4b6cb7, #1e428b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            text-align: left;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: linear-gradient(to right, #5b7cc7, #2e529b);
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-item i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            width: 24px;
+            min-width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .otp-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-verify {
+            background: #dc3545;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-verify:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #856404;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .user-info p {
+            margin: 5px 0;
+        }
+
+        .user-info strong {
+            color: #1e293b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="profile-card">
+            <img src="{% if user.profile_picture %}{{ user.profile_picture.url }}{% else %}https://ui-avatars.com/api/?name={{ user.name }}&background=4f46e5&color=fff{% endif %}"
+                 alt="Profile" class="profile-pic">
+            <div class="profile-info">
+                <p class="user-id">User ID: {{ user.userid }}</p>
+                <p class="username">{{ user.name }}</p>
+                <p class="user-role" style="font-size: 0.8rem; opacity: 0.8;">{{ user.role|upper }}</p>
+            </div>
+        </div>
+
+        <div class="nav-menu">
+            <a href="{% url 'dashboard' %}" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{% url 'profile' %}" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="{% url 'leave_form' %}" class="nav-item">
+                <i class="fas fa-file-alt"></i>
+                <span>Leave Form</span>
+            </a>
+            
+            {% if user.role == "SUPERADMIN" %}
+            <a href="{% url 'signup' %}" class="nav-item">
+                <i class="fas fa-user-plus"></i>
+                <span>Create Account</span>
+            </a>
+            <a href="{% url 'delete_user' %}" class="nav-item">
+                <i class="fas fa-user-minus"></i>
+                <span>Delete User</span>
+            </a>
+            {% endif %}
+            
+            <button class="nav-item" onclick="openLogoutModal()" style="margin-top: auto;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <h1 style="margin-bottom: 20px; color: #1e293b;">Verify OTP</h1>
+            
+            <!-- Display Messages -->
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="warning-box">
+                <h4><i class="fas fa-exclamation-triangle"></i> Final Verification Required</h4>
+                <p>You are about to delete user: <strong>{{ user_to_delete.name }} ({{ user_to_delete.userid }})</strong></p>
+            </div>
+            
+            <div class="user-info">
+                <p><strong>User Details:</strong></p>
+                <p><strong>Name:</strong> {{ user_to_delete.name }}</p>
+                <p><strong>ID:</strong> {{ user_to_delete.userid }}</p>
+                <p><strong>Role:</strong> {{ user_to_delete.role|upper }}</p>
+                <p><strong>Department:</strong> {{ user_to_delete.department|default:"Not specified" }}</p>
+                <p><strong>Email:</strong> {{ user_to_delete.email|default:"Not specified" }}</p>
+            </div>
+            
+            <div class="otp-form">
+                <p style="margin-bottom: 20px;">An OTP has been sent to your registered email: <strong>{{ user.email }}</strong></p>
+                <p style="margin-bottom: 20px;">Please check your email and enter the 6-digit OTP below:</p>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="otp">Enter 6-digit OTP:</label>
+                        <input type="text" id="otp" name="otp" 
+                               pattern="\d{6}" maxlength="6" 
+                               placeholder="123456" required
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                    
+                    <button type="submit" class="btn-verify">
+                        <i class="fas fa-check-circle"></i> Verify & Delete User
+                    </button>
+                </form>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>Didn't receive OTP? 
+                        <a href="{% url 'delete_user' %}" class="back-link">
+                            <i class="fas fa-arrow-left"></i> Go back and try again
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple Logout Modal Script -->
+    <script>
+        function openLogoutModal() {
+            if (confirm("Are you sure you want to logout?")) {
+                window.location.href = "{% url 'logout' %}";
+            }
+        }
+        
+        // Auto-focus OTP input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('otp').focus();
+        });
+    </script>
+</body>
+</html>

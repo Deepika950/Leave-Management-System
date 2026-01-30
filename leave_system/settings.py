@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-#gz3ttsll+&%o=8@&8gr8g4-eht*hv0iy!8gs+^2kzax3hwadv
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['svreclms.gitsglobal.in','www.svreclms.gitsglobal.in','127.0.0.1', 'localhost', ]
 
 
 # Application definition
@@ -118,7 +118,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+# ADD THIS LINE:
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',  # or 'staticfiles' if your images are there
+]
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Media files (Uploaded files)
 MEDIA_URL = '/media/'  # ADD THIS

@@ -4,17 +4,20 @@
   <meta charset="UTF-8">
   <title>Leave Portal</title>
   <style>
+    
     /* (No change in CSS) */
     body {
       margin: 0;
       padding: 0;
       background: linear-gradient(135deg, #3b82f6, #93c5fd);
       font-family: 'Segoe UI', sans-serif;
-      height: 100vh;
-      display: flex;
+      min-height: 100vh;  /* Changed from height to min-height */
+      /* display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: center; */
     }
+ /* FIX: Make badge visible */
+
 
     .login-container {
       background-color: white;
@@ -23,6 +26,7 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
       width: 100%;
       max-width: 400px;
+      /* margin: 30px auto; ADD THIS LINE */
     }
     h2 {
       text-align: center;
@@ -167,9 +171,23 @@
       cursor: pointer;
       color: #888;
     }
+    /* Center login container */
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 140px); /* Adjust based on badge height */
+}
   </style>
 </head>
 <body>
+  {% load static %}
+  <!-- TEST WITH ONLINE IMAGE -->
+    <img src="static\admin\img\svrec_badge.jpeg" 
+     alt="SVREC Badge" 
+     style="height: 150px; width: 100%; display: block; margin: 0 auto;">
+  
+  <div class="page-wrapper">
   <div class="login-container">
     <h2>Online Leave Portal</h2>
 
@@ -228,6 +246,7 @@
         <p id="resetResponse" style="margin-top: 10px;"></p>
       </form>
     </div>
+  </div>
   </div>
 
   <!-- JavaScript (unchanged) -->

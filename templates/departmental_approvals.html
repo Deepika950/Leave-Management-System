@@ -9,7 +9,7 @@
     <style>
         /* Copy ALL CSS from your dashboard.html here */
         /* Make sure to include ALL styles from your dashboard.html */
-        
+       
         /* Add these new styles for table layout */
         .approvals-header {
             display: flex;
@@ -19,7 +19,7 @@
             padding-bottom: 1.5rem;
             border-bottom: 1px solid #e2e8f0;
         }
-        
+       
         .page-title {
             font-size: 1.8rem;
             font-weight: 700;
@@ -28,12 +28,12 @@
             align-items: center;
             gap: 1rem;
         }
-        
+       
         .page-title i {
             color: #4f46e5;
             font-size: 1.5rem;
         }
-        
+       
         .btn-back {
             background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
             color: white;
@@ -46,12 +46,12 @@
             font-weight: 600;
             transition: all 0.3s ease;
         }
-        
+       
         .btn-back:hover {
             transform: translateX(-5px);
             box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
         }
-        
+       
         .pending-count-badge {
             background: #ef4444;
             color: white;
@@ -65,7 +65,7 @@
             font-weight: bold;
             margin-left: 10px;
         }
-        
+       
         /* Table Styles */
         .table-container {
             background: white;
@@ -74,7 +74,7 @@
             overflow: hidden;
             margin-top: 20px;
         }
-        
+       
         .table-header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -83,7 +83,7 @@
             justify-content: space-between;
             align-items: center;
         }
-        
+       
         .table-header h3 {
             margin: 0;
             font-size: 18px;
@@ -92,11 +92,11 @@
             align-items: center;
             gap: 12px;
         }
-        
+       
         .table-header h3 i {
             font-size: 20px;
         }
-        
+       
         .table-badge {
             background: rgba(255, 255, 255, 0.2);
             padding: 6px 16px;
@@ -104,18 +104,18 @@
             font-weight: 600;
             font-size: 14px;
         }
-        
+       
         /* Table Styling */
         .approvals-table {
             width: 100%;
             border-collapse: collapse;
         }
-        
+       
         .approvals-table thead {
             background: #f8fafc;
             border-bottom: 2px solid #e2e8f0;
         }
-        
+       
         .approvals-table th {
             padding: 18px 20px;
             text-align: left;
@@ -126,32 +126,32 @@
             letter-spacing: 0.5px;
             white-space: nowrap;
         }
-        
+       
         .approvals-table tbody tr {
             border-bottom: 1px solid #f1f5f9;
             transition: all 0.2s ease;
         }
-        
+       
         .approvals-table tbody tr:hover {
             background: #f8fafc;
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
-        
+       
         .approvals-table td {
             padding: 20px;
             color: #475569;
             font-size: 14px;
             vertical-align: top;
         }
-        
+       
         /* Column specific styles */
         .faculty-info {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-        
+       
         .faculty-avatar {
             width: 40px;
             height: 40px;
@@ -165,23 +165,23 @@
             font-size: 16px;
             flex-shrink: 0;
         }
-        
+       
         .faculty-details {
             flex: 1;
             min-width: 0;
         }
-        
+       
         .faculty-name {
             font-weight: 600;
             color: #1e293b;
             margin-bottom: 4px;
         }
-        
+       
         .faculty-meta {
             font-size: 12px;
             color: #64748b;
         }
-        
+       
         .faculty-id {
             display: block;
             font-family: monospace;
@@ -190,12 +190,12 @@
             border-radius: 4px;
             margin-top: 4px;
         }
-        
+       
         /* Leave Type Badge */
         .leave-type-cell {
             text-align: center;
         }
-        
+       
         .leave-type-badge {
             display: inline-flex;
             align-items: center;
@@ -207,29 +207,22 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        
-        .leave-type-badge.cl { background: #dcfce7; color: #166534; }
-        .leave-type-badge.ccl { background: #dbeafe; color: #1e40af; }
-        .leave-type-badge.od { background: #fef3c7; color: #92400e; }
-        .leave-type-badge.al { background: #fce7f3; color: #9d174d; }
-        .leave-type-badge.ml { background: #fee2e2; color: #b91c1c; }
-        .leave-type-badge.el { background: #fef3c7; color: #92400e; }
-        
+       
         .leave-type-badge i {
             font-size: 12px;
         }
-        
+       
         /* Dates Column */
         .dates-cell {
             min-width: 180px;
         }
-        
+       
         .date-range {
             font-weight: 500;
             color: #1e293b;
             margin-bottom: 4px;
         }
-        
+       
         .days-count {
             font-size: 12px;
             color: #64748b;
@@ -239,13 +232,13 @@
             display: inline-block;
             margin-top: 4px;
         }
-        
+       
         /* Reason Column */
         .reason-cell {
             max-width: 300px;
             min-width: 200px;
         }
-        
+       
         .reason-text {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -255,12 +248,12 @@
             line-height: 1.4;
             color: #475569;
         }
-        
+       
         /* Status Column */
         .status-cell {
             text-align: center;
         }
-        
+       
         .status-badge {
             display: inline-flex;
             align-items: center;
@@ -270,47 +263,47 @@
             font-weight: 600;
             font-size: 12px;
         }
-        
+       
         .status-badge.pending {
             background: #fef3c7;
             color: #92400e;
             border: 1px solid #fde68a;
         }
-        
+       
         .status-badge.forwarded {
             background: #dbeafe;
             color: #1e40af;
             border: 1px solid #bfdbfe;
         }
-        
+       
         .status-badge.with-remarks {
             background: #fce7f3;
             color: #9d174d;
             border: 1px solid #fbcfe8;
         }
-        
+       
         .status-badge.auto-approved {
             background: #dcfce7;
             color: #166534;
             border: 1px solid #bbf7d0;
         }
-        
+       
         .status-badge i {
             font-size: 11px;
         }
-        
+       
         /* Actions Column */
         .actions-cell {
             text-align: center;
             min-width: 200px;
         }
-        
+       
         .action-buttons {
             display: flex;
             gap: 8px;
             justify-content: center;
         }
-        
+       
         .btn-view, .btn-approve, .btn-reject, .btn-remarks {
             padding: 8px 16px;
             border-radius: 8px;
@@ -324,51 +317,51 @@
             text-decoration: none;
             border: none;
         }
-        
+       
         .btn-view {
             background: #3b82f6;
             color: white;
         }
-        
+       
         .btn-view:hover {
             background: #2563eb;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
         }
-        
+       
         .btn-approve {
             background: #10b981;
             color: white;
         }
-        
+       
         .btn-approve:hover {
             background: #059669;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
         }
-        
+       
         .btn-reject {
             background: #ef4444;
             color: white;
         }
-        
+       
         .btn-reject:hover {
             background: #dc2626;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
         }
-        
+       
         .btn-remarks {
             background: #8b5cf6;
             color: white;
         }
-        
+       
         .btn-remarks:hover {
             background: #7c3aed;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
         }
-        
+       
         .action-disabled {
             padding: 8px 16px;
             background: #f8fafc;
@@ -379,59 +372,59 @@
             align-items: center;
             gap: 6px;
         }
-        
+       
         /* Empty State */
         .empty-table-state {
             padding: 60px 20px;
             text-align: center;
         }
-        
+       
         .empty-table-state i {
             font-size: 48px;
             color: #cbd5e1;
             margin-bottom: 16px;
         }
-        
+       
         .empty-table-state h4 {
             margin: 0 0 8px;
             color: #475569;
             font-weight: 600;
         }
-        
+       
         .empty-table-state p {
             margin: 0 0 20px;
             color: #94a3b8;
             max-width: 300px;
             margin: 0 auto 20px;
         }
-        
+       
         /* Responsive Table */
         @media (max-width: 1200px) {
             .table-container {
                 overflow-x: auto;
             }
-            
+           
             .approvals-table {
                 min-width: 1000px;
             }
         }
-        
+       
         @media (max-width: 768px) {
             .approvals-header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 1rem;
             }
-            
+           
             .btn-back {
                 align-self: flex-start;
             }
-            
+           
             .action-buttons {
                 flex-direction: column;
             }
         }
-        
+       
         /* Filter Section */
         .filter-section {
             background: white;
@@ -440,13 +433,13 @@
             margin: 20px 0;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
-        
+       
         .filter-options {
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
         }
-        
+       
         .filter-btn {
             padding: 8px 16px;
             border: 1px solid #e2e8f0;
@@ -458,18 +451,18 @@
             align-items: center;
             gap: 8px;
         }
-        
+       
         .filter-btn.active {
             background: #4f46e5;
             color: white;
             border-color: #4f46e5;
         }
-        
+       
         .filter-btn:hover:not(.active) {
             background: #f8fafc;
             border-color: #cbd5e1;
         }
-        
+       
         /* Approval Deadline Notice */
         .approval-deadline {
             background: #dcfce7;
@@ -481,26 +474,26 @@
             align-items: flex-start;
             gap: 12px;
         }
-        
+       
         .approval-deadline i {
             color: #16a34a;
             font-size: 18px;
             margin-top: 2px;
         }
-        
+       
         .approval-deadline-content {
             flex: 1;
         }
-        
+       
         .approval-deadline strong {
             color: #166534;
             display: block;
             margin-bottom: 4px;
         }
-        
+       
         /* IMPORTANT: Copy ALL CSS from your dashboard.html starting from :root to the end */
         /* Paste it here - I'll show you where to add the new styles */
-        
+       
         /* ... Your existing dashboard CSS goes here ... */
         /* ALL YOUR EXISTING CSS REMAINS THE SAME */
     :root {
@@ -851,16 +844,16 @@ button.nav-item {
         padding: 10px 20px;
         font-size: 14px;
     }
-    
+   
     .logout-btn i {
         font-size: 16px;
     }
-    
+   
     .modal-box {
         padding: 30px;
         width: 85%;
     }
-    
+   
     .btn-yes, .btn-no {
         padding: 12px 24px;
         font-size: 15px;
@@ -872,11 +865,11 @@ button.nav-item {
         padding: 8px 16px;
         font-size: 13px;
     }
-    
+   
     .modal-actions {
         flex-direction: column;
     }
-    
+   
     .btn-yes, .btn-no {
         width: 100%;
     }
@@ -1384,11 +1377,6 @@ button.nav-item {
       font-weight: 600;
     }
 
-    .leave-type-tag.cl { background: #dcfce7; color: #166534; }
-    .leave-type-tag.ccl { background: #dbeafe; color: #1e40af; }
-    .leave-type-tag.od { background: #fef3c7; color: #92400e; }
-    .leave-type-tag.al { background: #fce7f3; color: #9d174d; }
-    .leave-type-tag.ml { background: #fee2e2; color: #b91c1c; }
 
     .approval-card-body {
       margin-bottom: 16px;
@@ -1539,12 +1527,6 @@ button.nav-item {
     .leave-type-badge i {
       margin-right: 6px;
     }
-
-    .leave-type-badge.cl { background: #dcfce7; color: #166534; }
-    .leave-type-badge.ccl { background: #dbeafe; color: #1e40af; }
-    .leave-type-badge.od { background: #fef3c7; color: #92400e; }
-    .leave-type-badge.al { background: #fce7f3; color: #9d174d; }
-    .leave-type-badge.ml { background: #fee2e2; color: #b91c1c; }
 
     .status-indicator {
       display: flex;
@@ -2198,7 +2180,7 @@ button.nav-item {
     </style>
 </head>
 <body>
-    
+   
   {% if messages %}
   <div style="position: absolute; top: 20px; left:50%; transform: translateX(-50%); z-index: 1000;">
       {% for message in messages %}
@@ -2218,11 +2200,20 @@ button.nav-item {
   {% endif %}
     <!-- Main Content Area -->
     <div class="main-content">
+        {% load static %}
+  <!-- TEST WITH ONLINE IMAGE -->
+    <div style="display: flex; align-items: center; gap: 15px;padding-bottom: 15px;">
+      <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+           alt="SVREC Badge" 
+           style="height: 150px; width: 100%;">
+    </div>
         <div class="approvals-header">
             <h1 class="page-title">
                 <i class="fas fa-tasks"></i>
                 {% if user.role == "hod" %}Department Approvals
-                {% else %}Principal Approvals{% endif %}
+                {% elif user.role == "principal" %}Principal Approvals
+                {% elif user.role == "superadmin" or user.role == "SUPERADMIN" or user.role == "Superadmin" %}Superadmin Approvals
+                {% endif %}
                 {% if total_pending > 0 %}
                 <span class="pending-count-badge">{{ total_pending }}</span>
                 {% endif %}
@@ -2266,10 +2257,17 @@ button.nav-item {
         <!-- Table Container -->
         <div class="table-container">
             <div class="table-header">
-                <h3><i class="fas fa-table"></i> Pending Leave Applications</h3>
-                <div class="table-badge">{{ total_pending }} Pending</div>
-            </div>
-            
+    <h3><i class="fas fa-table"></i>
+        {% if user.role == "hod" %}All Department Leaves (Until Date)
+        {% elif user.role == "principal" %}All Principal Leaves (Until Date)
+        {% elif user.role == "superadmin" %}Principal Leaves Awaiting Approval
+        {% endif %}
+    </h3>
+    <div class="table-badge">{{ total_pending }} Pending</div>
+</div>
+
+
+           
             {% if pending_requests %}
             <div style="overflow-x: auto;">
                 <table class="approvals-table">
@@ -2305,7 +2303,7 @@ button.nav-item {
                                             Forwarded by: {{ leave.hod.name }}
                                         </div>
                                         {% endif %}
-                                        
+                                       
                                         <!-- HOD's own leave indicator -->
                                         {% if leave.user.role == "principal" %}
                                             <span style="font-size: 11px; color: #059669; background: #dcfce7; padding: 2px 6px; border-radius: 4px; margin-top: 4px; display: inline-block;">
@@ -2315,7 +2313,7 @@ button.nav-item {
                                     </div>
                                 </div>
                             </td>
-                            
+                           
                             <!-- Leave Type -->
                             <td class="leave-type-cell">
                                 <span class="leave-type-badge {{ leave.leave_type|lower }}">
@@ -2323,12 +2321,12 @@ button.nav-item {
                                     {{ leave.leave_type }}
                                 </span>
                             </td>
-                            
+                           
                             <!-- Dates -->
                             <td class="dates-cell">
                                 <div class="date-range">
                                     <i class="far fa-calendar-alt" style="color: #94a3b8; margin-right: 6px;"></i>
-                                    {{ leave.from_date|date:"M d, Y" }} 
+                                    {{ leave.from_date|date:"M d, Y" }}
                                     <span style="color: #94a3b8; margin: 0 4px;">→</span>
                                     {{ leave.to_date|date:"M d, Y" }}
                                 </div>
@@ -2339,7 +2337,7 @@ button.nav-item {
                                     <i class="far fa-clock"></i> Applied: {{ leave.created_at|date:"M d, Y" }}
                                 </div>
                             </td>
-                            
+                           
                             <!-- Reason -->
                             <td class="reason-cell">
                                 <div class="reason-text">{{ leave.reason|default:"No reason provided"|truncatechars:100 }}</div>
@@ -2349,68 +2347,140 @@ button.nav-item {
                                 </div>
                                 {% endif %}
                             </td>
-                            
-                            <!-- Status -->
-                            <!-- Status -->
-<!-- Status Column -->
+<!-- Status Column - CORRECTED VERSION -->
 <td class="status-cell">
-    <!-- Display current status -->
-    <span class="status-badge 
-        {% if leave.current_status == 'applied' %}pending
-        {% elif leave.current_status == 'viewed_by_hod' %}forwarded  <!-- Changed from pending to forwarded -->
-        {% elif leave.current_status == 'viewed_by_principal' %}forwarded
-        {% elif leave.current_status == 'forwarded' %}forwarded
-        {% elif leave.current_status == 'remarks' %}with-remarks
-        {% elif leave.current_status == 'approved' %}auto-approved
-        {% elif leave.current_status == 'rejected' %}pending{% endif %}">
-        <i class="fas fa-{% if leave.current_status == 'applied' %}clock
-                       {% elif leave.current_status == 'viewed_by_hod' %}eye
-                       {% elif leave.current_status == 'viewed_by_principal' %}eye
-                       {% elif leave.current_status == 'forwarded' %}forward
-                       {% elif leave.current_status == 'remarks' %}comment-dots
-                       {% elif leave.current_status == 'approved' %}check-circle
-                       {% elif leave.current_status == 'rejected' %}times-circle{% endif %}"></i>
-        
-        {% if leave.current_status == 'applied' %}Applied
-        {% elif leave.current_status == 'viewed_by_hod' %}Viewed by HOD
-        {% elif leave.current_status == 'viewed_by_principal' %}Viewed by Principal
-        {% elif leave.current_status == 'forwarded' %}Forwarded to Principal
-        {% elif leave.current_status == 'remarks' %}Forwarded with Remarks
-        {% elif leave.current_status == 'approved' %}Approved by Principal
-        {% elif leave.current_status == 'rejected' %}Rejected by Principal{% endif %}
-    </span>
+    <!-- SUPERADMIN VIEWING PRINCIPAL LEAVES -->
+    {% if user.role == "SUPERADMIN" and leave.user.role == "principal" %}
+        {% if leave.superadmin_action_taken %}
+            {% if leave.superadmin_approved == "approved" %}
+                <span class="status-badge auto-approved">
+                    <i class="fas fa-check-circle"></i>
+                    Approved by Superadmin
+                </span>
+            {% elif leave.superadmin_approved == "rejected" %}
+                <span class="status-badge" style="background: #fee2e2; color: #dc2626; border: 1px solid #fecaca;">
+                    <i class="fas fa-times-circle"></i>
+                    Rejected by Superadmin
+                </span>
+            {% endif %}
+        {% elif leave.superadmin_approved == "pending" %}
+            <span class="status-badge pending">
+                <i class="fas fa-clock"></i>
+                Pending Superadmin
+            </span>
+        {% else %}
+            <span class="status-badge pending">
+                <i class="fas fa-clock"></i>
+                {{ leave.current_status|title }}
+            </span>
+        {% endif %}
     
+    <!-- PRINCIPAL VIEWING THEIR OWN LEAVES (After Superadmin Action) -->
+    {% elif user.role == "PRINCIPAL" and leave.user == user %}
+        {% if leave.superadmin_action_taken %}
+            {% if leave.superadmin_approved == "approved" %}
+                <span class="status-badge auto-approved">
+                    <i class="fas fa-check-circle"></i>
+                    Approved
+                </span>
+            {% elif leave.superadmin_approved == "rejected" %}
+                <span class="status-badge" style="background: #fee2e2; color: #dc2626; border: 1px solid #fecaca;">
+                    <i class="fas fa-times-circle"></i>
+                    Rejected by Superadmin
+                </span>
+            {% endif %}
+        {% elif leave.superadmin_approved == "pending" %}
+            <span class="status-badge pending">
+                <i class="fas fa-clock"></i>
+                Pending Superadmin Approval
+            </span>
+        {% else %}
+            <span class="status-badge pending">
+                <i class="fas fa-clock"></i>
+                {{ leave.current_status|title }}
+            </span>
+        {% endif %}
+    
+    {% else %}
+        <!-- REGULAR STATUS DISPLAY FOR HOD/PRINCIPAL VIEWING OTHER LEAVES -->
+        <span class="status-badge
+            {% if leave.current_status == 'applied' %}pending
+            {% elif leave.current_status == 'viewed_by_hod' %}forwarded
+            {% elif leave.current_status == 'viewed_by_principal' %}forwarded
+            {% elif leave.current_status == 'forwarded' %}forwarded
+            {% elif leave.current_status == 'remarks' %}with-remarks
+            {% elif leave.current_status == 'approved' %}auto-approved
+            {% elif leave.current_status == 'rejected' %}pending{% endif %}">
+            <i class="fas fa-{% if leave.current_status == 'applied' %}clock
+                           {% elif leave.current_status == 'viewed_by_hod' %}eye
+                           {% elif leave.current_status == 'viewed_by_principal' %}eye
+                           {% elif leave.current_status == 'forwarded' %}forward
+                           {% elif leave.current_status == 'remarks' %}comment-dots
+                           {% elif leave.current_status == 'approved' %}check-circle
+                           {% elif leave.current_status == 'rejected' %}times-circle{% endif %}"></i>
+           
+            {% if leave.current_status == 'applied' %}Applied
+            {% elif leave.current_status == 'viewed_by_hod' %}Viewed by HOD
+            {% elif leave.current_status == 'viewed_by_principal' %}Viewed by Principal
+            {% elif leave.current_status == 'forwarded' %}Forwarded to Principal
+            {% elif leave.current_status == 'remarks' %}Forwarded with Remarks
+            {% elif leave.current_status == 'approved' %}Approved
+            {% elif leave.current_status == 'rejected' %}Rejected{% endif %}
+        </span>
+    {% endif %}
+   
+    <!-- Show rejection reason if rejected -->
+    {% if leave.superadmin_approved == "rejected" and leave.rejection_reason %}
+    <div style="font-size: 11px; color: #dc2626; margin-top: 4px; background: #fee2e2; padding: 4px 8px; border-radius: 4px;">
+        "{{ leave.rejection_reason|truncatechars:40 }}"
+    </div>
+    {% endif %}
     <!-- Show HOD remarks if available -->
     {% if leave.hod_remarks and leave.current_status == 'remarks' %}
     <div style="font-size: 11px; color: #1e40af; margin-top: 4px; background: #e8f4fd; padding: 4px 8px; border-radius: 4px;">
         "{{ leave.hod_remarks|truncatechars:40 }}"
     </div>
     {% endif %}
-    
-    <!-- Show rejection reason if rejected -->
-    {% if leave.current_status == 'rejected' and leave.rejection_reason %}
-    <div style="font-size: 11px; color: #dc2626; margin-top: 4px; background: #fee2e2; padding: 4px 8px; border-radius: 4px;">
-        "{{ leave.rejection_reason|truncatechars:40 }}"
-    </div>
-    {% endif %}
 </td>
-                            
-                            
-                            <!-- Actions -->
-                            <!-- Actions -->
-<!-- Actions Column -->
-<!-- Actions Column -->
 <td class="actions-cell">
     <div class="action-buttons">
         <!-- View Button - Always enabled -->
-        <!-- View Button - Always enabled -->
-<a href="{% url 'view_leave_details' leave.id %}" class="btn-view">
-    <i class="fas fa-eye"></i> View
-</a>
+        <a href="{% url 'view_leave_details' leave.id %}" class="btn-view">
+            <i class="fas fa-eye"></i> View
+        </a>
         
+        <!-- SUPERADMIN ACTIONS -->
+<!-- Replace the entire SUPERADMIN ACTIONS section with this: -->
+{% if user.role == "SUPERADMIN" or user.role == "superadmin" %}
+    {% if leave.user.role == "principal" or leave.user.role == "PRINCIPAL" %}
+        {% if leave.superadmin_approved == "pending" and not leave.superadmin_action_taken %}
+            <!-- Pending - show action buttons -->
+            <form action="{% url 'superadmin_approve_leave' leave.id %}" method="POST" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-approve">
+                    <i class="fas fa-check"></i> Approve
+                </button>
+            </form>
+            <button class="btn-reject" onclick="openRejectModal('{{ leave.id }}', 'superadmin')">
+                <i class="fas fa-times"></i> Reject
+            </button>
+        {% else %}
+            <!-- Already processed or not pending -->
+            <span class="action-disabled">
+                <i class="fas fa-check-circle"></i>
+                {% if leave.superadmin_approved == "approved" %}Approved
+                {% elif leave.superadmin_approved == "rejected" %}Rejected
+                {% else %}Not Pending{% endif %}
+            </span>
+        {% endif %}
+    {% else %}
+        <span class="action-disabled">
+            <i class="fas fa-user-slash"></i> Not Principal
+        </span>
+    {% endif %}
         <!-- HOD Actions -->
-        {% if user.role == "hod" %}
-            {% if leave.can_hod_take_action %}  <!-- Check if HOD can take action -->
+        {% elif user.role == "hod" %}
+            {% if leave.can_hod_take_action %}
                 <button class="btn-remarks" onclick="openForwardRemarksModal('{{ leave.id }}')">
                     <i class="fas fa-comment"></i> Forward with Remarks
                 </button>
@@ -2422,7 +2492,6 @@ button.nav-item {
                     </button>
                 </form>
             {% else %}
-                <!-- Disable buttons if HOD already took action -->
                 <span class="action-disabled">
                     <i class="fas fa-check-circle"></i>
                     {% if leave.current_status == 'forwarded' %}Forwarded
@@ -2432,10 +2501,10 @@ button.nav-item {
                     {% else %}Action Taken{% endif %}
                 </span>
             {% endif %}
-        
+       
         <!-- Principal Actions -->
         {% elif user.role == "principal" %}
-            {% if leave.can_principal_take_action %}  <!-- Check if Principal can take action -->
+            {% if leave.can_principal_take_action %}
                 <form action="{% url 'approve_leave' leave.id %}" method="POST" style="display: inline;">
                     {% csrf_token %}
                     <input type="hidden" name="action_type" value="approve">
@@ -2447,7 +2516,6 @@ button.nav-item {
                     <i class="fas fa-times"></i> Reject
                 </button>
             {% else %}
-                <!-- Disable buttons if final decision made -->
                 <span class="action-disabled">
                     <i class="fas fa-check-circle"></i>
                     {% if leave.current_status == 'approved' %}Approved
@@ -2488,7 +2556,7 @@ button.nav-item {
                 {% csrf_token %}
                 <div class="form-group">
                     <label id="rejectModalLabel" for="rejection_reason">Reason for Rejection</label>
-                    <textarea id="rejection_reason" name="rejection_reason" rows="4" required 
+                    <textarea id="rejection_reason" name="rejection_reason" rows="4" required
                                 class="form-control" placeholder="Please specify the reason..."></textarea>
                 </div>
                 <input type="hidden" id="reject_leave_id" name="leave_id" value="">
@@ -2512,7 +2580,7 @@ button.nav-item {
                 {% csrf_token %}
                 <div class="form-group">
                     <label for="hod_remarks">Remarks for Principal</label>
-                    <textarea id="hod_remarks" name="hod_remarks" rows="4" required 
+                    <textarea id="hod_remarks" name="hod_remarks" rows="4" required
                                 class="form-control" placeholder="Add your remarks for the principal..."></textarea>
                 </div>
                 <input type="hidden" id="forward_leave_id" name="leave_id" value="">
@@ -2524,13 +2592,15 @@ button.nav-item {
         </div>
     </div>
 
+    <!-- Add this modal after the forwardRemarksModal (around line 550) -->
+
+
     <!-- JavaScript -->
     <script>
-      // Add to your JavaScript section
 // Modified to prevent status change for Principal
 function markAsViewed(leaveId, userRole) {
     console.log(`Viewing leave ${leaveId} as ${userRole}`);
-    
+   
     // Only make AJAX call for HOD, not for Principal
     if (userRole === 'hod') {
         const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
@@ -2580,16 +2650,16 @@ function closeForwardRemarksModal() {
 // Handle Forward with Remarks form submission
 document.getElementById('forwardRemarksForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    
+   
     const leaveId = document.getElementById('forward_leave_id').value;
     const hodRemarks = document.getElementById('hod_remarks').value;
     const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-    
+   
     if (!hodRemarks.trim()) {
         alert('Please enter remarks before forwarding.');
         return;
     }
-    
+   
     fetch(`/approve-leave/${leaveId}/`, {
         method: 'POST',
         headers: {
@@ -2611,11 +2681,11 @@ document.getElementById('forwardRemarksForm').addEventListener('submit', functio
     });
 });
 
-// Function to open rejection modal (for Principal only)
+// Function to open rejection modal (for Principal and Superadmin)
 function openRejectModal(leaveId, rejector) {
-    // Only allow Principal to reject
-    if (rejector !== 'principal') {
-        alert('Only Principal can reject leaves.');
+    // Only allow Principal or Superadmin to reject
+    if (rejector !== 'principal' && rejector !== 'superadmin') {
+        alert('Only Principal or Superadmin can reject leaves.');
         return;
     }
     
@@ -2623,14 +2693,21 @@ function openRejectModal(leaveId, rejector) {
     document.getElementById('action_type').value = 'reject';
     document.getElementById('rejection_reason').value = '';
     
-    document.getElementById('rejectModalTitle').textContent = 'Reject Leave';
-    document.getElementById('rejectModalLabel').textContent = 'Reason for Rejection';
-    document.getElementById('submitButtonText').textContent = 'Submit Rejection';
+    // Set modal title based on who's rejecting
+    if (rejector === 'superadmin') {
+        document.getElementById('rejectModalTitle').textContent = 'Reject Principal Leave';
+        document.getElementById('rejectModalLabel').textContent = 'Reason for Rejection';
+        document.getElementById('submitButtonText').textContent = 'Submit Rejection';
+    } else {
+        document.getElementById('rejectModalTitle').textContent = 'Reject Leave';
+        document.getElementById('rejectModalLabel').textContent = 'Reason for Rejection';
+        document.getElementById('submitButtonText').textContent = 'Submit Rejection';
+    }
     
     document.getElementById('rejectModal').style.display = 'flex';
 }
 
-// Handle rejection form submission (Principal only)
+// Handle rejection form submission (Principal and Superadmin)
 document.getElementById('rejectForm').addEventListener('submit', function(e) {
     e.preventDefault();
     
@@ -2643,16 +2720,43 @@ document.getElementById('rejectForm').addEventListener('submit', function(e) {
         return;
     }
     
-    fetch(`/reject-leave/${leaveId}/`, {
+    // Determine who is rejecting
+    const userid = '{{ user.userid }}'; // This comes from template context
+    const userRole = '{{ user.role|lower }}'; // This comes from template context
+    
+    let apiUrl = '';
+    let formData = `rejection_reason=${encodeURIComponent(rejectionReason)}`;
+    
+    if (userRole === 'superadmin') {
+        apiUrl = `/superadmin-reject-leave/${leaveId}/`;
+    } else if (userRole === 'principal') {
+        apiUrl = `/reject-leave/${leaveId}/`;
+        formData += `&action_type=reject`;
+    } else {
+        alert('You are not authorized to reject leaves.');
+        return;
+    }
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    submitBtn.disabled = true;
+    
+    fetch(apiUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
             'X-CSRFToken': csrfToken
         },
-        body: `rejection_reason=${encodeURIComponent(rejectionReason)}&action_type=reject`
+        body: formData
     })
     .then(response => response.json())
     .then(data => {
+        // Restore button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
         if (data.status === 'success') {
             if (data.redirect) {
                 window.location.href = data.redirect;
@@ -2664,6 +2768,9 @@ document.getElementById('rejectForm').addEventListener('submit', function(e) {
         }
     })
     .catch(error => {
+        // Restore button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
         console.error('Error:', error);
         alert('An error occurred while submitting the rejection.');
     });
@@ -2675,7 +2782,7 @@ window.onclick = function(event) {
     const rejectModal = document.getElementById('rejectModal');
     const rejectionActionModal = document.getElementById('rejectionActionModal');
     const forwardRemarksModal = document.getElementById('forwardRemarksModal');
-    
+   
     if (event.target === passwordModal) closeModal();
     if (event.target === rejectModal) closeRejectModal();
     if (event.target === rejectionActionModal) closeRejectionActionModal();
@@ -2713,16 +2820,16 @@ function closeCancelModal() {
 function confirmCancelLeave() {
     const leaveId = document.getElementById('cancelLeaveId').value;
     const csrfToken = getCSRFToken();
-    
+   
     console.log('Attempting to cancel leave ID:', leaveId);
     console.log('CSRF Token present:', !!csrfToken);
-    
+   
     // Show loading state
     const confirmBtn = document.querySelector('#cancelModal .btn-warning');
     const originalText = confirmBtn.innerHTML;
     confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
     confirmBtn.disabled = true;
-    
+   
     fetch(`/cancel-leave/${leaveId}/`, {
         method: 'POST',
         headers: {
@@ -2733,13 +2840,13 @@ function confirmCancelLeave() {
     })
     .then(response => {
         console.log('Response status:', response.status);
-        
+       
         if (response.status === 401) {
             return response.json().then(data => {
                 throw new Error('SESSION_EXPIRED: ' + (data.message || 'Session expired'));
             });
         }
-        
+       
         if (!response.ok) {
             throw new Error('HTTP error: ' + response.status);
         }
@@ -2747,11 +2854,11 @@ function confirmCancelLeave() {
     })
     .then(data => {
         console.log('Response data:', data);
-        
+       
         // Restore button state
         confirmBtn.innerHTML = originalText;
         confirmBtn.disabled = false;
-        
+       
         if (data.status === 'success') {
             const leaveCard = document.querySelector(`.faculty-leave-card[data-leave-id="${leaveId}"]`);
             if (leaveCard) {
@@ -2759,16 +2866,16 @@ function confirmCancelLeave() {
                 leaveCard.style.transition = 'opacity 0.5s ease';
                 setTimeout(() => {
                     leaveCard.remove();
-                    
+                   
                     const leaveContainer = document.querySelector('.faculty-leaves-container');
                     const leaveCards = leaveContainer.querySelectorAll('.faculty-leave-card');
-                    
+                   
                     if (leaveCards.length === 0) {
                         showEmptyState();
                     }
                 }, 500);
             }
-            
+           
             closeCancelModal();
             showNotification('Leave application has been cancelled successfully.', 'success');
         } else {
@@ -2777,10 +2884,10 @@ function confirmCancelLeave() {
     })
     .catch(error => {
         console.error('Error:', error);
-        
+       
         confirmBtn.innerHTML = originalText;
         confirmBtn.disabled = false;
-        
+       
         if (error.message.includes('SESSION_EXPIRED')) {
             showNotification('Your session has expired. Please log in again.', 'error', true);
         } else {
@@ -2795,7 +2902,7 @@ function getCSRFToken() {
     if (csrfToken) {
         return csrfToken.value;
     }
-    
+   
     const name = 'csrftoken';
     let cookieValue = null;
     if (document.cookie && document.cookie !== '') {
@@ -2826,7 +2933,7 @@ function showNotification(message, type = 'info', reload = false) {
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         animation: slideIn 0.3s ease;
     `;
-    
+   
     if (type === 'error') {
         notification.style.backgroundColor = '#dc3545';
     } else if (type === 'success') {
@@ -2834,10 +2941,10 @@ function showNotification(message, type = 'info', reload = false) {
     } else {
         notification.style.backgroundColor = '#17a2b8';
     }
-    
+   
     notification.textContent = message;
     document.body.appendChild(notification);
-    
+   
     setTimeout(() => {
         notification.style.animation = 'slideOut 0.3s ease';
         setTimeout(() => {
@@ -2905,7 +3012,7 @@ function keepSessionAlive() {
 function handleRejectionAction(action) {
     const leaveId = document.getElementById('rejectedLeaveId').value;
     const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-    
+   
     fetch(`/handle-rejection/${leaveId}/`, {
         method: 'POST',
         headers: {
@@ -2935,23 +3042,23 @@ function handleRejectionAction(action) {
 
 function showRejectionActionModal(leaveId, fromDate, toDate, rejectionReason, rejectedBy) {
     console.log('Showing rejection modal for leave:', leaveId);
-    
+   
     document.getElementById('rejectedLeaveId').value = leaveId;
     document.getElementById('rejectedFromDate').textContent = fromDate;
     document.getElementById('rejectedToDate').textContent = toDate;
-    
+   
     if (rejectionReason && rejectionReason !== 'None') {
         document.getElementById('rejectionReason').textContent = rejectionReason;
     } else {
         document.getElementById('rejectionReason').textContent = 'No reason provided';
     }
-    
+   
     if (rejectedBy && rejectedBy !== 'None') {
         document.getElementById('rejectedBy').textContent = rejectedBy;
     } else {
         document.getElementById('rejectedBy').textContent = 'Unknown';
     }
-    
+   
     var modal = document.getElementById('rejectionActionModal');
     modal.style.display = 'flex';
 }
@@ -2980,7 +3087,7 @@ function showRejectionDetails(rejectionReason, rejectedBy) {
             </button>
         </div>
     `;
-    
+   
     document.body.appendChild(modal);
 }
 
@@ -2995,7 +3102,7 @@ function closeRejectionDetailsModal() {
 // Check if there are rejected leaves that need action when page loads
 document.addEventListener('DOMContentLoaded', function() {
     console.log('DOM loaded, checking for rejected leave info');
-    
+   
     {% if rejected_leave_info %}
         console.log('Rejected leave info found in template:', {
             leave_id: '{{ rejected_leave_info.leave_id }}',
@@ -3004,7 +3111,7 @@ document.addEventListener('DOMContentLoaded', function() {
             rejection_reason: '{{ rejected_leave_info.rejection_reason }}',
             rejected_by: '{{ rejected_leave_info.rejected_by }}'
         });
-        
+       
         {% if rejected_leave_info.leave_id and rejected_leave_info.from_date and rejected_leave_info.to_date %}
             console.log('All required fields present, calling showRejectionActionModal');
             showRejectionActionModal(
@@ -3018,7 +3125,7 @@ document.addEventListener('DOMContentLoaded', function() {
     {% else %}
         console.log('No rejected_leave_info found in template context');
     {% endif %}
-    
+   
     // Start session keep-alive
     keepSessionAlive();
 });
@@ -3047,7 +3154,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const today = new Date().toISOString().split('T')[0];
     const startDateInput = document.getElementById('startDate');
     const endDateInput = document.getElementById('endDate');
-    
+   
     if (startDateInput) startDateInput.value = today;
     if (endDateInput) endDateInput.value = today;
 });
@@ -3062,14 +3169,14 @@ function closeLogoutModal() {
         function filterTable(filterType) {
     const rows = document.querySelectorAll('.approvals-table tbody tr');
     const filterButtons = document.querySelectorAll('.filter-btn');
-    
+   
     // Update active filter button
     filterButtons.forEach(btn => btn.classList.remove('active'));
     event.target.classList.add('active');
-    
+   
     rows.forEach(row => {
         const status = row.getAttribute('data-status');
-        
+       
         switch(filterType) {
             case 'all':
                 row.style.display = '';
@@ -3089,7 +3196,7 @@ function closeLogoutModal() {
         }
     });
 }
-        
+       
         // Add row hover effects
         document.addEventListener('DOMContentLoaded', function() {
             const rows = document.querySelectorAll('.approvals-table tbody tr');
@@ -3098,7 +3205,7 @@ function closeLogoutModal() {
                     this.style.transition = 'all 0.3s ease';
                 });
             });
-            
+           
             // Auto-refresh every 30 seconds
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
@@ -3106,25 +3213,11 @@ function closeLogoutModal() {
                 }
             }, 30000);
         });
-        
+       
         // Add your existing JavaScript functions here
         // (openModal, closeModal, openRejectModal, etc.)
-        
-        function openRejectModal(leaveId, rejector) {
-            if (rejector !== 'principal') {
-                alert('Only Principal can reject leaves.');
-                return;
-            }
-            
-            document.getElementById('reject_leave_id').value = leaveId;
-            document.getElementById('rejection_reason').value = '';
-            document.getElementById('rejectModalTitle').textContent = 'Reject Leave';
-            document.getElementById('rejectModalLabel').textContent = 'Reason for Rejection';
-            document.getElementById('submitButtonText').textContent = 'Submit Rejection';
-            
-            document.getElementById('rejectModal').style.display = 'flex';
-        }
-
+       
+       
         function closeRejectModal() {
             document.getElementById('rejectModal').style.display = 'none';
         }
@@ -3142,16 +3235,16 @@ function closeLogoutModal() {
         // Form submission for forward with remarks
         document.getElementById('forwardRemarksForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
+           
             const leaveId = document.getElementById('forward_leave_id').value;
             const hodRemarks = document.getElementById('hod_remarks').value;
             const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-            
+           
             if (!hodRemarks.trim()) {
                 alert('Please enter remarks before forwarding.');
                 return;
             }
-            
+           
             fetch(`/approve-leave/${leaveId}/`, {
                 method: 'POST',
                 headers: {
@@ -3172,45 +3265,8 @@ function closeLogoutModal() {
                 alert('An error occurred while forwarding with remarks.');
             });
         });
+        // Add these functions after the existing JavaScript functions
 
-        // Form submission for rejection (principal)
-        document.getElementById('rejectForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const leaveId = document.getElementById('reject_leave_id').value;
-            const rejectionReason = document.getElementById('rejection_reason').value;
-            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-            
-            if (!rejectionReason.trim()) {
-                alert('Please enter a rejection reason.');
-                return;
-            }
-            
-            fetch(`/reject-leave/${leaveId}/`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'X-CSRFToken': csrfToken
-                },
-                body: `rejection_reason=${encodeURIComponent(rejectionReason)}&action_type=reject`
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    if (data.redirect) {
-                        window.location.href = data.redirect;
-                    } else {
-                        window.location.reload();
-                    }
-                } else {
-                    alert('Error: ' + data.message);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('An error occurred while submitting the rejection.');
-            });
-        });
     </script>
 </body>
 </html>
