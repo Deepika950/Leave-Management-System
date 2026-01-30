@@ -851,447 +851,116 @@
     0% { transform: translateX(0); }
     100% { transform: translateX(5px); }
 }
-/* ========== RESPONSIVE DESIGN FOR ALL DEVICES ========== */
 
-/* Large laptops (1200px and below) */
+
+/* ===================== RESPONSIVE CSS ===================== */
+
+/* LARGE LAPTOPS / SMALL DESKTOPS */
 @media (max-width: 1200px) {
-    .summary-cards {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 15px;
-    }
-    
-    .summary-card[style*="grid-column"] {
-        grid-column: span 2 !important;
-    }
-    
-    .departments-grid {
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important;
-    }
-}
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-/* Tablets and small laptops (992px and below) */
-@media (max-width: 992px) {
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-        padding: 20px;
-    }
-    
-    .reports-container {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    
-    .sidebar {
-        order: 2;
-    }
-    
-    .main-content {
-        order: 1;
-    }
-    
-    .user-info {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-    
-    .page-title {
-        font-size: 24px;
-    }
-}
-
-/* Tablets in portrait (768px and below) */
-@media (max-width: 768px) {
-    body {
-        padding: 15px;
-    }
-    
-    .summary-cards {
-        grid-template-columns: 1fr !important;
-        gap: 12px;
-    }
-    
-    .summary-card {
-        min-height: 120px;
-        padding: 15px;
-    }
-    
-    .summary-card[style*="grid-column"] {
-        grid-column: span 1 !important;
-    }
-    
-    /* Make table horizontally scrollable */
-    .faculty-table-container {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        border: 1px solid var(--divider);
-        border-radius: 8px;
-    }
-    
-    .faculty-table {
-        min-width: 900px; /* Allows horizontal scrolling */
-    }
-    
-    .faculty-table th,
-    .faculty-table td {
-        padding: 12px 10px;
-        font-size: 13px;
-    }
-    
-    .departments-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
-        gap: 10px;
-    }
-    
-    .dept-card {
-        padding: 10px;
-        font-size: 11px !important;
-    }
-    
-    .modal-content {
-        width: 95%;
-        max-height: 90vh;
-        margin: 10px;
-    }
-}
-
-/* Mobile devices (576px and below) */
-@media (max-width: 576px) {
-    body {
-        padding: 10px;
-    }
-    
-    .container {
-        padding: 0 5px;
-    }
-    
-    .header {
-        padding: 15px;
-    }
-    
-    .page-title {
-        font-size: 20px;
-        flex-wrap: wrap;
-    }
-    
-    .back-button {
-        width: 100%;
-        justify-content: center;
-        margin-top: 5px;
-    }
-    
-    .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-    
-    .summary-card {
-        padding: 12px;
-        min-height: 110px;
-    }
-    
-    .summary-value {
-        font-size: 22px;
-    }
-    
-    .summary-label {
-        font-size: 13px;
-    }
-    
-    .action-buttons {
-        flex-direction: column;
-    }
-    
-    .action-buttons .btn {
-        width: 100%;
-    }
-    
-    .search-input {
-        padding: 12px 35px 12px 12px;
-        font-size: 16px; /* Prevents iOS zoom */
-    }
-}
-
-/* Small mobile devices (480px and below) */
-@media (max-width: 480px) {
-    .user-info {
-        flex-direction: column;
-        width: 100%;
-    }
-    
-    .user-info span {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .departments-grid {
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important;
-        gap: 8px;
-    }
-    
-    .faculty-table th,
-    .faculty-table td {
-        padding: 10px 8px;
-        font-size: 12px;
-    }
-    
-    .role-badge, .gender-badge, .status-badge {
-        padding: 4px 8px;
-        font-size: 11px;
-        min-width: 60px;
-    }
-    
-    .btn-sm {
-        padding: 6px 10px;
-        font-size: 12px;
-    }
-    
-    /* Hide less important columns on very small screens */
-    .faculty-table th:nth-child(3),  /* Role */
-    .faculty-table td:nth-child(3),
-    .faculty-table th:nth-child(6),  /* Some leave type column */
-    .faculty-table td:nth-child(6),
-    .faculty-table th:nth-child(9),  /* LOP column */
-    .faculty-table td:nth-child(9) {
-        display: none;
-    }
-}
-
-/* Touch device optimizations */
-@media (hover: none) and (pointer: coarse) {
-    /* Make touch targets larger */
-    .btn, .page-btn, .modal-close, .checkbox-label {
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-    }
-    
-    .checkbox-label {
-        padding: 10px 0;
-    }
-    
-    .checkbox-label input[type="checkbox"] {
-        width: 24px;
-        height: 24px;
-    }
-    
-    .filter-select, .filter-input, .search-input {
-        min-height: 44px;
-        font-size: 16px;
-    }
-    
-    .table-row {
-        min-height: 50px;
-    }
-    
-    /* Increase spacing for touch */
-    .summary-cards {
-        gap: 15px;
-    }
-    
-    .departments-grid {
-        gap: 12px;
-    }
-}
-/* -------- SMALL LAPTOP / LARGE TABLET -------- */
-@media (max-width: 1200px) {
-
-    .reports-container {
-        grid-template-columns: 240px 1fr;
-    }
-
-    .summary-cards {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .faculty-table th,
-    .faculty-table td {
-        padding: 12px;
-        font-size: 13px;
-    }
+  .reports-container {
+    grid-template-columns: 250px 1fr;
+  }
 }
 
 
-/* -------- TABLET -------- */
+/* TABLETS */
 @media (max-width: 992px) {
 
-    .reports-container {
-        grid-template-columns: 1fr;
-    }
+  .reports-container {
+    grid-template-columns: 1fr;
+  }
 
-    .sidebar {
-        order: 2;
-        width: 100%;
-    }
+  .sidebar {
+    order: 2;
+  }
 
-    .main-content {
-        order: 1;
-        width: 100%;
-    }
+  .main-content {
+    order: 1;
+  }
 
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .summary-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
 
-    .faculty-table {
-        width: 100%;
-        table-layout: fixed;
-        word-wrap: break-word;
-    }
-
-    .faculty-table th,
-    .faculty-table td {
-        font-size: 13px;
-        padding: 10px;
-    }
+  .faculty-table-container {
+    overflow-x: auto;
+  }
 }
 
 
-/* -------- MOBILE -------- */
+/* MOBILE PHONES */
 @media (max-width: 768px) {
 
-    body {
-        padding: 12px;
-    }
+  body {
+    padding: 12px;
+  }
 
-    .container {
-        padding: 0;
-    }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-    .page-title {
-        font-size: 20px;
-        flex-wrap: wrap;
-    }
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
 
-    .back-button {
-        width: 100%;
-        justify-content: center;
-    }
+  .back-button {
+    width: 100%;
+    justify-content: center;
+  }
 
-    .user-info {
-        flex-direction: column;
-        gap: 8px;
-        width: 100%;
-    }
+  .page-title {
+    font-size: 20px;
+  }
 
-    .summary-cards {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
+  .faculty-table th,
+  .faculty-table td {
+    font-size: 12px;
+    padding: 8px;
+  }
 
-    .summary-card {
-        min-height: 110px;
-        padding: 14px;
-    }
-
-    .faculty-card {
-        padding: 15px;
-    }
-
-    .faculty-table {
-        table-layout: fixed;
-        width: 100%;
-    }
-
-    .faculty-table th,
-    .faculty-table td {
-        font-size: 12px;
-        padding: 8px;
-        white-space: normal;
-        word-break: break-word;
-    }
-
-    /* Reduce less important columns automatically */
-    .faculty-table th:nth-child(6),
-    .faculty-table td:nth-child(6),
-    .faculty-table th:nth-child(7),
-    .faculty-table td:nth-child(7) {
-        display: none;
-    }
-
-    .btn,
-    .page-btn {
-        width: 100%;
-        min-height: 44px;
-    }
-
-    .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
+  .faculty-table {
+    min-width: 850px;
+  }
 }
 
 
-/* -------- VERY SMALL PHONES -------- */
+/* SMALL PHONES */
 @media (max-width: 480px) {
 
-    .header {
-        text-align: center;
-        align-items: center;
-    }
+  .page-title {
+    font-size: 18px;
+  }
 
-    .page-title {
-        justify-content: center;
-        font-size: 18px;
-    }
+  .summary-value {
+    font-size: 20px;
+  }
 
-    .summary-value {
-        font-size: 20px;
-    }
+  .role-badge,
+  .status-badge,
+  .gender-badge {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
 
-    .summary-label {
-        font-size: 12px;
-    }
-
-    .role-badge,
-    .status-badge,
-    .gender-badge {
-        font-size: 10px;
-        padding: 4px 6px;
-        min-width: auto;
-    }
-
-    /* Hide more columns on very small screens */
-    .faculty-table th:nth-child(3),
-    .faculty-table td:nth-child(3),
-    .faculty-table th:nth-child(8),
-    .faculty-table td:nth-child(8) {
-        display: none;
-    }
+  /* Hide less-important columns */
+  .faculty-table th:nth-child(3),
+  .faculty-table td:nth-child(3),
+  .faculty-table th:nth-child(8),
+  .faculty-table td:nth-child(8) {
+    display: none;
+  }
 }
 
-
-/* -------- TOUCH DEVICE OPTIMIZATION -------- */
-@media (hover: none) and (pointer: coarse) {
-
-    .btn,
-    .page-btn,
-    .checkbox-label,
-    .modal-close {
-        min-height: 44px;
-    }
-
-    .filter-select,
-    .filter-input,
-    .search-input {
-        min-height: 44px;
-        font-size: 16px;
-    }
-
-    .summary-cards {
-        gap: 14px;
-    }
-}
 
     </style>
 </head>

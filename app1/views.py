@@ -35,7 +35,10 @@ import json
 import os
 import pytz
 from django.core.serializers.json import DjangoJSONEncoder
-
+from django.db.models.functions import TruncMonth, ExtractYear
+from django.db.models import F
+from django.db import transaction
+import pandas as pd
 def validate_leave_application(user, leave_type_obj, from_date, to_date, no_of_days_applied):
     """
     Validate leave application based on leave type conditions
@@ -180,7 +183,6 @@ def index_view(request):
 
 # SIMPLE SUPER ADMIN DASHBOARD
 # In your views.py, update the superadmin_dashboard_view function:
-from django.db.models.functions import TruncMonth, ExtractYear
 def superadmin_dashboard_view(request):
     userid = request.session.get("userid")
     if not userid:
@@ -220,61 +222,59 @@ def superadmin_dashboard_view(request):
                 current_status__in=['approved', 'auto_approved']
             ).count()
         
-        # 3. Department-wise Leave Count
-        # Get department names from Department model
-        departments = Department.objects.filter(is_active=True).order_by('name')
+        # 3. Department-wise Leave Count - FIXED TO SHOW ALL DEPARTMENTS
+        all_departments = Department.objects.filter(is_active=True).order_by('name')
         department_leave_counts = {}
+        department_short_names = {}
 
-        for dept in departments:
+        for dept in all_departments:
             dept_users = UserDetail.objects.filter(department=dept)
             dept_leaves = all_leaves.filter(
                 user__in=dept_users,
                 current_status__in=['approved', 'auto_approved']
             ).count()
-            if dept_leaves > 0:  # Only include departments with leaves
-                department_leave_counts[dept.name] = dept_leaves
+            
+            # Always include all departments, even with 0 leaves
+            department_leave_counts[dept.short_name if dept.short_name else dept.name] = dept_leaves
+            
+            # Store department info
+            department_short_names[dept.id] = dept.short_name if dept.short_name else dept.name
         
-        # 4. Monthly Trend (last 6 months)
-        six_months_ago = timezone.now() - timedelta(days=180)
-        monthly_trend = LeaveRequest.objects.filter(
-            created_at__gte=six_months_ago,
-            current_status__in=['approved', 'auto_approved']
-        ).annotate(
-            month=TruncMonth('created_at')
-        ).values('month').annotate(
-            count=Count('id')
-        ).order_by('month')
-        
-        # Format monthly trend for chart
-        monthly_data = []
-        for item in monthly_trend:
-            monthly_data.append({
-                'month': item['month'].strftime('%b %Y'),
-                'count': item['count']
-            })
-        
-        # 5. Top 10 Users with Most Leaves
-        top_users_leaves = LeaveRequest.objects.filter(
-            current_status__in=['approved', 'auto_approved']
-        ).values(
-            'user__name', 'user__userid', 'user__department'
-        ).annotate(
-            total_leaves=Count('id'),
-            total_days=Sum('no_of_days')
-        ).order_by('-total_days')[:10]
-        
-        # 6. Gender-wise Distribution
+        # In superadmin_dashboard_view function, replace these sections:
+
+        # 6. Gender-wise Distribution - FIXED: Count actual users, not leaves
         gender_distribution = {
-            'Male': all_leaves.filter(user__gender='Male', current_status__in=['approved', 'auto_approved']).count(),
-            'Female': all_leaves.filter(user__gender='Female', current_status__in=['approved', 'auto_approved']).count(),
+            'Male': UserDetail.objects.filter(gender='Male').exclude(role__iexact='superadmin').count(),
+            'Female': UserDetail.objects.filter(gender='Female').exclude(role__iexact='superadmin').count(),
         }
-        
-        # 7. Role-wise Distribution
+
+        # 7. Role-wise Distribution - FIXED: Count actual users, include clerk as faculty
+        total_faculty_with_clerk = UserDetail.objects.filter(
+            Q(role='faculty') | Q(role='clerk')
+        ).exclude(role__iexact='superadmin').count()
+
+        total_hods = UserDetail.objects.filter(role='hod').exclude(role__iexact='superadmin').count()
+        total_principals = UserDetail.objects.filter(role='principal').exclude(role__iexact='superadmin').count()
+
         role_distribution = {
-            'Faculty': all_leaves.filter(user__role='faculty', current_status__in=['approved', 'auto_approved']).count(),
-            'HOD': all_leaves.filter(user__role='hod', current_status__in=['approved', 'auto_approved']).count(),
-            'Principal': all_leaves.filter(user__role='principal', current_status__in=['approved', 'auto_approved']).count(),
+            'Faculty': total_faculty_with_clerk,
+            'HOD': total_hods,
+            'Principal': total_principals,
         }
+        # Get current year and month for context
+        current_year = timezone.now().year
+        current_month = timezone.now().month
+
+        # For Quick Stats - add year context
+        leaves_this_year = all_leaves.filter(
+            from_date__year=current_year,
+            current_status__in=['approved', 'auto_approved']
+        ).count()
+        # Update total_faculty variable to include clerks
+        total_faculty = total_faculty_with_clerk  # This will be used in other calculations
+
+        # Also fix the earlier total_faculty calculation (remove or comment the old one):
+        # total_faculty = UserDetail.objects.filter(role="faculty").count()  # OLD - remove this
         
         # 8. Average Leaves per User
         avg_leaves_per_user = 0
@@ -327,6 +327,24 @@ def superadmin_dashboard_view(request):
                 ).count(),
             }
         
+        # ========== NEW CALCULATIONS ==========
+        # Calculate today's leaves
+        today = timezone.now().date()
+        today_leaves_count = all_leaves.filter(from_date=today).count()
+
+        # Calculate rejection rate
+        total_leaves_count = all_leaves.count()
+        rejection_rate = 0
+        if total_leaves_count > 0:
+            rejection_rate = (status_distribution['rejected'] / total_leaves_count) * 100
+
+        # Calculate average leaves per faculty
+        avg_leaves_per_faculty = 0
+        if total_faculty > 0 and 'Faculty' in role_distribution:
+            avg_leaves_per_faculty = role_distribution['Faculty'] / total_faculty
+        
+        # ========== END NEW CALCULATIONS ==========
+        
         # Find most common leave type
         max_leave_type = None
         if leave_type_distribution:
@@ -345,8 +363,6 @@ def superadmin_dashboard_view(request):
             'leave_type_data': list(leave_type_distribution.values()),
             'department_labels': list(department_leave_counts.keys()),
             'department_data': list(department_leave_counts.values()),
-            'monthly_labels': [item['month'] for item in monthly_data],
-            'monthly_data': [item['count'] for item in monthly_data],
             'gender_labels': list(gender_distribution.keys()),
             'gender_data': list(gender_distribution.values()),
             'role_labels': list(role_distribution.keys()),
@@ -384,8 +400,7 @@ def superadmin_dashboard_view(request):
             "total_hods": total_hods,
             "total_principals": total_principals,
             "total_faculty": total_faculty,
-            "chart_data_json": json.dumps(chart_data),  # Convert to JSON for JavaScript
-            "top_users_leaves": top_users_leaves,
+            "chart_data_json": json.dumps(chart_data, cls=DjangoJSONEncoder),
             "avg_leaves_per_user": avg_leaves_per_user,
             "el_stats": el_stats,
             "recent_activity": recent_activity,
@@ -394,14 +409,20 @@ def superadmin_dashboard_view(request):
             "department_leave_counts": department_leave_counts,
             "max_leave_type": max_leave_type,
             "pending_principal_leaves": pending_principal_leaves,
-            "principal_leaves": principal_leaves,  # This will be an empty list if no leaves
+            "principal_leaves": principal_leaves,
+            "now": timezone.now(),
+            "today_leaves_count": today_leaves_count,  # ADD THIS
+            "rejection_rate": round(rejection_rate, 1),  # ADD THIS
+            "avg_leaves_per_faculty": round(avg_leaves_per_faculty, 1),  # ADD THIS
+            "current_year": current_year,
+            "current_month": current_month,
+            "leaves_this_year": leaves_this_year,
         })
         
     except UserDetail.DoesNotExist:
         return redirect("login")
     
-from django.db.models import F
-from django.db import transaction
+
 
 @require_POST
 def superadmin_approve_leave(request, leave_id):
@@ -600,34 +621,185 @@ def logout_view(request):
     return redirect('login')  # Or wherever you want to redirect after logout
 
 def signup_view(request):
-    # Get all active departments and designations for the form
     departments = Department.objects.filter(is_active=True).order_by('name')
     designations = Designation.objects.filter(is_active=True).order_by('name')
+    
     if request.method == "POST":
+        # Check if it's an import request - FIXED VERSION
+        if 'import_excel' in request.FILES:
+            excel_file = request.FILES['import_excel']
+            
+            # DEBUG: Print file info
+            print(f"Excel file received: {excel_file.name}, Size: {excel_file.size}")
+            
+            try:
+                # Read the Excel file
+                df = pd.read_excel(excel_file)
+                
+                # DEBUG: Print DataFrame info
+                print(f"Excel columns: {list(df.columns)}")
+                print(f"Excel shape: {df.shape}")
+                print(f"First few rows:\n{df.head()}")
+                
+                # Check required columns
+                required_columns = ['userid', 'name', 'role']
+                missing_columns = [col for col in required_columns if col not in df.columns]
+                
+                if missing_columns:
+                    messages.error(request, f"Excel file must contain these columns: {', '.join(missing_columns)}")
+                    return render(request, "signup.html", {
+                        "departments": departments,
+                        "designations": designations
+                    })
+                
+                # Process each row
+                success_count = 0
+                error_rows = []
+                
+                with transaction.atomic():
+                    for index, row in df.iterrows():
+                        try:
+                            userid = str(row['userid']).strip()
+                            name = str(row['name']).strip()
+                            role = str(row['role']).strip().lower()
+                            
+                            # Validate userid - ensure it's not empty
+                            if not userid or userid.lower() in ['', 'nan', 'none']:
+                                error_rows.append(f"Row {index+2}: User ID is empty")
+                                continue
+                                
+                            # Validate name
+                            if not name or name.lower() in ['', 'nan', 'none']:
+                                error_rows.append(f"Row {index+2}: Name is empty")
+                                continue
+                                
+                            # Validate role
+                            valid_roles = ['principal', 'hod', 'faculty', 'clerk' ,'staff']
+                            if not role or role.lower() in ['', 'nan', 'none']:
+                                error_rows.append(f"Row {index+2}: Role is empty")
+                                continue
+                                
+                            if role not in valid_roles:
+                                error_rows.append(f"Row {index+2}: Invalid role '{role}' - must be one of {', '.join(valid_roles)}")
+                                continue
+                            
+                            # Check if user already exists
+                            if UserDetail.objects.filter(userid=userid).exists():
+                                error_rows.append(f"Row {index+2}: User ID {userid} already exists")
+                                continue
+                            
+                            # Create user with hashed password (default password = userid)
+                            hashed_password = make_password(userid)
+                            user = UserDetail.objects.create(
+                                userid=userid,
+                                name=name,
+                                role=role,
+                                password=hashed_password
+                            )
+                            
+                            # Optional: Add department if present in Excel
+                            if 'department' in df.columns:
+                                dept_name = str(row['department']).strip()
+                                if dept_name and dept_name.lower() not in ['', 'nan', 'none']:
+                                    try:
+                                        # Try exact match first, then case-insensitive
+                                        department = Department.objects.filter(
+                                            is_active=True
+                                        ).filter(
+                                            Q(name__iexact=dept_name) | 
+                                            Q(short_name__iexact=dept_name) |
+                                            Q(code__iexact=dept_name)
+                                        ).first()
+                                        
+                                        if department:
+                                            user.department = department
+                                        else:
+                                            # Department doesn't exist - log but continue
+                                            error_rows.append(f"Row {index+2}: Department '{dept_name}' not found - user created without department")
+                                    except Exception as e:
+                                        print(f"Error setting department for row {index+2}: {e}")
+                            
+                            # Optional: Add designation if present in Excel
+                            if 'designation' in df.columns:
+                                desig_name = str(row['designation']).strip()
+                                if desig_name and desig_name.lower() not in ['', 'nan', 'none']:
+                                    try:
+                                        # Try exact match first, then case-insensitive
+                                        designation = Designation.objects.filter(
+                                            is_active=True
+                                        ).filter(
+                                            Q(name__iexact=desig_name)
+                                        ).first()
+                                        
+                                        if designation:
+                                            user.designation = designation
+                                        else:
+                                            # Designation doesn't exist - log but continue
+                                            error_rows.append(f"Row {index+2}: Designation '{desig_name}' not found - user created without designation")
+                                    except Exception as e:
+                                        print(f"Error setting designation for row {index+2}: {e}")
+                            
+                            user.save()
+                            success_count += 1
+                            print(f"Successfully created user: {userid} - {name}")
+                            
+                        except Exception as e:
+                            error_msg = f"Row {index+2}: Error - {str(e)}"
+                            error_rows.append(error_msg)
+                            print(f"Error in row {index+2}: {e}")
+                            continue
+                
+                # Show success/error messages
+                if success_count > 0:
+                    messages.success(request, f"Successfully imported {success_count} users")
+                
+                if error_rows:
+                    # Show first 5 errors in message, rest in debug
+                    display_errors = error_rows[:5]
+                    error_message = f"Some errors occurred: " + ", ".join(display_errors)
+                    if len(error_rows) > 5:
+                        error_message += f" ... and {len(error_rows) - 5} more errors"
+                    messages.warning(request, error_message)
+                    
+                    # Print all errors to console for debugging
+                    print("All errors during import:")
+                    for err in error_rows:
+                        print(f"  - {err}")
+                    
+            except Exception as e:
+                error_msg = f"Error reading Excel file: {str(e)}"
+                messages.error(request, error_msg)
+                print(f"Excel read error: {e}")
+            
+            return render(request, "signup.html", {
+                "departments": departments,
+                "designations": designations
+            })
+        
+        # Original single user signup code
         userid = request.POST.get("userid")
         name = request.POST.get("name")
         role = request.POST.get("role")
-        # Get selected department and designation
         department_id = request.POST.get("department")
         designation_id = request.POST.get("designation")
+        
         if UserDetail.objects.filter(userid=userid).exists():
             messages.error(request, "User ID already exists")
         else:
-            hashed_password = make_password(userid)  # default password = userid, hashed
+            hashed_password = make_password(userid)
             user = UserDetail.objects.create(
                 userid=userid,
                 name=name,
                 role=role,
                 password=hashed_password
             )
-             # Set department if selected
+            
             if department_id:
                 try:
                     user.department = Department.objects.get(id=department_id)
                 except Department.DoesNotExist:
                     pass
             
-            # Set designation if selected
             if designation_id:
                 try:
                     user.designation = Designation.objects.get(id=designation_id)
@@ -637,6 +809,7 @@ def signup_view(request):
             user.save()
             messages.success(request, "User registered successfully")
             return redirect("dashboard")
+    
     return render(request, "signup.html", {
         "departments": departments,
         "designations": designations

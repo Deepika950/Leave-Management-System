@@ -1625,7 +1625,62 @@ table td, table th {
         grid-template-columns: 1fr;
     }
 }
+/* Add these CSS styles at the end of your <style> section */
 
+/* Animation for cards */
+.card, .chart-container, .quick-stats > div {
+    transition: all 0.3s ease !important;
+}
+
+/* Pulse animation for stats */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.highlight-stat {
+    animation: pulse 2s infinite;
+}
+
+/* Gradient text for headers */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Responsive adjustments for charts */
+@media (max-width: 1200px) {
+    .charts-grid .chart-container {
+        grid-column: span 1 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .summary-cards {
+        grid-template-columns: 1fr 1fr !important;
+    }
+    
+    .quick-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-cards {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .chart-container {
+        padding: 15px !important;
+    }
+}
   </style>
 </head>
 <body>
@@ -1760,107 +1815,235 @@ table td, table th {
       </div>
     </div>
 
-    <!-- Summary Cards -->
-    <div class="summary-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
-        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px;">
-            <h3 style="margin: 0; font-size: 14px; opacity: 0.9;">Total Users</h3>
-            <p style="font-size: 32px; font-weight: bold; margin: 10px 0;">{{ total_users }}</p>
-            <div style="display: flex; justify-content: space-between; font-size: 12px;">
-                <span>HODs: {{ total_hods }}</span>
-                <span>Principals: {{ total_principals }}</span>
-                <span>Faculty: {{ total_faculty }}</span>
+    <!-- Replace the entire Summary Cards section with this: -->
+<div class="summary-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <!-- Total Users Card -->
+    <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 120px; height: 120px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: -30px; right: -30px; width: 80px; height: 80px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+        <h3 style="margin: 0; font-size: 14px; opacity: 0.9; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-users" style="font-size: 16px;"></i> Total Users
+        </h3>
+        <p style="font-size: 42px; font-weight: 800; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">{{ total_users }}</p>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; background: rgba(255,255,255,0.15); padding: 8px 12px; border-radius: 8px;">
+            <span>HODs: <strong>{{ total_hods }}</strong></span>
+            <span>Principals: <strong>{{ total_principals }}</strong></span>
+            <span>Faculty: <strong>{{ total_faculty }}</strong></span>
+        </div>
+    </div>
+    
+    <!-- Avg Leaves/User Card -->
+    <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 120px; height: 120px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+        <h3 style="margin: 0; font-size: 14px; opacity: 0.9; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-chart-line" style="font-size: 16px;"></i> Avg Leaves/User
+        </h3>
+        <p style="font-size: 42px; font-weight: 800; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">{{ avg_leaves_per_user }}</p>
+        <div style="font-size: 12px; background: rgba(255,255,255,0.15); padding: 8px 12px; border-radius: 8px;">
+            <i class="fas fa-info-circle"></i> Based on approved leaves
+        </div>
+    </div>
+    
+    <!-- Emergency Leaves Card -->
+    <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 120px; height: 120px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+        <h3 style="margin: 0; font-size: 14px; opacity: 0.9; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-briefcase-medical" style="font-size: 16px;"></i> Emergency Leaves
+        </h3>
+        <p style="font-size: 42px; font-weight: 800; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">{{ el_stats.approved }}</p>
+        <div style="display: flex; gap: 15px; font-size: 12px;">
+            <span style="background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 4px;">
+                Approved: <strong>{{ el_stats.approved }}</strong>
+            </span>
+            <span style="background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 4px;">
+                Pending: <strong>{{ el_stats.pending }}</strong>
+            </span>
+        </div>
+    </div>
+    
+    <!-- Recent Activity Card -->
+    <div class="card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 120px; height: 120px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+        <h3 style="margin: 0; font-size: 14px; opacity: 0.9; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-calendar-check" style="font-size: 16px;"></i> Recent Activity (7d)
+        </h3>
+        <p style="font-size: 42px; font-weight: 800; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">{{ recent_activity.new_leaves }}</p>
+        <div style="display: flex; gap: 15px; font-size: 12px;">
+            <span style="background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 4px;">
+                New: <strong>{{ recent_activity.new_leaves }}</strong>
+            </span>
+            <span style="background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 4px;">
+                Approved: <strong>{{ recent_activity.approved_leaves }}</strong>
+            </span>
+        </div>
+    </div>
+</div>
+
+    <!-- Replace the entire Charts Section with this: -->
+<!-- Charts Section - UPDATED -->
+<div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; margin-bottom: 30px;">
+    <!-- Status Distribution Doughnut Chart -->
+    <div class="chart-container" style="background: white; padding: 25px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); border: 1px solid #f0f0f0;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <h3 style="margin: 0; color: #333; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-chart-pie" style="color: #667eea; font-size: 20px;"></i>
+                Leave Status Distribution
+            </h3>
+            <div style="display: flex; gap: 10px; font-size: 12px;">
+                <span style="display: flex; align-items: center; gap: 5px;">
+                    <span style="width: 12px; height: 12px; background: #28a745; border-radius: 2px;"></span>
+                    Approved
+                </span>
+                <span style="display: flex; align-items: center; gap: 5px;">
+                    <span style="width: 12px; height: 12px; background: #ffc107; border-radius: 2px;"></span>
+                    Pending
+                </span>
+                <span style="display: flex; align-items: center; gap: 5px;">
+                    <span style="width: 12px; height: 12px; background: #dc3545; border-radius: 2px;"></span>
+                    Rejected
+                </span>
             </div>
         </div>
-        
-        <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 20px; border-radius: 12px;">
-            <h3 style="margin: 0; font-size: 14px; opacity: 0.9;">Avg Leaves/User</h3>
-            <p style="font-size: 32px; font-weight: bold; margin: 10px 0;">{{ avg_leaves_per_user }}</p>
-            <div style="font-size: 12px;">
-                <span>Based on approved leaves</span>
-            </div>
+        <div style="height: 300px; position: relative;">
+            <canvas id="statusChart"></canvas>
         </div>
-        
-        <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 20px; border-radius: 12px;">
-            <h3 style="margin: 0; font-size: 14px; opacity: 0.9;">Emergency Leaves</h3>
-            <p style="font-size: 32px; font-weight: bold; margin: 10px 0;">{{ el_stats.approved }}</p>
-            <div style="font-size: 12px;">
-                <span>Approved: {{ el_stats.approved }}</span> | 
-                <span>Pending: {{ el_stats.pending }}</span>
-            </div>
-        </div>
-        
-        <div class="card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 20px; border-radius: 12px;">
-            <h3 style="margin: 0; font-size: 14px; opacity: 0.9;">Recent Activity (7 days)</h3>
-            <p style="font-size: 32px; font-weight: bold; margin: 10px 0;">{{ recent_activity.new_leaves }}</p>
-            <div style="font-size: 12px;">
-                <span>New: {{ recent_activity.new_leaves }}</span> | 
-                <span>Approved: {{ recent_activity.approved_leaves }}</span>
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #f0f0f0;">
+            <div style="display: flex; justify-content: space-around; text-align: center;">
+                <div>
+                    <div style="font-size: 24px; font-weight: 700; color: #28a745;">{{ status_distribution.approved }}</div>
+                    <div style="font-size: 12px; color: #666;">Approved</div>
+                </div>
+                <div>
+                    <div style="font-size: 24px; font-weight: 700; color: #ffc107;">{{ status_distribution.pending }}</div>
+                    <div style="font-size: 12px; color: #666;">Pending</div>
+                </div>
+                <div>
+                    <div style="font-size: 24px; font-weight: 700; color: #dc3545;">{{ status_distribution.rejected }}</div>
+                    <div style="font-size: 12px; color: #666;">Rejected</div>
+                </div>
             </div>
         </div>
     </div>
-
-    <!-- Charts Section -->
-    <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; margin-bottom: 30px;">
-        <!-- Status Distribution Pie Chart -->
-        <div class="chart-container" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-            <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
-                <i class="fas fa-chart-pie"></i> Leave Status Distribution
+    
+    <!-- User Demographics Card (Combined Gender & Role) -->
+    <div class="chart-container" style="background: white; padding: 25px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); border: 1px solid #f0f0f0;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <h3 style="margin: 0; color: #333; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-users" style="color: #8b5cf6; font-size: 20px;"></i>
+                User Demographics
             </h3>
-            <div style="height: 300px; position: relative;">
-                <canvas id="statusChart"></canvas>
+            <div style="font-size: 14px; color: #666; background: #f8fafc; padding: 6px 12px; border-radius: 6px;">
+                <i class="fas fa-info-circle"></i> Total Users: {{ total_users }}
             </div>
         </div>
         
-        <!-- Leave Type Distribution Pie Chart -->
-        <div class="chart-container" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-            <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
-                <i class="fas fa-chart-pie"></i> Leave Type Distribution
-            </h3>
-            <div style="height: 300px; position: relative;">
-                <canvas id="leaveTypeChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- Monthly Trend Line Chart -->
-        <div class="chart-container" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); grid-column: span 2;">
-            <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
-                <i class="fas fa-chart-line"></i> Monthly Leave Trend (Last 6 Months)
-            </h3>
-            <div style="height: 300px; position: relative;">
-                <canvas id="monthlyTrendChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- Department-wise Bar Chart -->
-        <div class="chart-container" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); grid-column: span 2;">
-            <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
-                <i class="fas fa-chart-bar"></i> Department-wise Leave Distribution
-            </h3>
-            <div style="height: 300px; position: relative;">
-                <canvas id="departmentChart"></canvas>
-            </div>
-        </div>
-        
-        <!-- Gender Distribution Doughnut -->
-        <div class="chart-container" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-            <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
-                <i class="fas fa-user-friends"></i> Gender Distribution
-            </h3>
-            <div style="height: 250px; position: relative;">
+        <!-- Gender Distribution -->
+        <div style="margin-bottom: 30px;">
+            <h4 style="margin: 0 0 15px 0; color: #555; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-venus-mars" style="color: #ec4899;"></i>
+                Gender Distribution
+            </h4>
+            <!-- <div style="display: flex; align-items: center; gap: 30px; margin-bottom: 20px;">
+                <div style="flex: 1; text-align: center; padding: 15px; background: linear-gradient(135deg, #36a2eb 0%, #4facfe 100%); color: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(54, 162, 235, 0.2);">
+                    <div style="font-size: 32px; font-weight: 800; margin-bottom: 5px;">{{ gender_distribution.Male }}</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Male</div>
+                    <div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">
+                        {% widthratio gender_distribution.Male total_users 100 %}% of total
+                    </div>
+                </div>
+                <div style="flex: 1; text-align: center; padding: 15px; background: linear-gradient(135deg, #ff6384 0%, #ff9a9e 100%); color: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(255, 99, 132, 0.2);">
+                    <div style="font-size: 32px; font-weight: 800; margin-bottom: 5px;">{{ gender_distribution.Female }}</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Female</div>
+                    <div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">
+                        {% widthratio gender_distribution.Female total_users 100 %}% of total
+                    </div>
+                </div>
+            </div> -->
+            <div style="height: 150px; position: relative;">
                 <canvas id="genderChart"></canvas>
             </div>
         </div>
         
-        <!-- Role Distribution Doughnut -->
-        <div class="chart-container" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-            <h3 style="margin-top: 0; color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
-                <i class="fas fa-user-tie"></i> Role Distribution
-            </h3>
-            <div style="height: 250px; position: relative;">
+        <!-- Role Distribution -->
+        <div>
+            <h4 style="margin: 0 0 15px 0; color: #555; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-user-tag" style="color: #10b981;"></i>
+                Role Distribution (Clerk included as Faculty)
+            </h4>
+            <!-- <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px;">
+                <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #ff9f40 0%, #ffb347 100%); color: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(255, 159, 64, 0.2);">
+                    <div style="font-size: 28px; font-weight: 800; margin-bottom: 5px;">{{ role_distribution.Faculty }}</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Faculty</div>
+                    <div style="font-size: 11px; margin-top: 3px; opacity: 0.8;">Includes Clerks</div>
+                </div>
+                <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #4bc0c0 0%, #36d1dc 100%); color: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(75, 192, 192, 0.2);">
+                    <div style="font-size: 28px; font-weight: 800; margin-bottom: 5px;">{{ role_distribution.HOD }}</div>
+                    <div style="font-size: 14px; opacity: 0.9;">HODs</div>
+                    <div style="font-size: 11px; margin-top: 3px; opacity: 0.8;">Department Heads</div>
+                </div>
+                <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #9966ff 0%, #b794f4 100%); color: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(153, 102, 255, 0.2);">
+                    <div style="font-size: 28px; font-weight: 800; margin-bottom: 5px;">{{ role_distribution.Principal }}</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Principals</div>
+                    <div style="font-size: 11px; margin-top: 3px; opacity: 0.8;">College Heads</div>
+                </div>
+            </div> -->
+            <div style="height: 150px; position: relative;">
                 <canvas id="roleChart"></canvas>
             </div>
         </div>
     </div>
+    
+    <!-- Department-wise Bar Chart -->
+    <div class="chart-container" style="background: white; padding: 25px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); border: 1px solid #f0f0f0; grid-column: span 2;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <h3 style="margin: 0; color: #333; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-university" style="color: #4f46e5; font-size: 20px;"></i>
+                Department-wise Leave Distribution
+            </h3>
+            <div style="font-size: 14px; color: #666; background: #f8fafc; padding: 6px 12px; border-radius: 6px;">
+                <i class="fas fa-info-circle"></i> Shows all departments
+            </div>
+        </div>
+        <div style="height: 350px; position: relative;">
+            <canvas id="departmentChart"></canvas>
+        </div>
+        <!-- <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; padding: 15px; background: #f8fafc; border-radius: 10px;">
+            {% for dept_name, count in department_leave_counts.items %}
+            <div style="text-align: center; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <div style="font-size: 18px; font-weight: 700; color: #4f46e5; margin-bottom: 5px;">{{ count }}</div>
+                <div style="font-size: 12px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ dept_name }}">
+                    {{ dept_name|truncatechars:15 }}
+                </div>
+            </div>
+            {% endfor %}
+        </div> -->
+    </div>
+    
+    <!-- Leave Type Distribution Horizontal Bar Chart -->
+    <div class="chart-container" style="background: white; padding: 25px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); border: 1px solid #f0f0f0; grid-column: span 2;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <h3 style="margin: 0; color: #333; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-chart-bar" style="color: #10b981; font-size: 20px;"></i>
+                Leave Type Usage (Top 10)
+            </h3>
+            <div style="font-size: 14px; color: #666;">
+                Total Types: {{ leave_type_distribution|length }}
+            </div>
+        </div>
+        <div style="height: 350px; position: relative;">
+            <canvas id="leaveTypeBarChart"></canvas>
+        </div>
+        <!-- {% if max_leave_type %}
+        <div style="margin-top: 20px; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <div style="font-size: 14px; opacity: 0.9;">Most Used Leave Type</div>
+                <div style="font-size: 20px; font-weight: 700; margin-top: 5px;">{{ max_leave_type }}</div>
+            </div>
+            <i class="fas fa-award" style="font-size: 32px; opacity: 0.7;"></i>
+        </div>
+        {% endif %} -->
+    </div>
+</div>
 
 
     
@@ -1946,15 +2129,16 @@ table td, table th {
 <script>
 
 
-// Initialize all charts when page loads
+// Replace the entire document.addEventListener('DOMContentLoaded', function() {...});
+
 document.addEventListener('DOMContentLoaded', function() {
     // Parse chart data from Django template
     const chartData = JSON.parse('{{ chart_data_json|safe }}');
     
-    // Status Distribution Pie Chart
+    // 1. Status Distribution Doughnut Chart (Enhanced)
     const statusCtx = document.getElementById('statusChart').getContext('2d');
     new Chart(statusCtx, {
-        type: 'pie',
+        type: 'doughnut',
         data: {
             labels: chartData.status_labels,
             datasets: [{
@@ -1964,22 +2148,37 @@ document.addEventListener('DOMContentLoaded', function() {
                     '#ffc107', // Pending - Yellow
                     '#dc3545'  // Rejected - Red
                 ],
-                borderWidth: 2,
-                borderColor: '#fff'
+                borderWidth: 3,
+                borderColor: '#fff',
+                hoverOffset: 15
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '70%',
             plugins: {
                 legend: {
                     position: 'right',
                     labels: {
                         padding: 20,
-                        usePointStyle: true
+                        usePointStyle: true,
+                        font: {
+                            size: 12,
+                            family: 'Poppins'
+                        }
                     }
                 },
                 tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleFont: {
+                        family: 'Poppins',
+                        size: 14
+                    },
+                    bodyFont: {
+                        family: 'Poppins',
+                        size: 13
+                    },
                     callbacks: {
                         label: function(context) {
                             let label = context.label || '';
@@ -1995,94 +2194,90 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Leave Type Distribution Pie Chart
-    const leaveTypeCtx = document.getElementById('leaveTypeChart').getContext('2d');
-    new Chart(leaveTypeCtx, {
-        type: 'pie',
+    // 2. Leave Type Distribution Horizontal Bar Chart (NEW)
+    const leaveTypeBarCtx = document.getElementById('leaveTypeBarChart').getContext('2d');
+    new Chart(leaveTypeBarCtx, {
+        type: 'bar',
         data: {
             labels: chartData.leave_type_labels,
             datasets: [{
-                data: chartData.leave_type_data,
-                backgroundColor: [
-                    '#4dc9f6', '#f67019', '#f53794', 
-                    '#537bc4', '#acc236', '#166a8f',
-                    '#00a950', '#58595b', '#8549ba'
-                ],
-                borderWidth: 2,
-                borderColor: '#fff'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'right',
-                    labels: {
-                        padding: 20,
-                        usePointStyle: true
-                    }
-                },
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            let label = context.label || '';
-                            if (label) {
-                                label += ': ';
-                            }
-                            label += context.raw + ' leaves';
-                            return label;
-                        }
-                    }
-                }
-            }
-        }
-    });
-    
-    // Monthly Trend Line Chart
-    const monthlyCtx = document.getElementById('monthlyTrendChart').getContext('2d');
-    new Chart(monthlyCtx, {
-        type: 'line',
-        data: {
-            labels: chartData.monthly_labels,
-            datasets: [{
                 label: 'Number of Leaves',
-                data: chartData.monthly_data,
-                backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                borderColor: 'rgba(54, 162, 235, 1)',
-                borderWidth: 3,
-                fill: true,
-                tension: 0.4
+                data: chartData.leave_type_data,
+                backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                borderColor: 'rgba(16, 185, 129, 1)',
+                borderWidth: 1,
+                borderRadius: 5,
+                hoverBackgroundColor: 'rgba(16, 185, 129, 1)'
             }]
         },
         options: {
+            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleFont: {
+                        family: 'Poppins',
+                        size: 14
+                    },
+                    bodyFont: {
+                        family: 'Poppins',
+                        size: 13
+                    }
                 }
             },
             scales: {
-                y: {
+                x: {
                     beginAtZero: true,
                     title: {
                         display: true,
-                        text: 'Number of Leaves'
+                        text: 'Number of Leaves',
+                        font: {
+                            family: 'Poppins',
+                            size: 12,
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
                     }
                 },
-                x: {
+                y: {
                     title: {
                         display: true,
-                        text: 'Month'
+                        text: 'Leave Types',
+                        font: {
+                            family: 'Poppins',
+                            size: 12,
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        font: {
+                            family: 'Poppins',
+                            size: 11
+                        }
                     }
                 }
             }
         }
     });
     
-    // Department-wise Bar Chart
+    // 3. Department-wise Bar Chart - ENHANCED
     const deptCtx = document.getElementById('departmentChart').getContext('2d');
+    
+    // Generate gradient for bars
+    const gradient = deptCtx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(79, 70, 229, 0.8)');
+    gradient.addColorStop(1, 'rgba(79, 70, 229, 0.2)');
+    
     new Chart(deptCtx, {
         type: 'bar',
         data: {
@@ -2090,9 +2285,11 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label: 'Number of Leaves',
                 data: chartData.department_data,
-                backgroundColor: 'rgba(75, 192, 192, 0.6)',
-                borderColor: 'rgba(75, 192, 192, 1)',
-                borderWidth: 1
+                backgroundColor: gradient,
+                borderColor: 'rgba(79, 70, 229, 1)',
+                borderWidth: 2,
+                borderRadius: 8,
+                hoverBackgroundColor: 'rgba(79, 70, 229, 0.9)'
             }]
         },
         options: {
@@ -2101,6 +2298,22 @@ document.addEventListener('DOMContentLoaded', function() {
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleFont: {
+                        family: 'Poppins',
+                        size: 14
+                    },
+                    bodyFont: {
+                        family: 'Poppins',
+                        size: 13
+                    },
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.dataset.label}: ${context.raw}`;
+                        }
+                    }
                 }
             },
             scales: {
@@ -2108,24 +2321,50 @@ document.addEventListener('DOMContentLoaded', function() {
                     beginAtZero: true,
                     title: {
                         display: true,
-                        text: 'Number of Leaves'
+                        text: 'Number of Leaves',
+                        font: {
+                            family: 'Poppins',
+                            size: 12,
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    },
+                    ticks: {
+                        font: {
+                            family: 'Poppins',
+                            size: 11
+                        }
                     }
                 },
                 x: {
                     title: {
                         display: true,
-                        text: 'Department'
+                        text: 'Departments ',
+                        font: {
+                            family: 'Poppins',
+                            size: 12,
+                            weight: 'bold'
+                        }
                     },
                     ticks: {
+                        font: {
+                            family: 'Poppins',
+                            size: 11
+                        },
                         maxRotation: 45,
                         minRotation: 45
+                    },
+                    grid: {
+                        display: false
                     }
                 }
             }
         }
     });
     
-    // Gender Distribution Doughnut Chart
+    // 4. Gender Distribution Doughnut Chart
     const genderCtx = document.getElementById('genderChart').getContext('2d');
     new Chart(genderCtx, {
         type: 'doughnut',
@@ -2137,8 +2376,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     '#36a2eb', // Male - Blue
                     '#ff6384'  // Female - Pink
                 ],
-                borderWidth: 2,
-                borderColor: '#fff'
+                borderWidth: 3,
+                borderColor: '#fff',
+                hoverOffset: 15
             }]
         },
         options: {
@@ -2147,13 +2387,32 @@ document.addEventListener('DOMContentLoaded', function() {
             cutout: '70%',
             plugins: {
                 legend: {
-                    position: 'right'
+                    position: 'right',
+                    labels: {
+                        padding: 15,
+                        usePointStyle: true,
+                        font: {
+                            size: 12,
+                            family: 'Poppins'
+                        }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleFont: {
+                        family: 'Poppins',
+                        size: 14
+                    },
+                    bodyFont: {
+                        family: 'Poppins',
+                        size: 13
+                    }
                 }
             }
         }
     });
     
-    // Role Distribution Doughnut Chart
+    // 5. Role Distribution Doughnut Chart
     const roleCtx = document.getElementById('roleChart').getContext('2d');
     new Chart(roleCtx, {
         type: 'doughnut',
@@ -2166,8 +2425,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     '#4bc0c0', // HOD - Teal
                     '#9966ff'  // Principal - Purple
                 ],
-                borderWidth: 2,
-                borderColor: '#fff'
+                borderWidth: 3,
+                borderColor: '#fff',
+                hoverOffset: 15
             }]
         },
         options: {
@@ -2176,13 +2436,56 @@ document.addEventListener('DOMContentLoaded', function() {
             cutout: '70%',
             plugins: {
                 legend: {
-                    position: 'right'
+                    position: 'right',
+                    labels: {
+                        padding: 15,
+                        usePointStyle: true,
+                        font: {
+                            size: 12,
+                            family: 'Poppins'
+                        }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleFont: {
+                        family: 'Poppins',
+                        size: 14
+                    },
+                    bodyFont: {
+                        family: 'Poppins',
+                        size: 13
+                    }
                 }
             }
         }
     });
     
+    // Add animation to cards on hover
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
     
+    // Add animation to chart containers
+    document.querySelectorAll('.chart-container').forEach(chart => {
+        chart.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px)';
+            this.style.boxShadow = '0 15px 35px rgba(0,0,0,0.15)';
+            this.style.transition = 'all 0.3s ease';
+        });
+        
+        chart.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 8px 30px rgba(0,0,0,0.12)';
+        });
+    });
 });
 
 // ALL YOUR EXISTING JAVASCRIPT CODE REMAINS THE SAME

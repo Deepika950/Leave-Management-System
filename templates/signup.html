@@ -5,13 +5,14 @@
   <title>Signup Page</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    /* YOUR ORIGINAL STYLES - UNCHANGED */
     body {
       font-family: 'Segoe UI', sans-serif;
       background: linear-gradient(135deg, #2563eb, #60a5fa);
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      /* height: 100vh; */
       margin: 0;
     }
 
@@ -21,7 +22,7 @@
       border-radius: 12px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       width: 100%;
-      max-width: 400px;
+      max-width: 800px; 
     }
 
     .signup-container h2 {
@@ -127,19 +128,250 @@
       margin-bottom: 10px;
       list-style: none;
     }
+    
+    /* FIXED HEADER STYLES - UPDATED */
+    .header-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .badge-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+      padding: 5px;
+    }
+    
+    .badge-img {
+      height: 100px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    
+    /* NEW IMPORT STYLES - Minimal additions only */
+    .import-section {
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #f8fafc;
+      border-radius: 8px;
+      border: 2px dashed #cbd5e1;
+    }
+    
+    .import-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #1e3a8a;
+    }
+    
+    .file-input-wrapper {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .file-input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    
+    .import-btn {
+      padding: 10px 15px;
+      background-color: #059669;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    .import-btn:hover {
+      background-color: #047857;
+    }
+    
+    .requirements {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #fef3c7;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    
+    .requirements h4 {
+      margin-top: 0;
+      margin-bottom: 5px;
+      color: #92400e;
+      font-size: 14px;
+    }
+    
+    .requirements ul {
+      margin: 5px 0 0 0;
+      padding-left: 15px;
+    }
+    
+    .requirements li {
+      margin-bottom: 3px;
+    }
+    
+    .sample-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    
+    .sample-link:hover {
+      text-decoration: underline;
+    }
+    
+    /* Modal Styles - Minimal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-content {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      color: #dc2626;
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+    
+    .cancel-btn {
+      padding: 8px 15px;
+      background-color: #6b7280;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    
+    .proceed-btn {
+      padding: 8px 15px;
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
+  {% if messages %}
+  <div style="position: absolute; top: 20px; left:50%; transform: translateX(-50%); z-index: 1000;">
+      {% for message in messages %}
+          <div style="background-color: #d4edda;
+                      color: #155724;
+                      padding: 10px 20px;
+                      border-radius: 5px;
+                      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                      font-weight: bold;
+                      min-width: 200px;
+                      text-align: center;
+                      animation: fadeIn 0.5s, fadeOut 0.5s 2.5s forwards;">
+              {{ message }}
+          </div>
+      {% endfor %}
+  </div>
+  {% endif %}
   <div class="signup-container">
-    {% load static %}
-  <!-- TEST WITH ONLINE IMAGE -->
-    <div style="display: flex; align-items: center; gap: 15px;">
-      <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
-           alt="SVREC Badge" 
-           style="height: 100px; width: 100%;">
+          {% load static %}
+    <!-- FIXED HEADER SECTION -->
+    <div class="header-container">
+      <!-- <div class="badge-container">
+        <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+             alt="SVREC Badge" 
+             class="badge-img">
+      </div> -->
+      <div style="text-align: center; margin-bottom: 15px;">
+        <img src="{% static 'admin/img/svrec_badge.jpeg' %}" 
+            alt="SVREC Badge" 
+            style="width: auto; height: 150px; object-fit: contain;">
+      </div>
+      <h2>Create Account</h2>
     </div>
-    <h2>Create Account</h2>
-    <form method="POST">
+
+    <!-- Excel Import Section - FIXED VERSION -->
+<div class="import-section">
+    <div class="import-header">
+        <i class="fas fa-file-import"></i>
+        <h3 style="margin: 0; font-size: 16px;">Bulk Import Users</h3>
+    </div>
+    
+    <!-- FIXED: Ensure form has correct attributes -->
+    <form method="POST" enctype="multipart/form-data" id="importForm">
+        {% csrf_token %}
+        <!-- ADD THIS HIDDEN INPUT TO IDENTIFY IMPORT REQUESTS -->
+        <input type="hidden" name="is_import" value="true">
+        
+        <div class="file-input-wrapper">
+            <input type="file" name="import_excel" accept=".xlsx,.xls,.csv" class="file-input" required id="excelFile">
+            <button type="button" class="import-btn" id="importBtn">
+                <i class="fas fa-upload"></i> Import
+            </button>
+        </div>
+    </form>
+    
+    <div class="requirements">
+        <h4><i class="fas fa-exclamation-circle"></i> Excel Requirements:</h4>
+        <ul>
+            <li>Required columns: <strong>userid</strong>, <strong>name</strong>, <strong>role</strong></li>
+            <li>Optional: <strong>department</strong>, <strong>designation</strong></li>
+            <li>Roles: principal, hod, faculty, clerk</li>
+            <li>First row should contain column headers</li>
+            <li>Supported formats: .xlsx, .xls, .csv</li>
+        </ul>
+    </div>
+    
+    <div style="text-align: center; margin-top: 10px;">
+        <button type="button" class="sample-link" id="downloadSample" style="background: none; border: none; color: #2563eb; cursor: pointer;">
+            <i class="fas fa-download"></i> Download Sample Template
+        </button>
+    </div>
+</div>
+    
+    <hr style="margin: 20px 0; border: 1px solid #e5e7eb;">
+    
+    <!-- Original Single User Form -->
+    <h3 style="color: #1e3a8a; margin-bottom: 20px; font-size: 16px;">Or Create Single User</h3>
+
+    <form method="POST" id="singleUserForm">
       {% csrf_token %}
       <label>User ID:</label>
       <input type="text" name="userid" maxlength="100" 
@@ -192,7 +424,148 @@
     </div>
   </div>
 
+  <!-- Warning Modal - ADDED -->
+  <div class="modal" id="warningModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3 style="margin: 0; font-size: 18px;">Import Warning</h3>
+      </div>
+      
+      <p style="margin-bottom: 10px;"><strong>Ensure Excel file contains:</strong></p>
+      <ul style="margin-bottom: 15px; padding-left: 20px;">
+        <li><strong>userid</strong> (required)</li>
+        <li><strong>name</strong> (required)</li>
+        <li><strong>role</strong> (required)</li>
+        <li><strong>department</strong> (optional)</li>
+        <li><strong>designation</strong> (optional)</li>
+      </ul>
+      
+      <p style="font-size: 14px;">Default password will be set to userid.</p>
+      
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" id="cancelImport">
+          Cancel
+        </button>
+        <button type="button" class="proceed-btn" id="confirmImport">
+          Proceed
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Font Awesome for icons -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+  <script>
+    // Show warning modal when import button is clicked
+    document.getElementById('importBtn').addEventListener('click', function() {
+        const fileInput = document.getElementById('excelFile');
+        
+        console.log("Import button clicked");
+        console.log("File selected:", fileInput.files[0]);
+        
+        if (fileInput.files.length === 0) {
+            alert('Please select an Excel file first.');
+            return;
+        }
+        
+        // Validate file extension
+        const fileName = fileInput.files[0].name;
+        const fileExt = fileName.split('.').pop().toLowerCase();
+        const validExtensions = ['xlsx', 'xls', 'csv'];
+        
+        if (!validExtensions.includes(fileExt)) {
+            alert('Please select an Excel file (.xlsx, .xls) or CSV file.');
+            return;
+        }
+        
+        // Show the warning modal
+        document.getElementById('warningModal').style.display = 'flex';
+    });
+    
+    // Handle cancel button
+    document.getElementById('cancelImport').addEventListener('click', function() {
+        document.getElementById('warningModal').style.display = 'none';
+        // Clear the file input
+        document.getElementById('excelFile').value = '';
+    });
+    
+    // Handle confirm import button
+    document.getElementById('confirmImport').addEventListener('click', function() {
+        console.log("Confirm import clicked");
+        
+        // Show loading state
+        const importBtn = document.getElementById('importBtn');
+        importBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Importing...';
+        importBtn.disabled = true;
+        
+        // Submit the import form
+        document.getElementById('importForm').submit();
+    });
+    
+    // Close modal when clicking outside
+    document.getElementById('warningModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.style.display = 'none';
+        }
+    });
+    
+    // Sample Excel download - FIXED VERSION
+    document.getElementById('downloadSample').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Create sample data with proper formatting
+        const sampleData = [
+            ['userid', 'name', 'role', 'department', 'designation'],
+            ['1001', 'John Doe', 'faculty', 'Computer Science', 'Professor'],
+            ['1002', 'Jane Smith', 'hod', 'Electronics', 'HOD'],
+            ['1003', 'Robert Johnson', 'clerk', 'Administration', 'Clerk'],
+            ['1004', 'Sarah Williams', 'faculty', 'Mechanical', 'Assistant Professor'],
+            ['1005', 'Michael Brown', 'principal', '', 'Principal']
+        ];
+        
+        // Convert to CSV
+        const csvContent = sampleData.map(row => 
+            row.map(cell => `"${cell}"`).join(',')
+        ).join('\n');
+        
+        // Create blob with proper MIME type
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = window.URL.createObjectURL(blob);
+        
+        // Create download link
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'user_import_template.csv';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        alert('Sample template downloaded. Open in Excel, add your data, and save as Excel (.xlsx) file.');
+    });
+    
+    // Prevent both forms from submitting together
+    document.getElementById('importForm').addEventListener('submit', function(e) {
+        console.log("Import form submitting...");
+        e.stopPropagation();
+    });
+    
+    document.getElementById('singleUserForm').addEventListener('submit', function(e) {
+        console.log("Single user form submitting...");
+        e.stopPropagation();
+    });
+    
+    // Debug: Log messages from Django
+    document.addEventListener('DOMContentLoaded', function() {
+        const messageDivs = document.querySelectorAll('.messages li, [style*="background-color: #d4edda"]');
+        if (messageDivs.length > 0) {
+            console.log("Messages found on page:");
+            messageDivs.forEach(msg => console.log(msg.textContent));
+        }
+    });
+</script>
 </body>
 </html>
